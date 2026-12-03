@@ -1,0 +1,19 @@
+[
+  "tests/test_feature.py::test_eager_help_resilient_parsing_and_group_rules",
+  "tests/test_feature.py::test_environment_counts_and_default_map_does_not",
+  "tests/test_feature.py::test_invalid_members",
+  "tests/test_feature.py::test_option_rules_order_and_callback[args0-2-names0-omit0]",
+  "tests/test_feature.py::test_option_rules_order_and_callback[args1-0-names1-omit1]",
+  "tests/test_feature.py::test_option_rules_order_and_callback[args2-0-names2-omit2]",
+  "tests/test_feature.py::test_option_rules_order_and_callback[args3-2-names3-omit3]",
+  "tests/test_feature.py::test_option_rules_order_and_callback[args4-0-names4-omit4]",
+  "tests/test_feature.py::test_option_rules_order_and_callback[args5-2-names5-omit5]",
+  "tests/test_feature.py::test_option_rules_order_and_callback[args6-0-names6-omit6]",
+  "tests/test_feature.py::test_option_rules_order_and_callback[args7-2-names7-omit7]",
+  "tests/test_feature.py::test_option_rules_order_and_callback[args8-2-names8-omit8]",
+  "tests/test_feature.py::test_option_rules_order_and_callback[args9-2-names9-omit9]",
+  "tests/test_feature.py::test_prompt_is_an_active_source",
+  "tests/test_feature.py::test_unknown_argument_and_internal_names[internal]",
+  "tests/test_feature.py::test_unknown_argument_and_internal_names[item]",
+  "tests/test_feature.py::test_unknown_argument_and_internal_names[missing]"
+]

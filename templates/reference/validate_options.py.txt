@@ -1,0 +1,22 @@
+def _validate_option_rules(self, ctx: Context) -> None:
+    options = {param.name for param in self.params if isinstance(param, Option) and param.expose_value}
+    active = {
+        name for name in options
+        if name is not None and ctx.get_parameter_source(name) in (
+            ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT, ParameterSource.PROMPT,
+        )
+    }
+    for rule in self.option_rules:
+        unknown = set(rule.names) - options
+        if unknown:
+            raise ValueError(f"Unknown option names in rule: {', '.join(sorted(unknown))}")
+    for rule in self.option_rules:
+        selected = active.intersection(rule.names)
+        if rule.kind == "exclusive" and len(selected) > 1:
+            ctx.fail(_("Use at most one of: {names}.").format(names=", ".join(rule.names)))
+        if rule.kind == "requires" and rule.names[0] in active and rule.names[1] not in active:
+            trigger, dependency = rule.names
+            ctx.fail(_("{trigger} requires {dependency}.").format(trigger=trigger, dependency=dependency))
+        if rule.kind == "at_least_one" and not selected:
+            ctx.fail(_("Use at least one of: {names}.").format(names=", ".join(rule.names)))
+

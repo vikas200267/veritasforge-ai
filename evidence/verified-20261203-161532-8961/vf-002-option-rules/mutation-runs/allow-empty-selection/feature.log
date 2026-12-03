@@ -1,0 +1,66 @@
+...F...F........F                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_option_rules_order_and_callback[args3-2-names3-omit3] __________
+
+args = ['--region', 'asia'], code = 2, names = ('remote', 'local'), omit = ()
+
+    @pytest.mark.requirement("R1", "R2", "R3", "R5")
+    @pytest.mark.parametrize(("args", "code", "names", "omit"), [(['--no-remote'], 2, ('remote', 'region'), ()), (['--local', '--region', 'asia'], 0, (), ()), (['--no-remote', '--region', 'north'], 0, (), ()), (['--region', 'asia'], 2, ('remote', 'local'), ()), (['--local'], 0, (), ()), (['--local', '--remote', '--region', 'asia'], 2, ('local', 'remote'), ('region',)), (['--remote', '--region', 'asia'], 0, (), ()), ([], 2, ('remote', 'local'), ()), (['--local', '--remote'], 2, ('local', 'remote'), ('region',)), (['--remote'], 2, ('remote', 'region'), ('local',))])
+    def test_option_rules_order_and_callback(args, code, names, omit):
+        deploy, calls = make_deploy()
+        result = CliRunner().invoke(deploy, args)
+>       assert result.exit_code == code, result.output
+E       AssertionError: 
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+
+/tests/test_feature.py:28: AssertionError
+__________ test_option_rules_order_and_callback[args7-2-names7-omit7] __________
+
+args = [], code = 2, names = ('remote', 'local'), omit = ()
+
+    @pytest.mark.requirement("R1", "R2", "R3", "R5")
+    @pytest.mark.parametrize(("args", "code", "names", "omit"), [(['--no-remote'], 2, ('remote', 'region'), ()), (['--local', '--region', 'asia'], 0, (), ()), (['--no-remote', '--region', 'north'], 0, (), ()), (['--region', 'asia'], 2, ('remote', 'local'), ()), (['--local'], 0, (), ()), (['--local', '--remote', '--region', 'asia'], 2, ('local', 'remote'), ('region',)), (['--remote', '--region', 'asia'], 0, (), ()), ([], 2, ('remote', 'local'), ()), (['--local', '--remote'], 2, ('local', 'remote'), ('region',)), (['--remote'], 2, ('remote', 'region'), ('local',))])
+    def test_option_rules_order_and_callback(args, code, names, omit):
+        deploy, calls = make_deploy()
+        result = CliRunner().invoke(deploy, args)
+>       assert result.exit_code == code, result.output
+E       AssertionError: 
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+
+/tests/test_feature.py:28: AssertionError
+______________ test_eager_help_resilient_parsing_and_group_rules _______________
+
+    @pytest.mark.requirement("R5")
+    def test_eager_help_resilient_parsing_and_group_rules():
+        deploy, calls = make_deploy()
+        help_result = CliRunner().invoke(deploy, ["--help"])
+        assert help_result.exit_code == 0
+        assert not calls
+        ctx = deploy.make_context("deploy", [], resilient_parsing=True)
+        assert ctx.params["region"] == "fallback"
+    
+        @click.group(option_rules=[click.OptionRule.at_least_one("local")])
+        @click.option("--local", is_flag=True)
+        def group(local):
+            calls.append("group")
+    
+        @group.command()
+        def child():
+            calls.append("child")
+    
+>       assert CliRunner().invoke(group, ["child"]).exit_code == 2
+E       AssertionError: assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+E        +    where <Result okay> = invoke(<Group group>, ['child'])
+E        +      where invoke = <click.testing.CliRunner object at 0x7d8e07fe8ce0>.invoke
+E        +        where <click.testing.CliRunner object at 0x7d8e07fe8ce0> = CliRunner()
+
+/tests/test_feature.py:104: AssertionError
+----- generated xml file: /logs/verifier/allow-empty-selection/feature.xml -----
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_option_rules_order_and_callback[args3-2-names3-omit3]
+FAILED ../tests/test_feature.py::test_option_rules_order_and_callback[args7-2-names7-omit7]
+FAILED ../tests/test_feature.py::test_eager_help_resilient_parsing_and_group_rules
+3 failed, 14 passed in 0.35s

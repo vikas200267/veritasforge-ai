@@ -1,0 +1,90 @@
+.FF...F.F.                                                               [100%]
+=================================== FAILURES ===================================
+______ test_routes_with_and_without_an_explicit_command[args1-sync-False] ______
+
+args = ['sync'], command = 'sync', verbose = False
+
+    @pytest.mark.requirement("R1", "R2", "R4")
+    @pytest.mark.parametrize(("args", "command", "verbose"), [(['--verbose'], 'status', True), (['sync'], 'sync', False), (['--verbose', 'sync'], 'sync', True), (['status'], 'status', False), ([], 'status', False), (['--verbose', 'status'], 'status', True)])
+    def test_routes_with_and_without_an_explicit_command(args, command, verbose):
+        tool, calls = make_group()
+        result = CliRunner().invoke(tool, args, default_map={"status": {"format": "wide"}})
+        assert result.exit_code == 0, result.output
+>       assert calls == [
+            ("group", command, verbose),
+            ("status", {"v": verbose}, "wide") if command == "status" else ("sync",),
+        ]
+E       AssertionError: assert [('group', 's...lse}, 'wide')] == [('group', 's...e), ('sync',)]
+E         
+E         At index 0 diff: ('group', 'status', False) != ('group', 'sync', False)
+E         Use -v to get more diff
+
+/tests/test_feature.py:35: AssertionError
+______ test_routes_with_and_without_an_explicit_command[args2-sync-True] _______
+
+args = ['--verbose', 'sync'], command = 'sync', verbose = True
+
+    @pytest.mark.requirement("R1", "R2", "R4")
+    @pytest.mark.parametrize(("args", "command", "verbose"), [(['--verbose'], 'status', True), (['sync'], 'sync', False), (['--verbose', 'sync'], 'sync', True), (['status'], 'status', False), ([], 'status', False), (['--verbose', 'status'], 'status', True)])
+    def test_routes_with_and_without_an_explicit_command(args, command, verbose):
+        tool, calls = make_group()
+        result = CliRunner().invoke(tool, args, default_map={"status": {"format": "wide"}})
+        assert result.exit_code == 0, result.output
+>       assert calls == [
+            ("group", command, verbose),
+            ("status", {"v": verbose}, "wide") if command == "status" else ("sync",),
+        ]
+E       AssertionError: assert [('group', 's...rue}, 'wide')] == [('group', 's...e), ('sync',)]
+E         
+E         At index 0 diff: ('group', 'status', True) != ('group', 'sync', True)
+E         Use -v to get more diff
+
+/tests/test_feature.py:35: AssertionError
+___________________ test_unknown_tokens_and_missing_default ____________________
+
+    @pytest.mark.requirement("R2")
+    def test_unknown_tokens_and_missing_default():
+        tool, calls = make_group()
+        result = CliRunner().invoke(tool, ["mystery"])
+>       assert result.exit_code == 2 and "mystery" in result.output
+E       assert (0 == 2)
+E        +  where 0 = <Result okay>.exit_code
+
+/tests/test_feature.py:45: AssertionError
+_______________ test_nested_defaults_with_invoke_without_command _______________
+
+    @pytest.mark.requirement("R3", "R4")
+    def test_nested_defaults_with_invoke_without_command():
+        calls = []
+    
+        @click.group(default_command="nested", invoke_without_command=True)
+        @click.pass_context
+        def parent(ctx):
+            calls.append(ctx.invoked_subcommand)
+    
+        @parent.group(default_command="leaf", subcommand_metavar="ACTION")
+        @click.pass_context
+        def nested(ctx):
+            calls.append(ctx.invoked_subcommand)
+    
+        @nested.command()
+        def leaf():
+            calls.append("ran-leaf")
+    
+        runner = CliRunner()
+        assert runner.invoke(parent).exit_code == 0
+        assert calls == ["nested", "leaf", "ran-leaf"]
+>       assert "ACTION" in runner.invoke(parent, ["nested", "--help"]).output
+E       AssertionError: assert 'ACTION' in ''
+E        +  where '' = <Result okay>.output
+E        +    where <Result okay> = invoke(<Group parent>, ['nested', '--help'])
+E        +      where invoke = <click.testing.CliRunner object at 0x7bb9d30992b0>.invoke
+
+/tests/test_feature.py:87: AssertionError
+--- generated xml file: /logs/verifier/override-explicit-command/feature.xml ---
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_routes_with_and_without_an_explicit_command[args1-sync-False]
+FAILED ../tests/test_feature.py::test_routes_with_and_without_an_explicit_command[args2-sync-True]
+FAILED ../tests/test_feature.py::test_unknown_tokens_and_missing_default - as...
+FAILED ../tests/test_feature.py::test_nested_defaults_with_invoke_without_command
+4 failed, 6 passed in 0.27s

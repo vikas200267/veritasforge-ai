@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="7" time="0.211" timestamp="2026-12-03T16:41:28.486946+00:00" hostname="5bb5b5fc0236"><testcase classname="tests.test_feature" name="test_eager_schema_without_runtime_values" time="0.002" /><testcase classname="tests.test_feature" name="test_group_lists_visible_children_and_nested_invocation_name[beta-0]" time="0.002" /><testcase classname="tests.test_feature" name="test_group_lists_visible_children_and_nested_invocation_name[beta-1]" time="0.002" /><testcase classname="tests.test_feature" name="test_group_lists_visible_children_and_nested_invocation_name[beta-2]" time="0.001" /><testcase classname="tests.test_feature" name="test_text_help_primary_collision_and_help_alias" time="0.004" /><testcase classname="tests.test_feature" name="test_secondary_option_spelling_owns_the_flag" time="0.002"><failure message="assert '{&quot;schema_ver...mands&quot;: []}\n' == 'False\n'&#10;  &#10;  - False&#10;  + {&quot;schema_version&quot;: 1, &quot;name&quot;: &quot;claimed&quot;, &quot;help&quot;: null, &quot;parameters&quot;: [{&quot;kind&quot;: &quot;option&quot;, &quot;name&quot;: &quot;use_json&quot;, &quot;type&quot;: &quot;boolean&quot;, &quot;required&quot;: false, &quot;help&quot;: null, &quot;flags&quot;: [&quot;--use-json&quot;, &quot;--help-json&quot;]}], &quot;commands&quot;: []}">@pytest.mark.requirement("R4")
+    def test_secondary_option_spelling_owns_the_flag():
+        @click.command(add_help_json=True)
+        @click.option("--use-json/--help-json", default=True)
+        def claimed(use_json):
+            click.echo(use_json)
+    
+        result = CliRunner().invoke(claimed, ["--help-json"])
+        assert result.exit_code == 0, result.output
+&gt;       assert result.output == "False\n"
+E       assert '{"schema_ver...mands": []}\n' == 'False\n'
+E         
+E         - False
+E         + {"schema_version": 1, "name": "claimed", "help": null, "parameters": [{"kind": "option", "name": "use_json", "type": "boolean", "required": false, "help": null, "flags": ["--use-json", "--help-json"]}], "commands": []}
+
+/tests/test_feature.py:118: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_disabled_and_resilient" time="0.002" /></testsuite></testsuites>

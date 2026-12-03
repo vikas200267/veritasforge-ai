@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="11" skipped="0" tests="37" time="1.443" timestamp="2026-12-03T16:37:37.560049+00:00" hostname="9c15924bdba9"><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[2h30m-9000]" time="0.002" /><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[1d-86400]" time="0.003" /><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[1h61m59s-7319]" time="0.002" /><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[03s-3]" time="0.002" /><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[0s-0]" time="0.002" /><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[1h0m59s-3659]" time="0.001" /><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[7h61m59s-28919]" time="0.002" /><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[1h0m1s-3601]" time="0.002" /><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[1h61m1s-7261]" time="0.002" /><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[30s-30]" time="0.003" /><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[7h0m59s-25259]" time="0.002" /><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[7h0m1s-25201]" time="0.004" /><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[7h61m1s-28861]" time="0.005" /><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[5m-300]" time="0.002" /><testcase classname="tests.test_feature" name="test_compound_duration_arithmetic" time="0.186" /><testcase classname="tests.test_feature" name="test_invalid_input[]" time="0.001" /><testcase classname="tests.test_feature" name="test_invalid_input[-]" time="0.001" /><testcase classname="tests.test_feature" name="test_invalid_input[10]" time="0.002"><failure message="Failed: DID NOT RAISE &lt;class 'click.exceptions.BadParameter'&gt;">source = '10'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("source", [
+        "", "-", "10", "1x", "1h2h", "5m1h", "2H", "2.5s", "+2s", "-0s",
+        "-1d1m", "1h 2m", " 2s", "2s\n", "١s", "1000000000d", 60, b"1m",
+    ])
+    def test_invalid_input(source):
+&gt;       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'click.exceptions.BadParameter'&gt;
+
+/tests/test_feature.py:41: Failed</failure></testcase><testcase classname="tests.test_feature" name="test_invalid_input[1x]" time="0.001"><failure message="Failed: DID NOT RAISE &lt;class 'click.exceptions.BadParameter'&gt;">source = '1x'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("source", [
+        "", "-", "10", "1x", "1h2h", "5m1h", "2H", "2.5s", "+2s", "-0s",
+        "-1d1m", "1h 2m", " 2s", "2s\n", "١s", "1000000000d", 60, b"1m",
+    ])
+    def test_invalid_input(source):
+&gt;       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'click.exceptions.BadParameter'&gt;
+
+/tests/test_feature.py:41: Failed</failure></testcase><testcase classname="tests.test_feature" name="test_invalid_input[1h2h]" time="0.002"><failure message="Failed: DID NOT RAISE &lt;class 'click.exceptions.BadParameter'&gt;">source = '1h2h'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("source", [
+        "", "-", "10", "1x", "1h2h", "5m1h", "2H", "2.5s", "+2s", "-0s",
+        "-1d1m", "1h 2m", " 2s", "2s\n", "١s", "1000000000d", 60, b"1m",
+    ])
+    def test_invalid_input(source):
+&gt;       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'click.exceptions.BadParameter'&gt;
+
+/tests/test_feature.py:41: Failed</failure></testcase><testcase classname="tests.test_feature" name="test_invalid_input[5m1h]" time="0.001"><failure message="Failed: DID NOT RAISE &lt;class 'click.exceptions.BadParameter'&gt;">source = '5m1h'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("source", [
+        "", "-", "10", "1x", "1h2h", "5m1h", "2H", "2.5s", "+2s", "-0s",
+        "-1d1m", "1h 2m", " 2s", "2s\n", "١s", "1000000000d", 60, b"1m",
+    ])
+    def test_invalid_input(source):
+&gt;       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'click.exceptions.BadParameter'&gt;
+
+/tests/test_feature.py:41: Failed</failure></testcase><testcase classname="tests.test_feature" name="test_invalid_input[2H]" time="0.001"><failure message="Failed: DID NOT RAISE &lt;class 'click.exceptions.BadParameter'&gt;">source = '2H'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("source", [
+        "", "-", "10", "1x", "1h2h", "5m1h", "2H", "2.5s", "+2s", "-0s",
+        "-1d1m", "1h 2m", " 2s", "2s\n", "١s", "1000000000d", 60, b"1m",
+    ])
+    def test_invalid_input(source):
+&gt;       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'click.exceptions.BadParameter'&gt;
+
+/tests/test_feature.py:41: Failed</failure></testcase><testcase classname="tests.test_feature" name="test_invalid_input[2.5s]" time="0.001"><failure message="Failed: DID NOT RAISE &lt;class 'click.exceptions.BadParameter'&gt;">source = '2.5s'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("source", [
+        "", "-", "10", "1x", "1h2h", "5m1h", "2H", "2.5s", "+2s", "-0s",
+        "-1d1m", "1h 2m", " 2s", "2s\n", "١s", "1000000000d", 60, b"1m",
+    ])
+    def test_invalid_input(source):
+&gt;       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'click.exceptions.BadParameter'&gt;
+
+/tests/test_feature.py:41: Failed</failure></testcase><testcase classname="tests.test_feature" name="test_invalid_input[+2s]" time="0.001"><failure message="Failed: DID NOT RAISE &lt;class 'click.exceptions.BadParameter'&gt;">source = '+2s'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("source", [
+        "", "-", "10", "1x", "1h2h", "5m1h", "2H", "2.5s", "+2s", "-0s",
+        "-1d1m", "1h 2m", " 2s", "2s\n", "١s", "1000000000d", 60, b"1m",
+    ])
+    def test_invalid_input(source):
+&gt;       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'click.exceptions.BadParameter'&gt;
+
+/tests/test_feature.py:41: Failed</failure></testcase><testcase classname="tests.test_feature" name="test_invalid_input[-0s]" time="0.001" /><testcase classname="tests.test_feature" name="test_invalid_input[-1d1m]" time="0.001" /><testcase classname="tests.test_feature" name="test_invalid_input[1h 2m]" time="0.001"><failure message="Failed: DID NOT RAISE &lt;class 'click.exceptions.BadParameter'&gt;">source = '1h 2m'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("source", [
+        "", "-", "10", "1x", "1h2h", "5m1h", "2H", "2.5s", "+2s", "-0s",
+        "-1d1m", "1h 2m", " 2s", "2s\n", "١s", "1000000000d", 60, b"1m",
+    ])
+    def test_invalid_input(source):
+&gt;       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'click.exceptions.BadParameter'&gt;
+
+/tests/test_feature.py:41: Failed</failure></testcase><testcase classname="tests.test_feature" name="test_invalid_input[ 2s]" time="0.001"><failure message="Failed: DID NOT RAISE &lt;class 'click.exceptions.BadParameter'&gt;">source = ' 2s'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("source", [
+        "", "-", "10", "1x", "1h2h", "5m1h", "2H", "2.5s", "+2s", "-0s",
+        "-1d1m", "1h 2m", " 2s", "2s\n", "١s", "1000000000d", 60, b"1m",
+    ])
+    def test_invalid_input(source):
+&gt;       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'click.exceptions.BadParameter'&gt;
+
+/tests/test_feature.py:41: Failed</failure></testcase><testcase classname="tests.test_feature" name="test_invalid_input[2s\n]" time="0.001"><failure message="Failed: DID NOT RAISE &lt;class 'click.exceptions.BadParameter'&gt;">source = '2s\n'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("source", [
+        "", "-", "10", "1x", "1h2h", "5m1h", "2H", "2.5s", "+2s", "-0s",
+        "-1d1m", "1h 2m", " 2s", "2s\n", "١s", "1000000000d", 60, b"1m",
+    ])
+    def test_invalid_input(source):
+&gt;       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'click.exceptions.BadParameter'&gt;
+
+/tests/test_feature.py:41: Failed</failure></testcase><testcase classname="tests.test_feature" name="test_invalid_input[\u0661s]" time="0.001"><failure message="Failed: DID NOT RAISE &lt;class 'click.exceptions.BadParameter'&gt;">source = '١s'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("source", [
+        "", "-", "10", "1x", "1h2h", "5m1h", "2H", "2.5s", "+2s", "-0s",
+        "-1d1m", "1h 2m", " 2s", "2s\n", "١s", "1000000000d", 60, b"1m",
+    ])
+    def test_invalid_input(source):
+&gt;       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'click.exceptions.BadParameter'&gt;
+
+/tests/test_feature.py:41: Failed</failure></testcase><testcase classname="tests.test_feature" name="test_invalid_input[1000000000d]" time="0.001" /><testcase classname="tests.test_feature" name="test_invalid_input[60]" time="0.001" /><testcase classname="tests.test_feature" name="test_invalid_input[1m]" time="0.001" /><testcase classname="tests.test_feature" name="test_programmatic_negative_and_none" time="0.001" /><testcase classname="tests.test_feature" name="test_inclusive_bounds_and_configuration" time="0.001" /><testcase classname="tests.test_feature" name="test_cli_default_and_metavar[5m]" time="0.004" /><testcase classname="tests.test_feature" name="test_cli_default_and_metavar[default1]" time="0.002" /></testsuite></testsuites>

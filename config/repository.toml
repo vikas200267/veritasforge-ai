@@ -1,0 +1,7 @@
+name = "pallets/click"
+url = "https://github.com/pallets/click.git"
+commit = "8b19813f2bfca99f1018a587a8cf54fc959f2e5d"
+release = "8.5.0"
+license = "BSD-3-Clause"
+upstream_branch = "main"
+image = "python:3.12.10-bookworm@sha256:91487c05f87617b9d1165274c07a9b0040dfef21a855b5b418a0ebc6aa26c5de"

@@ -1,0 +1,10 @@
+{
+    "job_name": "oracle-2",
+    "jobs_dir": "C:\\Users\\Admin\\Downloads\\VeritasForge\\build\\duration-recovery\\evidence\\20261203-163610-1924\\vf-001-duration-type\\harbor\\oracle-2",
+    "quiet": true,
+    "tasks": [
+        {
+            "path": "C:\\Users\\Admin\\Downloads\\VeritasForge\\build\\duration-recovery\\build\\20261203-163610-1924\\vf-001-duration-type"
+        }
+    ]
+}

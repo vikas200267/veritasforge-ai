@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\Admin\\Downloads\\VeritasForge\\build\\final\\build\\20261203-161532-8961\\vf-005-output-events"
+    },
+    "trial_name": "vf-005-output-events__kgYv2nZ",
+    "trials_dir": "C:\\Users\\Admin\\Downloads\\VeritasForge\\build\\final\\evidence\\20261203-161532-8961\\vf-005-output-events\\harbor\\nop-1\\nop-1",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "2fed1725-2bf6-474f-ad05-cb61fbd041ad"
+}

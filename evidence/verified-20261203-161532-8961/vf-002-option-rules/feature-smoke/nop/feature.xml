@@ -1,0 +1,1469 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="17" skipped="0" tests="17" time="0.814" timestamp="2026-12-03T16:41:05.470064+00:00" hostname="59fc362a062f"><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args0-2-names0-omit0]" time="0.001"><failure message="AttributeError: OptionRule">args = ['--no-remote'], code = 2, names = ('remote', 'region'), omit = ()
+
+    @pytest.mark.requirement("R1", "R2", "R3", "R5")
+    @pytest.mark.parametrize(("args", "code", "names", "omit"), [(['--no-remote'], 2, ('remote', 'region'), ()), (['--local', '--region', 'asia'], 0, (), ()), (['--no-remote', '--region', 'north'], 0, (), ()), (['--region', 'asia'], 2, ('remote', 'local'), ()), (['--local'], 0, (), ()), (['--local', '--remote', '--region', 'asia'], 2, ('local', 'remote'), ('region',)), (['--remote', '--region', 'asia'], 0, (), ()), ([], 2, ('remote', 'local'), ()), (['--local', '--remote'], 2, ('local', 'remote'), ('region',)), (['--remote'], 2, ('remote', 'region'), ('local',))])
+    def test_option_rules_order_and_callback(args, code, names, omit):
+&gt;       deploy, calls = make_deploy()
+                        ^^^^^^^^^^^^^
+
+/tests/test_feature.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:10: in make_deploy
+    click.OptionRule.exclusive("local", "remote"),
+    ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'OptionRule'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: OptionRule
+
+src/click/__init__.py:144: AttributeError</failure></testcase><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args1-0-names1-omit1]" time="0.001"><failure message="AttributeError: OptionRule">args = ['--local', '--region', 'asia'], code = 0, names = (), omit = ()
+
+    @pytest.mark.requirement("R1", "R2", "R3", "R5")
+    @pytest.mark.parametrize(("args", "code", "names", "omit"), [(['--no-remote'], 2, ('remote', 'region'), ()), (['--local', '--region', 'asia'], 0, (), ()), (['--no-remote', '--region', 'north'], 0, (), ()), (['--region', 'asia'], 2, ('remote', 'local'), ()), (['--local'], 0, (), ()), (['--local', '--remote', '--region', 'asia'], 2, ('local', 'remote'), ('region',)), (['--remote', '--region', 'asia'], 0, (), ()), ([], 2, ('remote', 'local'), ()), (['--local', '--remote'], 2, ('local', 'remote'), ('region',)), (['--remote'], 2, ('remote', 'region'), ('local',))])
+    def test_option_rules_order_and_callback(args, code, names, omit):
+&gt;       deploy, calls = make_deploy()
+                        ^^^^^^^^^^^^^
+
+/tests/test_feature.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:10: in make_deploy
+    click.OptionRule.exclusive("local", "remote"),
+    ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'OptionRule'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: OptionRule
+
+src/click/__init__.py:144: AttributeError</failure></testcase><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args2-0-names2-omit2]" time="0.001"><failure message="AttributeError: OptionRule">args = ['--no-remote', '--region', 'north'], code = 0, names = (), omit = ()
+
+    @pytest.mark.requirement("R1", "R2", "R3", "R5")
+    @pytest.mark.parametrize(("args", "code", "names", "omit"), [(['--no-remote'], 2, ('remote', 'region'), ()), (['--local', '--region', 'asia'], 0, (), ()), (['--no-remote', '--region', 'north'], 0, (), ()), (['--region', 'asia'], 2, ('remote', 'local'), ()), (['--local'], 0, (), ()), (['--local', '--remote', '--region', 'asia'], 2, ('local', 'remote'), ('region',)), (['--remote', '--region', 'asia'], 0, (), ()), ([], 2, ('remote', 'local'), ()), (['--local', '--remote'], 2, ('local', 'remote'), ('region',)), (['--remote'], 2, ('remote', 'region'), ('local',))])
+    def test_option_rules_order_and_callback(args, code, names, omit):
+&gt;       deploy, calls = make_deploy()
+                        ^^^^^^^^^^^^^
+
+/tests/test_feature.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:10: in make_deploy
+    click.OptionRule.exclusive("local", "remote"),
+    ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'OptionRule'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: OptionRule
+
+src/click/__init__.py:144: AttributeError</failure></testcase><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args3-2-names3-omit3]" time="0.001"><failure message="AttributeError: OptionRule">args = ['--region', 'asia'], code = 2, names = ('remote', 'local'), omit = ()
+
+    @pytest.mark.requirement("R1", "R2", "R3", "R5")
+    @pytest.mark.parametrize(("args", "code", "names", "omit"), [(['--no-remote'], 2, ('remote', 'region'), ()), (['--local', '--region', 'asia'], 0, (), ()), (['--no-remote', '--region', 'north'], 0, (), ()), (['--region', 'asia'], 2, ('remote', 'local'), ()), (['--local'], 0, (), ()), (['--local', '--remote', '--region', 'asia'], 2, ('local', 'remote'), ('region',)), (['--remote', '--region', 'asia'], 0, (), ()), ([], 2, ('remote', 'local'), ()), (['--local', '--remote'], 2, ('local', 'remote'), ('region',)), (['--remote'], 2, ('remote', 'region'), ('local',))])
+    def test_option_rules_order_and_callback(args, code, names, omit):
+&gt;       deploy, calls = make_deploy()
+                        ^^^^^^^^^^^^^
+
+/tests/test_feature.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:10: in make_deploy
+    click.OptionRule.exclusive("local", "remote"),
+    ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'OptionRule'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: OptionRule
+
+src/click/__init__.py:144: AttributeError</failure></testcase><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args4-0-names4-omit4]" time="0.001"><failure message="AttributeError: OptionRule">args = ['--local'], code = 0, names = (), omit = ()
+
+    @pytest.mark.requirement("R1", "R2", "R3", "R5")
+    @pytest.mark.parametrize(("args", "code", "names", "omit"), [(['--no-remote'], 2, ('remote', 'region'), ()), (['--local', '--region', 'asia'], 0, (), ()), (['--no-remote', '--region', 'north'], 0, (), ()), (['--region', 'asia'], 2, ('remote', 'local'), ()), (['--local'], 0, (), ()), (['--local', '--remote', '--region', 'asia'], 2, ('local', 'remote'), ('region',)), (['--remote', '--region', 'asia'], 0, (), ()), ([], 2, ('remote', 'local'), ()), (['--local', '--remote'], 2, ('local', 'remote'), ('region',)), (['--remote'], 2, ('remote', 'region'), ('local',))])
+    def test_option_rules_order_and_callback(args, code, names, omit):
+&gt;       deploy, calls = make_deploy()
+                        ^^^^^^^^^^^^^
+
+/tests/test_feature.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:10: in make_deploy
+    click.OptionRule.exclusive("local", "remote"),
+    ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'OptionRule'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: OptionRule
+
+src/click/__init__.py:144: AttributeError</failure></testcase><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args5-2-names5-omit5]" time="0.001"><failure message="AttributeError: OptionRule">args = ['--local', '--remote', '--region', 'asia'], code = 2
+names = ('local', 'remote'), omit = ('region',)
+
+    @pytest.mark.requirement("R1", "R2", "R3", "R5")
+    @pytest.mark.parametrize(("args", "code", "names", "omit"), [(['--no-remote'], 2, ('remote', 'region'), ()), (['--local', '--region', 'asia'], 0, (), ()), (['--no-remote', '--region', 'north'], 0, (), ()), (['--region', 'asia'], 2, ('remote', 'local'), ()), (['--local'], 0, (), ()), (['--local', '--remote', '--region', 'asia'], 2, ('local', 'remote'), ('region',)), (['--remote', '--region', 'asia'], 0, (), ()), ([], 2, ('remote', 'local'), ()), (['--local', '--remote'], 2, ('local', 'remote'), ('region',)), (['--remote'], 2, ('remote', 'region'), ('local',))])
+    def test_option_rules_order_and_callback(args, code, names, omit):
+&gt;       deploy, calls = make_deploy()
+                        ^^^^^^^^^^^^^
+
+/tests/test_feature.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:10: in make_deploy
+    click.OptionRule.exclusive("local", "remote"),
+    ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'OptionRule'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: OptionRule
+
+src/click/__init__.py:144: AttributeError</failure></testcase><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args6-0-names6-omit6]" time="0.001"><failure message="AttributeError: OptionRule">args = ['--remote', '--region', 'asia'], code = 0, names = (), omit = ()
+
+    @pytest.mark.requirement("R1", "R2", "R3", "R5")
+    @pytest.mark.parametrize(("args", "code", "names", "omit"), [(['--no-remote'], 2, ('remote', 'region'), ()), (['--local', '--region', 'asia'], 0, (), ()), (['--no-remote', '--region', 'north'], 0, (), ()), (['--region', 'asia'], 2, ('remote', 'local'), ()), (['--local'], 0, (), ()), (['--local', '--remote', '--region', 'asia'], 2, ('local', 'remote'), ('region',)), (['--remote', '--region', 'asia'], 0, (), ()), ([], 2, ('remote', 'local'), ()), (['--local', '--remote'], 2, ('local', 'remote'), ('region',)), (['--remote'], 2, ('remote', 'region'), ('local',))])
+    def test_option_rules_order_and_callback(args, code, names, omit):
+&gt;       deploy, calls = make_deploy()
+                        ^^^^^^^^^^^^^
+
+/tests/test_feature.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:10: in make_deploy
+    click.OptionRule.exclusive("local", "remote"),
+    ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'OptionRule'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: OptionRule
+
+src/click/__init__.py:144: AttributeError</failure></testcase><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args7-2-names7-omit7]" time="0.001"><failure message="AttributeError: OptionRule">args = [], code = 2, names = ('remote', 'local'), omit = ()
+
+    @pytest.mark.requirement("R1", "R2", "R3", "R5")
+    @pytest.mark.parametrize(("args", "code", "names", "omit"), [(['--no-remote'], 2, ('remote', 'region'), ()), (['--local', '--region', 'asia'], 0, (), ()), (['--no-remote', '--region', 'north'], 0, (), ()), (['--region', 'asia'], 2, ('remote', 'local'), ()), (['--local'], 0, (), ()), (['--local', '--remote', '--region', 'asia'], 2, ('local', 'remote'), ('region',)), (['--remote', '--region', 'asia'], 0, (), ()), ([], 2, ('remote', 'local'), ()), (['--local', '--remote'], 2, ('local', 'remote'), ('region',)), (['--remote'], 2, ('remote', 'region'), ('local',))])
+    def test_option_rules_order_and_callback(args, code, names, omit):
+&gt;       deploy, calls = make_deploy()
+                        ^^^^^^^^^^^^^
+
+/tests/test_feature.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:10: in make_deploy
+    click.OptionRule.exclusive("local", "remote"),
+    ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'OptionRule'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: OptionRule
+
+src/click/__init__.py:144: AttributeError</failure></testcase><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args8-2-names8-omit8]" time="0.001"><failure message="AttributeError: OptionRule">args = ['--local', '--remote'], code = 2, names = ('local', 'remote')
+omit = ('region',)
+
+    @pytest.mark.requirement("R1", "R2", "R3", "R5")
+    @pytest.mark.parametrize(("args", "code", "names", "omit"), [(['--no-remote'], 2, ('remote', 'region'), ()), (['--local', '--region', 'asia'], 0, (), ()), (['--no-remote', '--region', 'north'], 0, (), ()), (['--region', 'asia'], 2, ('remote', 'local'), ()), (['--local'], 0, (), ()), (['--local', '--remote', '--region', 'asia'], 2, ('local', 'remote'), ('region',)), (['--remote', '--region', 'asia'], 0, (), ()), ([], 2, ('remote', 'local'), ()), (['--local', '--remote'], 2, ('local', 'remote'), ('region',)), (['--remote'], 2, ('remote', 'region'), ('local',))])
+    def test_option_rules_order_and_callback(args, code, names, omit):
+&gt;       deploy, calls = make_deploy()
+                        ^^^^^^^^^^^^^
+
+/tests/test_feature.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:10: in make_deploy
+    click.OptionRule.exclusive("local", "remote"),
+    ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'OptionRule'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: OptionRule
+
+src/click/__init__.py:144: AttributeError</failure></testcase><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args9-2-names9-omit9]" time="0.001"><failure message="AttributeError: OptionRule">args = ['--remote'], code = 2, names = ('remote', 'region'), omit = ('local',)
+
+    @pytest.mark.requirement("R1", "R2", "R3", "R5")
+    @pytest.mark.parametrize(("args", "code", "names", "omit"), [(['--no-remote'], 2, ('remote', 'region'), ()), (['--local', '--region', 'asia'], 0, (), ()), (['--no-remote', '--region', 'north'], 0, (), ()), (['--region', 'asia'], 2, ('remote', 'local'), ()), (['--local'], 0, (), ()), (['--local', '--remote', '--region', 'asia'], 2, ('local', 'remote'), ('region',)), (['--remote', '--region', 'asia'], 0, (), ()), ([], 2, ('remote', 'local'), ()), (['--local', '--remote'], 2, ('local', 'remote'), ('region',)), (['--remote'], 2, ('remote', 'region'), ('local',))])
+    def test_option_rules_order_and_callback(args, code, names, omit):
+&gt;       deploy, calls = make_deploy()
+                        ^^^^^^^^^^^^^
+
+/tests/test_feature.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:10: in make_deploy
+    click.OptionRule.exclusive("local", "remote"),
+    ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'OptionRule'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: OptionRule
+
+src/click/__init__.py:144: AttributeError</failure></testcase><testcase classname="tests.test_feature" name="test_environment_counts_and_default_map_does_not" time="0.001"><failure message="AttributeError: OptionRule">@pytest.mark.requirement("R3")
+    def test_environment_counts_and_default_map_does_not():
+&gt;       deploy, calls = make_deploy()
+                        ^^^^^^^^^^^^^
+
+/tests/test_feature.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:10: in make_deploy
+    click.OptionRule.exclusive("local", "remote"),
+    ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'OptionRule'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: OptionRule
+
+src/click/__init__.py:144: AttributeError</failure></testcase><testcase classname="tests.test_feature" name="test_prompt_is_an_active_source" time="0.001"><failure message="AttributeError: OptionRule">@pytest.mark.requirement("R3", "R5")
+    def test_prompt_is_an_active_source():
+&gt;       @click.command(option_rules=[click.OptionRule.requires("remote", "region")])
+                                     ^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'OptionRule'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: OptionRule
+
+src/click/__init__.py:144: AttributeError</failure></testcase><testcase classname="tests.test_feature" name="test_unknown_argument_and_internal_names[missing]" time="0.001"><failure message="AttributeError: OptionRule">name = 'missing'
+
+    @pytest.mark.requirement("R4")
+    @pytest.mark.parametrize("name", ["missing", "item", "internal"])
+    def test_unknown_argument_and_internal_names(name):
+&gt;       @click.command(option_rules=[click.OptionRule.at_least_one(name)])
+                                     ^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'OptionRule'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: OptionRule
+
+src/click/__init__.py:144: AttributeError</failure></testcase><testcase classname="tests.test_feature" name="test_unknown_argument_and_internal_names[item]" time="0.001"><failure message="AttributeError: OptionRule">name = 'item'
+
+    @pytest.mark.requirement("R4")
+    @pytest.mark.parametrize("name", ["missing", "item", "internal"])
+    def test_unknown_argument_and_internal_names(name):
+&gt;       @click.command(option_rules=[click.OptionRule.at_least_one(name)])
+                                     ^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'OptionRule'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: OptionRule
+
+src/click/__init__.py:144: AttributeError</failure></testcase><testcase classname="tests.test_feature" name="test_unknown_argument_and_internal_names[internal]" time="0.001"><failure message="AttributeError: OptionRule">name = 'internal'
+
+    @pytest.mark.requirement("R4")
+    @pytest.mark.parametrize("name", ["missing", "item", "internal"])
+    def test_unknown_argument_and_internal_names(name):
+&gt;       @click.command(option_rules=[click.OptionRule.at_least_one(name)])
+                                     ^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'OptionRule'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: OptionRule
+
+src/click/__init__.py:144: AttributeError</failure></testcase><testcase classname="tests.test_feature" name="test_invalid_members" time="0.001"><failure message="AttributeError: OptionRule">@pytest.mark.requirement("R4")
+    def test_invalid_members():
+        for members in ((), ("remote", "remote"), ("",), (None,)):
+            with pytest.raises(ValueError):
+&gt;               click.OptionRule.exclusive(*members)
+                ^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'OptionRule'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: OptionRule
+
+src/click/__init__.py:144: AttributeError</failure></testcase><testcase classname="tests.test_feature" name="test_eager_help_resilient_parsing_and_group_rules" time="0.001"><failure message="AttributeError: OptionRule">@pytest.mark.requirement("R5")
+    def test_eager_help_resilient_parsing_and_group_rules():
+&gt;       deploy, calls = make_deploy()
+                        ^^^^^^^^^^^^^
+
+/tests/test_feature.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:10: in make_deploy
+    click.OptionRule.exclusive("local", "remote"),
+    ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'OptionRule'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: OptionRule
+
+src/click/__init__.py:144: AttributeError</failure></testcase></testsuite></testsuites>

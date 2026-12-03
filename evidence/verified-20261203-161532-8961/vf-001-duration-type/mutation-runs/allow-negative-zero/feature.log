@@ -1,0 +1,21 @@
+........................F............                                    [100%]
+=================================== FAILURES ===================================
+___________________________ test_invalid_input[-0s] ____________________________
+
+source = '-0s'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("source", [
+        "", "-", "10", "1x", "1h2h", "5m1h", "2H", "2.5s", "+2s", "-0s",
+        "-1d1m", "1h 2m", " 2s", "2s\n", "١s", "1000000000d", 60, b"1m",
+    ])
+    def test_invalid_input(source):
+>       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'click.exceptions.BadParameter'>
+
+/tests/test_feature.py:41: Failed
+------ generated xml file: /logs/verifier/allow-negative-zero/feature.xml ------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_invalid_input[-0s] - Failed: DID NOT RA...
+1 failed, 36 passed in 1.06s

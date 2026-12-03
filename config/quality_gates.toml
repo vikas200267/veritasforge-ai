@@ -1,0 +1,4 @@
+minimum_mutation_score = 0.90
+repetitions = 3
+maximum_workers = 4
+harbor_version = "0.25.0"

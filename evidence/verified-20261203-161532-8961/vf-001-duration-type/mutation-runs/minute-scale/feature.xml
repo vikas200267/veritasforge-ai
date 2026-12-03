@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="37" time="11.882" timestamp="2026-12-03T16:37:12.293018+00:00" hostname="9c15924bdba9"><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[2h30m-9000]" time="0.006"><failure message="AssertionError: assert '10800\n' == '9000\n'&#10;  &#10;  - 9000&#10;  + 10800">value = '2h30m', seconds = 9000
+
+    @pytest.mark.requirement("R1", "R5")
+    @pytest.mark.parametrize(("value", "seconds"), [('2h30m', 9000), ('1d', 86400), ('1h61m59s', 7319), ('03s', 3), ('0s', 0), ('1h0m59s', 3659), ('7h61m59s', 28919), ('1h0m1s', 3601), ('1h61m1s', 7261), ('30s', 30), ('7h0m59s', 25259), ('7h0m1s', 25201), ('7h61m1s', 28861), ('5m', 300)])
+    def test_duration_conversion_and_cli(value, seconds):
+        @click.command()
+        @click.option("--span", type=click.Duration(), required=True)
+        def command(span):
+            assert isinstance(span, timedelta)
+            click.echo(int(span.total_seconds()))
+    
+        result = CliRunner().invoke(command, ["--span", value])
+        assert result.exit_code == 0, result.output
+&gt;       assert result.output == f"{seconds}\n"
+E       AssertionError: assert '10800\n' == '9000\n'
+E         
+E         - 9000
+E         + 10800
+
+/tests/test_feature.py:21: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[1d-86400]" time="0.002" /><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[1h61m59s-7319]" time="0.003"><failure message="AssertionError: assert '10979\n' == '7319\n'&#10;  &#10;  - 7319&#10;  + 10979">value = '1h61m59s', seconds = 7319
+
+    @pytest.mark.requirement("R1", "R5")
+    @pytest.mark.parametrize(("value", "seconds"), [('2h30m', 9000), ('1d', 86400), ('1h61m59s', 7319), ('03s', 3), ('0s', 0), ('1h0m59s', 3659), ('7h61m59s', 28919), ('1h0m1s', 3601), ('1h61m1s', 7261), ('30s', 30), ('7h0m59s', 25259), ('7h0m1s', 25201), ('7h61m1s', 28861), ('5m', 300)])
+    def test_duration_conversion_and_cli(value, seconds):
+        @click.command()
+        @click.option("--span", type=click.Duration(), required=True)
+        def command(span):
+            assert isinstance(span, timedelta)
+            click.echo(int(span.total_seconds()))
+    
+        result = CliRunner().invoke(command, ["--span", value])
+        assert result.exit_code == 0, result.output
+&gt;       assert result.output == f"{seconds}\n"
+E       AssertionError: assert '10979\n' == '7319\n'
+E         
+E         - 7319
+E         + 10979
+
+/tests/test_feature.py:21: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[03s-3]" time="0.001" /><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[0s-0]" time="0.001" /><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[1h0m59s-3659]" time="0.002" /><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[7h61m59s-28919]" time="0.003"><failure message="AssertionError: assert '32579\n' == '28919\n'&#10;  &#10;  - 28919&#10;  + 32579">value = '7h61m59s', seconds = 28919
+
+    @pytest.mark.requirement("R1", "R5")
+    @pytest.mark.parametrize(("value", "seconds"), [('2h30m', 9000), ('1d', 86400), ('1h61m59s', 7319), ('03s', 3), ('0s', 0), ('1h0m59s', 3659), ('7h61m59s', 28919), ('1h0m1s', 3601), ('1h61m1s', 7261), ('30s', 30), ('7h0m59s', 25259), ('7h0m1s', 25201), ('7h61m1s', 28861), ('5m', 300)])
+    def test_duration_conversion_and_cli(value, seconds):
+        @click.command()
+        @click.option("--span", type=click.Duration(), required=True)
+        def command(span):
+            assert isinstance(span, timedelta)
+            click.echo(int(span.total_seconds()))
+    
+        result = CliRunner().invoke(command, ["--span", value])
+        assert result.exit_code == 0, result.output
+&gt;       assert result.output == f"{seconds}\n"
+E       AssertionError: assert '32579\n' == '28919\n'
+E         
+E         - 28919
+E         + 32579
+
+/tests/test_feature.py:21: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[1h0m1s-3601]" time="0.002" /><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[1h61m1s-7261]" time="0.002"><failure message="AssertionError: assert '10921\n' == '7261\n'&#10;  &#10;  - 7261&#10;  + 10921">value = '1h61m1s', seconds = 7261
+
+    @pytest.mark.requirement("R1", "R5")
+    @pytest.mark.parametrize(("value", "seconds"), [('2h30m', 9000), ('1d', 86400), ('1h61m59s', 7319), ('03s', 3), ('0s', 0), ('1h0m59s', 3659), ('7h61m59s', 28919), ('1h0m1s', 3601), ('1h61m1s', 7261), ('30s', 30), ('7h0m59s', 25259), ('7h0m1s', 25201), ('7h61m1s', 28861), ('5m', 300)])
+    def test_duration_conversion_and_cli(value, seconds):
+        @click.command()
+        @click.option("--span", type=click.Duration(), required=True)
+        def command(span):
+            assert isinstance(span, timedelta)
+            click.echo(int(span.total_seconds()))
+    
+        result = CliRunner().invoke(command, ["--span", value])
+        assert result.exit_code == 0, result.output
+&gt;       assert result.output == f"{seconds}\n"
+E       AssertionError: assert '10921\n' == '7261\n'
+E         
+E         - 7261
+E         + 10921
+
+/tests/test_feature.py:21: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[30s-30]" time="0.003" /><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[7h0m59s-25259]" time="0.001" /><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[7h0m1s-25201]" time="0.003" /><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[7h61m1s-28861]" time="0.003"><failure message="AssertionError: assert '32521\n' == '28861\n'&#10;  &#10;  - 28861&#10;  + 32521">value = '7h61m1s', seconds = 28861
+
+    @pytest.mark.requirement("R1", "R5")
+    @pytest.mark.parametrize(("value", "seconds"), [('2h30m', 9000), ('1d', 86400), ('1h61m59s', 7319), ('03s', 3), ('0s', 0), ('1h0m59s', 3659), ('7h61m59s', 28919), ('1h0m1s', 3601), ('1h61m1s', 7261), ('30s', 30), ('7h0m59s', 25259), ('7h0m1s', 25201), ('7h61m1s', 28861), ('5m', 300)])
+    def test_duration_conversion_and_cli(value, seconds):
+        @click.command()
+        @click.option("--span", type=click.Duration(), required=True)
+        def command(span):
+            assert isinstance(span, timedelta)
+            click.echo(int(span.total_seconds()))
+    
+        result = CliRunner().invoke(command, ["--span", value])
+        assert result.exit_code == 0, result.output
+&gt;       assert result.output == f"{seconds}\n"
+E       AssertionError: assert '32521\n' == '28861\n'
+E         
+E         - 28861
+E         + 32521
+
+/tests/test_feature.py:21: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_duration_conversion_and_cli[5m-300]" time="0.003"><failure message="AssertionError: assert '600\n' == '300\n'&#10;  &#10;  - 300&#10;  ? ^&#10;  + 600&#10;  ? ^">value = '5m', seconds = 300
+
+    @pytest.mark.requirement("R1", "R5")
+    @pytest.mark.parametrize(("value", "seconds"), [('2h30m', 9000), ('1d', 86400), ('1h61m59s', 7319), ('03s', 3), ('0s', 0), ('1h0m59s', 3659), ('7h61m59s', 28919), ('1h0m1s', 3601), ('1h61m1s', 7261), ('30s', 30), ('7h0m59s', 25259), ('7h0m1s', 25201), ('7h61m1s', 28861), ('5m', 300)])
+    def test_duration_conversion_and_cli(value, seconds):
+        @click.command()
+        @click.option("--span", type=click.Duration(), required=True)
+        def command(span):
+            assert isinstance(span, timedelta)
+            click.echo(int(span.total_seconds()))
+    
+        result = CliRunner().invoke(command, ["--span", value])
+        assert result.exit_code == 0, result.output
+&gt;       assert result.output == f"{seconds}\n"
+E       AssertionError: assert '600\n' == '300\n'
+E         
+E         - 300
+E         ? ^
+E         + 600
+E         ? ^
+
+/tests/test_feature.py:21: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_compound_duration_arithmetic" time="10.022"><failure message="AssertionError: assert datetime.timedelta(seconds=120) == datetime.timedelta(seconds=60)&#10; +  where datetime.timedelta(seconds=120) = &lt;click.types.Duration object at 0x7d948927c4a0&gt;('0d0h1m0s')&#10; +    where &lt;click.types.Duration object at 0x7d948927c4a0&gt; = &lt;class 'click.types.Duration'&gt;(allow_negative=True)&#10; +      where &lt;class 'click.types.Duration'&gt; = click.Duration&#10; +  and   datetime.timedelta(seconds=60) = timedelta(seconds=60)&#10;Falsifying example: test_compound_duration_arithmetic(&#10;    # The test always failed when commented parts were varied together.&#10;    days=0,  # or any other generated value&#10;    hours=0,  # or any other generated value&#10;    minutes=1,&#10;    seconds=0,  # or any other generated value&#10;    negative=False,  # or any other generated value&#10;)">@pytest.mark.requirement("R1", "R3")
+&gt;   @given(days=st.integers(0, 12), hours=st.integers(0, 49),
+                   ^^^
+           minutes=st.integers(0, 120), seconds=st.integers(0, 120), negative=st.booleans())
+
+/tests/test_feature.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+days = 0, hours = 0, minutes = 1, seconds = 0, negative = False
+
+    @pytest.mark.requirement("R1", "R3")
+    @given(days=st.integers(0, 12), hours=st.integers(0, 49),
+           minutes=st.integers(0, 120), seconds=st.integers(0, 120), negative=st.booleans())
+    @settings(max_examples=35, derandomize=True, database=None)
+    def test_compound_duration_arithmetic(days, hours, minutes, seconds, negative):
+        sign = "-" if negative else ""
+        source = f"{sign}{days}d{hours}h{minutes}m{seconds}s"
+        expected = (days * 86400 + hours * 3600 + minutes * 60 + seconds) * (-1 if negative else 1)
+&gt;       assert click.Duration(allow_negative=True)(source) == timedelta(seconds=expected)
+E       AssertionError: assert datetime.timedelta(seconds=120) == datetime.timedelta(seconds=60)
+E        +  where datetime.timedelta(seconds=120) = &lt;click.types.Duration object at 0x7d948927c4a0&gt;('0d0h1m0s')
+E        +    where &lt;click.types.Duration object at 0x7d948927c4a0&gt; = &lt;class 'click.types.Duration'&gt;(allow_negative=True)
+E        +      where &lt;class 'click.types.Duration'&gt; = click.Duration
+E        +  and   datetime.timedelta(seconds=60) = timedelta(seconds=60)
+E       Falsifying example: test_compound_duration_arithmetic(
+E           # The test always failed when commented parts were varied together.
+E           days=0,  # or any other generated value
+E           hours=0,  # or any other generated value
+E           minutes=1,
+E           seconds=0,  # or any other generated value
+E           negative=False,  # or any other generated value
+E       )
+
+/tests/test_feature.py:32: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_invalid_input[]" time="0.002" /><testcase classname="tests.test_feature" name="test_invalid_input[-]" time="0.002" /><testcase classname="tests.test_feature" name="test_invalid_input[10]" time="0.002" /><testcase classname="tests.test_feature" name="test_invalid_input[1x]" time="0.003" /><testcase classname="tests.test_feature" name="test_invalid_input[1h2h]" time="0.002" /><testcase classname="tests.test_feature" name="test_invalid_input[5m1h]" time="0.002" /><testcase classname="tests.test_feature" name="test_invalid_input[2H]" time="0.002" /><testcase classname="tests.test_feature" name="test_invalid_input[2.5s]" time="0.001" /><testcase classname="tests.test_feature" name="test_invalid_input[+2s]" time="0.002" /><testcase classname="tests.test_feature" name="test_invalid_input[-0s]" time="0.002" /><testcase classname="tests.test_feature" name="test_invalid_input[-1d1m]" time="0.001" /><testcase classname="tests.test_feature" name="test_invalid_input[1h 2m]" time="0.002" /><testcase classname="tests.test_feature" name="test_invalid_input[ 2s]" time="0.002" /><testcase classname="tests.test_feature" name="test_invalid_input[2s\n]" time="0.001" /><testcase classname="tests.test_feature" name="test_invalid_input[\u0661s]" time="0.002" /><testcase classname="tests.test_feature" name="test_invalid_input[1000000000d]" time="0.001" /><testcase classname="tests.test_feature" name="test_invalid_input[60]" time="0.001" /><testcase classname="tests.test_feature" name="test_invalid_input[1m]" time="0.002" /><testcase classname="tests.test_feature" name="test_programmatic_negative_and_none" time="0.002" /><testcase classname="tests.test_feature" name="test_inclusive_bounds_and_configuration" time="0.002" /><testcase classname="tests.test_feature" name="test_cli_default_and_metavar[5m]" time="0.004"><failure message="AssertionError: assert '600.0\n' == '300.0\n'&#10;  &#10;  - 300.0&#10;  ? ^&#10;  + 600.0&#10;  ? ^">default = '5m'
+
+    @pytest.mark.requirement("R5")
+    @pytest.mark.parametrize("default", ("5m", timedelta(seconds=300)))
+    def test_cli_default_and_metavar(default):
+        @click.command()
+        @click.option("--span", type=click.Duration(), default=default)
+        def command(span):
+            click.echo(span.total_seconds())
+    
+        runner = CliRunner()
+&gt;       assert runner.invoke(command).output == "300.0\n"
+E       AssertionError: assert '600.0\n' == '300.0\n'
+E         
+E         - 300.0
+E         ? ^
+E         + 600.0
+E         ? ^
+
+/tests/test_feature.py:80: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_cli_default_and_metavar[default1]" time="0.008" /></testsuite></testsuites>

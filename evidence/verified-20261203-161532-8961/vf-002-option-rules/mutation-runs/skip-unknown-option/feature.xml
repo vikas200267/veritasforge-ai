@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="17" time="0.325" timestamp="2026-12-03T16:41:29.054286+00:00" hostname="1901c34f4b74"><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args0-2-names0-omit0]" time="0.004" /><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args1-0-names1-omit1]" time="0.002" /><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args2-0-names2-omit2]" time="0.002" /><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args3-2-names3-omit3]" time="0.001" /><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args4-0-names4-omit4]" time="0.001" /><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args5-2-names5-omit5]" time="0.001" /><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args6-0-names6-omit6]" time="0.001" /><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args7-2-names7-omit7]" time="0.002" /><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args8-2-names8-omit8]" time="0.001" /><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args9-2-names9-omit9]" time="0.001" /><testcase classname="tests.test_feature" name="test_environment_counts_and_default_map_does_not" time="0.002" /><testcase classname="tests.test_feature" name="test_prompt_is_an_active_source" time="0.001" /><testcase classname="tests.test_feature" name="test_unknown_argument_and_internal_names[missing]" time="0.002"><failure message="assert False&#10; +  where False = isinstance(SystemExit(2), ValueError)&#10; +    where SystemExit(2) = &lt;Result SystemExit(2)&gt;.exception">name = 'missing'
+
+    @pytest.mark.requirement("R4")
+    @pytest.mark.parametrize("name", ["missing", "item", "internal"])
+    def test_unknown_argument_and_internal_names(name):
+        @click.command(option_rules=[click.OptionRule.at_least_one(name)])
+        @click.argument("item", required=False)
+        @click.option("--internal", is_flag=True, expose_value=False)
+        def command(item):
+            pytest.fail("the command ran with an invalid option rule")
+    
+        result = CliRunner().invoke(command)
+&gt;       assert isinstance(result.exception, ValueError)
+E       assert False
+E        +  where False = isinstance(SystemExit(2), ValueError)
+E        +    where SystemExit(2) = &lt;Result SystemExit(2)&gt;.exception
+
+/tests/test_feature.py:75: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_unknown_argument_and_internal_names[item]" time="0.002"><failure message="assert False&#10; +  where False = isinstance(SystemExit(2), ValueError)&#10; +    where SystemExit(2) = &lt;Result SystemExit(2)&gt;.exception">name = 'item'
+
+    @pytest.mark.requirement("R4")
+    @pytest.mark.parametrize("name", ["missing", "item", "internal"])
+    def test_unknown_argument_and_internal_names(name):
+        @click.command(option_rules=[click.OptionRule.at_least_one(name)])
+        @click.argument("item", required=False)
+        @click.option("--internal", is_flag=True, expose_value=False)
+        def command(item):
+            pytest.fail("the command ran with an invalid option rule")
+    
+        result = CliRunner().invoke(command)
+&gt;       assert isinstance(result.exception, ValueError)
+E       assert False
+E        +  where False = isinstance(SystemExit(2), ValueError)
+E        +    where SystemExit(2) = &lt;Result SystemExit(2)&gt;.exception
+
+/tests/test_feature.py:75: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_unknown_argument_and_internal_names[internal]" time="0.002"><failure message="assert False&#10; +  where False = isinstance(SystemExit(2), ValueError)&#10; +    where SystemExit(2) = &lt;Result SystemExit(2)&gt;.exception">name = 'internal'
+
+    @pytest.mark.requirement("R4")
+    @pytest.mark.parametrize("name", ["missing", "item", "internal"])
+    def test_unknown_argument_and_internal_names(name):
+        @click.command(option_rules=[click.OptionRule.at_least_one(name)])
+        @click.argument("item", required=False)
+        @click.option("--internal", is_flag=True, expose_value=False)
+        def command(item):
+            pytest.fail("the command ran with an invalid option rule")
+    
+        result = CliRunner().invoke(command)
+&gt;       assert isinstance(result.exception, ValueError)
+E       assert False
+E        +  where False = isinstance(SystemExit(2), ValueError)
+E        +    where SystemExit(2) = &lt;Result SystemExit(2)&gt;.exception
+
+/tests/test_feature.py:75: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_invalid_members" time="0.001" /><testcase classname="tests.test_feature" name="test_eager_help_resilient_parsing_and_group_rules" time="0.003" /></testsuite></testsuites>

@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="10" skipped="0" tests="10" time="0.983" timestamp="2026-12-03T16:35:07.564168+00:00" hostname="f43570770450"><testcase classname="tests.test_feature" name="test_routes_with_and_without_an_explicit_command[args0-status-True]" time="0.002"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'default_command'">args = ['--verbose'], command = 'status', verbose = True
+
+    @pytest.mark.requirement("R1", "R2", "R4")
+    @pytest.mark.parametrize(("args", "command", "verbose"), [(['--verbose'], 'status', True), (['sync'], 'sync', False), (['--verbose', 'sync'], 'sync', True), (['status'], 'status', False), ([], 'status', False), (['--verbose', 'status'], 'status', True)])
+    def test_routes_with_and_without_an_explicit_command(args, command, verbose):
+&gt;       tool, calls = make_group()
+                      ^^^^^^^^^^^^
+
+/tests/test_feature.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:9: in make_group
+    @click.group(default_command="status", **settings)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x74b011896f30&gt;
+name = 'tool', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': &lt;function make_group.&lt;locals&gt;.tool at 0x74b010e7ba60&gt;, 'default_command': 'status', 'help': None, 'params': [&lt;Option verbose&gt;]}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1721: TypeError</failure></testcase><testcase classname="tests.test_feature" name="test_routes_with_and_without_an_explicit_command[args1-sync-False]" time="0.001"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'default_command'">args = ['sync'], command = 'sync', verbose = False
+
+    @pytest.mark.requirement("R1", "R2", "R4")
+    @pytest.mark.parametrize(("args", "command", "verbose"), [(['--verbose'], 'status', True), (['sync'], 'sync', False), (['--verbose', 'sync'], 'sync', True), (['status'], 'status', False), ([], 'status', False), (['--verbose', 'status'], 'status', True)])
+    def test_routes_with_and_without_an_explicit_command(args, command, verbose):
+&gt;       tool, calls = make_group()
+                      ^^^^^^^^^^^^
+
+/tests/test_feature.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:9: in make_group
+    @click.group(default_command="status", **settings)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x74b01111b110&gt;
+name = 'tool', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': &lt;function make_group.&lt;locals&gt;.tool at 0x74b010ebc0e0&gt;, 'default_command': 'status', 'help': None, 'params': [&lt;Option verbose&gt;]}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1721: TypeError</failure></testcase><testcase classname="tests.test_feature" name="test_routes_with_and_without_an_explicit_command[args2-sync-True]" time="0.001"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'default_command'">args = ['--verbose', 'sync'], command = 'sync', verbose = True
+
+    @pytest.mark.requirement("R1", "R2", "R4")
+    @pytest.mark.parametrize(("args", "command", "verbose"), [(['--verbose'], 'status', True), (['sync'], 'sync', False), (['--verbose', 'sync'], 'sync', True), (['status'], 'status', False), ([], 'status', False), (['--verbose', 'status'], 'status', True)])
+    def test_routes_with_and_without_an_explicit_command(args, command, verbose):
+&gt;       tool, calls = make_group()
+                      ^^^^^^^^^^^^
+
+/tests/test_feature.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:9: in make_group
+    @click.group(default_command="status", **settings)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x74b01115d8b0&gt;
+name = 'tool', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': &lt;function make_group.&lt;locals&gt;.tool at 0x74b010ebc540&gt;, 'default_command': 'status', 'help': None, 'params': [&lt;Option verbose&gt;]}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1721: TypeError</failure></testcase><testcase classname="tests.test_feature" name="test_routes_with_and_without_an_explicit_command[args3-status-False]" time="0.001"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'default_command'">args = ['status'], command = 'status', verbose = False
+
+    @pytest.mark.requirement("R1", "R2", "R4")
+    @pytest.mark.parametrize(("args", "command", "verbose"), [(['--verbose'], 'status', True), (['sync'], 'sync', False), (['--verbose', 'sync'], 'sync', True), (['status'], 'status', False), ([], 'status', False), (['--verbose', 'status'], 'status', True)])
+    def test_routes_with_and_without_an_explicit_command(args, command, verbose):
+&gt;       tool, calls = make_group()
+                      ^^^^^^^^^^^^
+
+/tests/test_feature.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:9: in make_group
+    @click.group(default_command="status", **settings)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x74b01115c5c0&gt;
+name = 'tool', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': &lt;function make_group.&lt;locals&gt;.tool at 0x74b010ebca40&gt;, 'default_command': 'status', 'help': None, 'params': [&lt;Option verbose&gt;]}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1721: TypeError</failure></testcase><testcase classname="tests.test_feature" name="test_routes_with_and_without_an_explicit_command[args4-status-False]" time="0.002"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'default_command'">args = [], command = 'status', verbose = False
+
+    @pytest.mark.requirement("R1", "R2", "R4")
+    @pytest.mark.parametrize(("args", "command", "verbose"), [(['--verbose'], 'status', True), (['sync'], 'sync', False), (['--verbose', 'sync'], 'sync', True), (['status'], 'status', False), ([], 'status', False), (['--verbose', 'status'], 'status', True)])
+    def test_routes_with_and_without_an_explicit_command(args, command, verbose):
+&gt;       tool, calls = make_group()
+                      ^^^^^^^^^^^^
+
+/tests/test_feature.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:9: in make_group
+    @click.group(default_command="status", **settings)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x74b01111b440&gt;
+name = 'tool', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': &lt;function make_group.&lt;locals&gt;.tool at 0x74b010ebcf40&gt;, 'default_command': 'status', 'help': None, 'params': [&lt;Option verbose&gt;]}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1721: TypeError</failure></testcase><testcase classname="tests.test_feature" name="test_routes_with_and_without_an_explicit_command[args5-status-True]" time="0.001"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'default_command'">args = ['--verbose', 'status'], command = 'status', verbose = True
+
+    @pytest.mark.requirement("R1", "R2", "R4")
+    @pytest.mark.parametrize(("args", "command", "verbose"), [(['--verbose'], 'status', True), (['sync'], 'sync', False), (['--verbose', 'sync'], 'sync', True), (['status'], 'status', False), ([], 'status', False), (['--verbose', 'status'], 'status', True)])
+    def test_routes_with_and_without_an_explicit_command(args, command, verbose):
+&gt;       tool, calls = make_group()
+                      ^^^^^^^^^^^^
+
+/tests/test_feature.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:9: in make_group
+    @click.group(default_command="status", **settings)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x74b01115c7d0&gt;
+name = 'tool', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': &lt;function make_group.&lt;locals&gt;.tool at 0x74b010ebc0e0&gt;, 'default_command': 'status', 'help': None, 'params': [&lt;Option verbose&gt;]}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1721: TypeError</failure></testcase><testcase classname="tests.test_feature" name="test_unknown_tokens_and_missing_default" time="0.001"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'default_command'">@pytest.mark.requirement("R2")
+    def test_unknown_tokens_and_missing_default():
+&gt;       tool, calls = make_group()
+                      ^^^^^^^^^^^^
+
+/tests/test_feature.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:9: in make_group
+    @click.group(default_command="status", **settings)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x74b011167ad0&gt;
+name = 'tool', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': &lt;function make_group.&lt;locals&gt;.tool at 0x74b010ebd440&gt;, 'default_command': 'status', 'help': None, 'params': [&lt;Option verbose&gt;]}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1721: TypeError</failure></testcase><testcase classname="tests.test_feature" name="test_text_help_and_explicit_no_args_are_preserved" time="0.001"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'default_command'">@pytest.mark.requirement("R3", "R4")
+    def test_text_help_and_explicit_no_args_are_preserved():
+&gt;       tool, calls = make_group(no_args_is_help=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:9: in make_group
+    @click.group(default_command="status", **settings)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x74b011165c10&gt;
+name = 'tool', commands = None, invoke_without_command = False
+no_args_is_help = True, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': &lt;function make_group.&lt;locals&gt;.tool at 0x74b010ebd940&gt;, 'default_command': 'status', 'help': None, 'params': [&lt;Option verbose&gt;]}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1721: TypeError</failure></testcase><testcase classname="tests.test_feature" name="test_nested_defaults_with_invoke_without_command" time="0.001"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'default_command'">@pytest.mark.requirement("R3", "R4")
+    def test_nested_defaults_with_invoke_without_command():
+        calls = []
+    
+&gt;       @click.group(default_command="nested", invoke_without_command=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x74b01115e900&gt;
+name = 'parent', commands = None, invoke_without_command = True
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': &lt;function test_nested_defaults_with_invoke_without_command.&lt;locals&gt;.parent at 0x74b010ebdd00&gt;, 'default_command': 'nested', 'help': None, 'params': []}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1721: TypeError</failure></testcase><testcase classname="tests.test_feature" name="test_resilient_parsing_and_invalid_configurations" time="0.001"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'default_command'">@pytest.mark.requirement("R5")
+    def test_resilient_parsing_and_invalid_configurations():
+        with pytest.raises(ValueError):
+&gt;           click.Group(default_command="status", chain=True)
+
+/tests/test_feature.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x74b0111651c0&gt;
+name = None, commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = True
+result_callback = None, kwargs = {'default_command': 'status'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1721: TypeError</failure></testcase></testsuite></testsuites>

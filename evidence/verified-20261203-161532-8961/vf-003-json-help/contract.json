@@ -1,0 +1,41 @@
+{
+  "id": "vf-003-json-help",
+  "title": "Versioned JSON command help",
+  "subsystem": "help generation",
+  "difficulty": "medium",
+  "anchor": "click.core:Command.get_help_option",
+  "summary": "Provide an opt-in JSON help entry point with a stable, deliberate schema that tools can consume without evaluating application logic.",
+  "example": "@click.command(add_help_json=True)\n# mycli --help-json",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Accept `add_help_json=False` on `click.Command` and its decorators. When enabled and unclaimed, `--help-json` eagerly prints a single JSON object and exits successfully without executing the command or resolving ordinary required options."
+    },
+    {
+      "id": "R2",
+      "text": "Always emit `schema_version` (the integer `1`), `name` (the invoked command name), `help` (the declared help text or null), `parameters` (an array), and `commands` (an array). Include each declared visible parameter in declaration order with `kind` (`option` or `argument`), `name`, `type` (the Click type's name, with its class name as a fallback), `required`, `help` (text or null), and `flags` (primary and secondary option names, or an empty array for arguments)."
+    },
+    {
+      "id": "R3",
+      "text": "Exclude hidden options, hidden subcommands, automatically injected help flags, defaults and environment values from the JSON. Include visible immediate subcommands as objects containing `name` and `help`, sorted by registered name. A subcommand can opt into its own JSON help and reports the registered invocation name."
+    },
+    {
+      "id": "R4",
+      "text": "Keep ordinary `--help` as text and list the JSON flag when it is active. If a declared option (including any secondary spelling) or the effective text help option already owns `--help-json`, keep that option's original behavior and do not inject a second flag."
+    },
+    {
+      "id": "R5",
+      "text": "Do not change flag parsing when JSON help is disabled or run the JSON help action during resilient parsing. Help must remain serializable for unusual defaults and non-ASCII descriptions."
+    }
+  ],
+  "novelty_symbols": [
+    "click.core:Command.__init__@add_help_json",
+    "click.core:Command.get_json_help"
+  ],
+  "search_terms": [
+    "JSON help",
+    "machine readable help",
+    "structured help"
+  ],
+  "recipe": "json_help"
+}

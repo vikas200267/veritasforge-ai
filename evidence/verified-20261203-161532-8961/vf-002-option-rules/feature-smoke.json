@@ -1,0 +1,26 @@
+{
+  "nop": {
+    "feature": {
+      "failed": 17,
+      "selected": 17
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.0,
+    "returncode": 0,
+    "seconds": 3.229,
+    "log_directory": "feature-smoke"
+  },
+  "oracle": {
+    "feature": {
+      "passed": 17,
+      "selected": 17
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 1.0,
+    "returncode": 0,
+    "seconds": 3.235,
+    "log_directory": "feature-smoke"
+  }
+}

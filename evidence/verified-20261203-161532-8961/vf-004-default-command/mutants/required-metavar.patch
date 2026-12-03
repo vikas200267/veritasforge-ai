@@ -1,0 +1,36 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index de129ec..a573570 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1716,6 +1716,8 @@ class Group(Command):
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+         result_callback: t.Callable[..., t.Any] | None = None,
++        *,
++        default_command: str | None = None,
+         **kwargs: t.Any,
+     ) -> None:
+         super().__init__(name, **kwargs)
+@@ -1728,8 +1730,12 @@ class Group(Command):
+         #: The registered subcommands by their exported names.
+         self.commands = commands
+ 
++        if default_command == '' or (default_command is not None and chain):
++            raise ValueError('A default command requires a nonempty name and a non-chained group.')
++        self.default_command = default_command
++
+         if no_args_is_help is None:
+-            no_args_is_help = not invoke_without_command
++            no_args_is_help = not invoke_without_command and default_command is None
+ 
+         self.no_args_is_help = no_args_is_help
+         self.invoke_without_command = invoke_without_command
+@@ -1986,6 +1992,8 @@ class Group(Command):
+             raise NoArgsIsHelpError(ctx)
+ 
+         rest = super().parse_args(ctx, args)
++        if not rest and self.default_command is not None and not ctx.resilient_parsing:
++            rest = [self.default_command]
+ 
+         if self.chain:
+             ctx._protected_args = rest

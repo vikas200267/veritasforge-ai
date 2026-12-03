@@ -1,0 +1,68 @@
+............FFF..                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_unknown_argument_and_internal_names[missing] _______________
+
+name = 'missing'
+
+    @pytest.mark.requirement("R4")
+    @pytest.mark.parametrize("name", ["missing", "item", "internal"])
+    def test_unknown_argument_and_internal_names(name):
+        @click.command(option_rules=[click.OptionRule.at_least_one(name)])
+        @click.argument("item", required=False)
+        @click.option("--internal", is_flag=True, expose_value=False)
+        def command(item):
+            pytest.fail("the command ran with an invalid option rule")
+    
+        result = CliRunner().invoke(command)
+>       assert isinstance(result.exception, ValueError)
+E       assert False
+E        +  where False = isinstance(SystemExit(2), ValueError)
+E        +    where SystemExit(2) = <Result SystemExit(2)>.exception
+
+/tests/test_feature.py:75: AssertionError
+________________ test_unknown_argument_and_internal_names[item] ________________
+
+name = 'item'
+
+    @pytest.mark.requirement("R4")
+    @pytest.mark.parametrize("name", ["missing", "item", "internal"])
+    def test_unknown_argument_and_internal_names(name):
+        @click.command(option_rules=[click.OptionRule.at_least_one(name)])
+        @click.argument("item", required=False)
+        @click.option("--internal", is_flag=True, expose_value=False)
+        def command(item):
+            pytest.fail("the command ran with an invalid option rule")
+    
+        result = CliRunner().invoke(command)
+>       assert isinstance(result.exception, ValueError)
+E       assert False
+E        +  where False = isinstance(SystemExit(2), ValueError)
+E        +    where SystemExit(2) = <Result SystemExit(2)>.exception
+
+/tests/test_feature.py:75: AssertionError
+______________ test_unknown_argument_and_internal_names[internal] ______________
+
+name = 'internal'
+
+    @pytest.mark.requirement("R4")
+    @pytest.mark.parametrize("name", ["missing", "item", "internal"])
+    def test_unknown_argument_and_internal_names(name):
+        @click.command(option_rules=[click.OptionRule.at_least_one(name)])
+        @click.argument("item", required=False)
+        @click.option("--internal", is_flag=True, expose_value=False)
+        def command(item):
+            pytest.fail("the command ran with an invalid option rule")
+    
+        result = CliRunner().invoke(command)
+>       assert isinstance(result.exception, ValueError)
+E       assert False
+E        +  where False = isinstance(SystemExit(2), ValueError)
+E        +    where SystemExit(2) = <Result SystemExit(2)>.exception
+
+/tests/test_feature.py:75: AssertionError
+------ generated xml file: /logs/verifier/skip-unknown-option/feature.xml ------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_unknown_argument_and_internal_names[missing]
+FAILED ../tests/test_feature.py::test_unknown_argument_and_internal_names[item]
+FAILED ../tests/test_feature.py::test_unknown_argument_and_internal_names[internal]
+3 failed, 14 passed in 0.33s

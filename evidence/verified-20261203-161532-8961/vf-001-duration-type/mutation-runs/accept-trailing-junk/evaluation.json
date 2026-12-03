@@ -1,0 +1,10 @@
+{
+  "feature": {
+    "failed": 11,
+    "passed": 26,
+    "selected": 37
+  },
+  "invalid": null,
+  "regression": null,
+  "reward": 0.7027027027027027
+}

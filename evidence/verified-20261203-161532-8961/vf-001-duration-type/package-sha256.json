@@ -1,0 +1,14 @@
+{
+  "environment/Dockerfile": "ba93c2cf304c6693a74f2abf6931f9ef9401ff19809e4acd41ec50b27191993e",
+  "environment/verifier-requirements.txt": "2cd01cc559188952e1c56419eb27792d5b6c3d8ae5938f62416b5d3528c9aad9",
+  "instruction.md": "d0b8d28650e8e439ca5ca7ae4e682c9cc505ca8ba99fdf8f18689929db2d4331",
+  "solution/reference.patch": "57ff3992dd582a8f4de226a3b892ff3958d93f12b889aaa14980cfea43d029a1",
+  "solution/solve.sh": "1204d0b1c861aa099ffd73d4ee188aa71fececf456c67594b1af92640daacb09",
+  "task.toml": "7e69b7ef10287906af2478496660b6dc867bfa556962b71e0b7a946a40ad0300",
+  "tests/baseline_commit.json": "7b862c66efb25c8684a8aba32f1d7d1ec5f4d8c9bb38a8be56b69261c99d5e78",
+  "tests/fail_to_pass.json": "4c568927ee839d28121597a327fc0bc564322dc53de2930537440fcc0bd9d7cf",
+  "tests/grade.py": "da5ec81e8980d28915b40e2412b154f3e219aaabba8ce3c146dc5d9d2b06e89c",
+  "tests/pass_to_pass.json": "5ba2871ec63869890d848c6cb0866c3489814eb5d6072e0ef8c62582d57a67bc",
+  "tests/test.sh": "ab79383373b11b20d6998d34f78ba49ed70d732e1c606616b7e54d831d6d74e8",
+  "tests/test_feature.py": "476cbbf2afd79739b1e1d9c5f7c3e3ab7ebf8f2e7cfd3696f07ea727a5ee9dd3"
+}

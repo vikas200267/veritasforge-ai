@@ -1,0 +1,38 @@
+..................................F..                                    [100%]
+=================================== FAILURES ===================================
+___________________ test_inclusive_bounds_and_configuration ____________________
+
+    @pytest.mark.requirement("R4", "R5")
+    def test_inclusive_bounds_and_configuration():
+        lower, upper = timedelta(seconds=30), timedelta(seconds=90)
+        duration = click.Duration(minimum=lower, maximum=upper)
+>       assert duration("30s") == lower
+               ^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:157: in __call__
+    return self.convert(value, param, ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:630: in convert
+    self.fail(_("Duration is below its minimum."), param, ctx)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <click.types.Duration object at 0x72f2d5b02840>
+message = 'Duration is below its minimum.', param = None, ctx = None
+
+    def fail(
+        self,
+        message: str,
+        param: Parameter | None = None,
+        ctx: Context | None = None,
+    ) -> t.NoReturn:
+        """Helper method to fail with an invalid value message."""
+>       raise BadParameter(message, ctx=ctx, param=param)
+E       click.exceptions.BadParameter: Duration is below its minimum.
+
+src/click/types.py:213: BadParameter
+------- generated xml file: /logs/verifier/exclusive-minimum/feature.xml -------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_inclusive_bounds_and_configuration - cl...
+1 failed, 36 passed in 1.06s

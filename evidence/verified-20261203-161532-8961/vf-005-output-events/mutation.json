@@ -1,0 +1,163 @@
+{
+  "counts": {
+    "killed": 7
+  },
+  "eligible": 7,
+  "score": 1.0,
+  "mutants": [
+    {
+      "id": "drop-write-through",
+      "file": "src/click/testing.py",
+      "requirement": "R2",
+      "behavior": "Buffer stdout writes and lose the write boundaries.",
+      "patch": "drop-write-through.patch",
+      "sha256": "8afa23e748c9b15404db01d28821430af493bd6afc5ae0395fc8bae8f57acb51",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 4,
+          "passed": 5,
+          "selected": 9
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.5555555555555556,
+        "returncode": 0,
+        "seconds": 2.688
+      }
+    },
+    {
+      "id": "swap-stream-label",
+      "file": "src/click/testing.py",
+      "requirement": "R2",
+      "behavior": "Mislabel stderr writes.",
+      "patch": "swap-stream-label.patch",
+      "sha256": "87cd66323ea3ae4fe78f658dfb388b13d2e576319ea6308ae0fb79dfdc2f735d",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 7,
+          "passed": 2,
+          "selected": 9
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.2222222222222222,
+        "returncode": 0,
+        "seconds": 2.583
+      }
+    },
+    {
+      "id": "record-empty-writes",
+      "file": "src/click/testing.py",
+      "requirement": "R2",
+      "behavior": "Create events for empty writes.",
+      "patch": "record-empty-writes.patch",
+      "sha256": "99e78b8745854bec8dc4ec2b88d672b2a42022ed2f78fecdcc216e662f622efb",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 2,
+          "passed": 7,
+          "selected": 9
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.7777777777777778,
+        "returncode": 0,
+        "seconds": 2.905
+      }
+    },
+    {
+      "id": "decode-then-encode-bytes",
+      "file": "src/click/testing.py",
+      "requirement": "R2",
+      "behavior": "Replace non-UTF-8 bytes.",
+      "patch": "decode-then-encode-bytes.patch",
+      "sha256": "1ce87d1f16ec47292a79c625086548e0c6660e70a2c573bcff8b6a136b3ef78e",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 5,
+          "passed": 4,
+          "selected": 9
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.4444444444444444,
+        "returncode": 0,
+        "seconds": 4.191
+      }
+    },
+    {
+      "id": "reverse-event-list",
+      "file": "src/click/testing.py",
+      "requirement": "R3",
+      "behavior": "Reverse chronological order.",
+      "patch": "reverse-event-list.patch",
+      "sha256": "ef37ad37fbb74a440fe9464bb1a6476e59308bb393b75e07691d98b7c9480b0e",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 7,
+          "passed": 2,
+          "selected": 9
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.2222222222222222,
+        "returncode": 0,
+        "seconds": 3.037
+      }
+    },
+    {
+      "id": "discard-events-on-error",
+      "file": "src/click/testing.py",
+      "requirement": "R4",
+      "behavior": "Drop events from failed invocations.",
+      "patch": "discard-events-on-error.patch",
+      "sha256": "5f51bfb1bed9f6d7eb543f95a4a957b56dcc1fe40c19d82f892ed93abe457c52",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 1,
+          "passed": 8,
+          "selected": 9
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.8888888888888888,
+        "returncode": 0,
+        "seconds": 1.778
+      }
+    },
+    {
+      "id": "allow-fd",
+      "file": "src/click/testing.py",
+      "requirement": "R5",
+      "behavior": "Permit event capture in file descriptor mode.",
+      "patch": "allow-fd.patch",
+      "sha256": "6ecbea1e0c566396d1798e6109a18d4ed824430a0494fa3bbf3c239ad2b626a7",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 1,
+          "passed": 8,
+          "selected": 9
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.8888888888888888,
+        "returncode": 0,
+        "seconds": 1.827
+      }
+    }
+  ]
+}

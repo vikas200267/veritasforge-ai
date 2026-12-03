@@ -1,0 +1,62 @@
+.....F..F.F......                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_option_rules_order_and_callback[args5-2-names5-omit5] __________
+
+args = ['--local', '--remote', '--region', 'asia'], code = 2
+names = ('local', 'remote'), omit = ('region',)
+
+    @pytest.mark.requirement("R1", "R2", "R3", "R5")
+    @pytest.mark.parametrize(("args", "code", "names", "omit"), [(['--no-remote'], 2, ('remote', 'region'), ()), (['--local', '--region', 'asia'], 0, (), ()), (['--no-remote', '--region', 'north'], 0, (), ()), (['--region', 'asia'], 2, ('remote', 'local'), ()), (['--local'], 0, (), ()), (['--local', '--remote', '--region', 'asia'], 2, ('local', 'remote'), ('region',)), (['--remote', '--region', 'asia'], 0, (), ()), ([], 2, ('remote', 'local'), ()), (['--local', '--remote'], 2, ('local', 'remote'), ('region',)), (['--remote'], 2, ('remote', 'region'), ('local',))])
+    def test_option_rules_order_and_callback(args, code, names, omit):
+        deploy, calls = make_deploy()
+        result = CliRunner().invoke(deploy, args)
+>       assert result.exit_code == code, result.output
+E       AssertionError: 
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+
+/tests/test_feature.py:28: AssertionError
+__________ test_option_rules_order_and_callback[args8-2-names8-omit8] __________
+
+args = ['--local', '--remote'], code = 2, names = ('local', 'remote')
+omit = ('region',)
+
+    @pytest.mark.requirement("R1", "R2", "R3", "R5")
+    @pytest.mark.parametrize(("args", "code", "names", "omit"), [(['--no-remote'], 2, ('remote', 'region'), ()), (['--local', '--region', 'asia'], 0, (), ()), (['--no-remote', '--region', 'north'], 0, (), ()), (['--region', 'asia'], 2, ('remote', 'local'), ()), (['--local'], 0, (), ()), (['--local', '--remote', '--region', 'asia'], 2, ('local', 'remote'), ('region',)), (['--remote', '--region', 'asia'], 0, (), ()), ([], 2, ('remote', 'local'), ()), (['--local', '--remote'], 2, ('local', 'remote'), ('region',)), (['--remote'], 2, ('remote', 'region'), ('local',))])
+    def test_option_rules_order_and_callback(args, code, names, omit):
+        deploy, calls = make_deploy()
+        result = CliRunner().invoke(deploy, args)
+        assert result.exit_code == code, result.output
+        assert bool(calls) == (code == 0)
+        for name in names:
+>           assert name in result.output
+E           assert 'local' in "Usage: deploy [OPTIONS]\nTry 'deploy --help' for help.\n\nError: remote requires region.\n"
+E            +  where "Usage: deploy [OPTIONS]\nTry 'deploy --help' for help.\n\nError: remote requires region.\n" = <Result SystemExit(2)>.output
+
+/tests/test_feature.py:31: AssertionError
+_______________ test_environment_counts_and_default_map_does_not _______________
+
+    @pytest.mark.requirement("R3")
+    def test_environment_counts_and_default_map_does_not():
+        deploy, calls = make_deploy()
+        runner = CliRunner()
+        result = runner.invoke(deploy, env={"VF_REMOTE_TEST": "true", "VF_REGION_TEST": "east"})
+        assert result.exit_code == 0, result.output
+        assert calls == [(True, True, "east")]
+        result = runner.invoke(deploy, env={"VF_REMOTE_TEST": "true"}, default_map={"region": "west"})
+        assert result.exit_code == 2
+        assert "remote" in result.output and "region" in result.output
+        assert len(calls) == 1
+        result = runner.invoke(deploy, ["--local"], env={"VF_REMOTE_TEST": "true"})
+        assert result.exit_code == 2
+>       assert "local" in result.output and "remote" in result.output
+E       assert ('local' in "Usage: deploy [OPTIONS]\nTry 'deploy --help' for help.\n\nError: remote requires region.\n")
+E        +  where "Usage: deploy [OPTIONS]\nTry 'deploy --help' for help.\n\nError: remote requires region.\n" = <Result SystemExit(2)>.output
+
+/tests/test_feature.py:49: AssertionError
+-------- generated xml file: /logs/verifier/allow-conflicts/feature.xml --------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_option_rules_order_and_callback[args5-2-names5-omit5]
+FAILED ../tests/test_feature.py::test_option_rules_order_and_callback[args8-2-names8-omit8]
+FAILED ../tests/test_feature.py::test_environment_counts_and_default_map_does_not
+3 failed, 14 passed in 0.34s

@@ -1,0 +1,98 @@
+{
+  "minute-scale": {
+    "feature": {
+      "failed": 8,
+      "passed": 29,
+      "selected": 37
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.7837837837837838,
+    "returncode": 0,
+    "seconds": 15.449
+  },
+  "forget-hours": {
+    "feature": {
+      "failed": 10,
+      "passed": 27,
+      "selected": 37
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.7297297297297297,
+    "returncode": 0,
+    "seconds": 9.624
+  },
+  "accept-trailing-junk": {
+    "feature": {
+      "failed": 11,
+      "passed": 26,
+      "selected": 37
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.7027027027027027,
+    "returncode": 0,
+    "seconds": 5.092
+  },
+  "allow-negative-zero": {
+    "feature": {
+      "failed": 1,
+      "passed": 36,
+      "selected": 37
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.972972972972973,
+    "returncode": 0,
+    "seconds": 4.08
+  },
+  "lose-negative-sign": {
+    "feature": {
+      "failed": 2,
+      "passed": 35,
+      "selected": 37
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.9459459459459459,
+    "returncode": 0,
+    "seconds": 6.745
+  },
+  "exclusive-minimum": {
+    "feature": {
+      "failed": 1,
+      "passed": 36,
+      "selected": 37
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.972972972972973,
+    "returncode": 0,
+    "seconds": 3.93
+  },
+  "ignore-maximum": {
+    "feature": {
+      "failed": 1,
+      "passed": 36,
+      "selected": 37
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.972972972972973,
+    "returncode": 0,
+    "seconds": 3.573
+  },
+  "coerce-return-type": {
+    "feature": {
+      "failed": 19,
+      "passed": 18,
+      "selected": 37
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.4864864864864865,
+    "returncode": 0,
+    "seconds": 9.625
+  }
+}

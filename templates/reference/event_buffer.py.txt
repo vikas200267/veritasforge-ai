@@ -1,0 +1,5 @@
+class _EventBuffer(io.BytesIO):
+    def __init__(self) -> None:
+        super().__init__()
+        self.events: list[tuple[str, bytes]] = []
+

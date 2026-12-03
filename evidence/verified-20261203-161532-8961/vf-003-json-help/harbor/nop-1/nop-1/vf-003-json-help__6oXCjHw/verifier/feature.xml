@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="7" skipped="0" tests="7" time="0.329" timestamp="2026-12-03T16:42:17.804123+00:00" hostname="37d49a2323f1"><testcase classname="tests.test_feature" name="test_eager_schema_without_runtime_values" time="0.002"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'add_help_json'">@pytest.mark.requirement("R1", "R2", "R3", "R5")
+    def test_eager_schema_without_runtime_values():
+        calls = []
+    
+        class AnonymousType(click.ParamType):
+            def convert(self, value, param, ctx):
+                return value
+    
+        def lazy_default():
+            calls.append("default")
+            return object()
+    
+&gt;       @click.command(add_help_json=True, help="Édition du catalogue")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = &lt;function test_eager_schema_without_runtime_values.&lt;locals&gt;.command at 0x7cb5f8f13ce0&gt;
+
+    def decorator(f: _AnyCallable) -&gt; CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+&gt;       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'add_help_json'
+
+src/click/decorators.py:248: TypeError</failure></testcase><testcase classname="tests.test_feature" name="test_group_lists_visible_children_and_nested_invocation_name[beta-0]" time="0.001"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'add_help_json'">nested_name = 'beta-0'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("nested_name", ['beta-0', 'beta-1', 'beta-2'])
+    def test_group_lists_visible_children_and_nested_invocation_name(nested_name):
+&gt;       @click.group(add_help_json=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7cb5f91ffe30&gt;
+name = 'root', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'add_help_json': True, 'callback': &lt;function test_group_lists_visible_children_and_nested_invocation_name.&lt;locals&gt;.root at 0x7cb5f8ec0040&gt;, 'help': None, 'params': []}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'add_help_json'
+
+src/click/core.py:1721: TypeError</failure></testcase><testcase classname="tests.test_feature" name="test_group_lists_visible_children_and_nested_invocation_name[beta-1]" time="0.001"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'add_help_json'">nested_name = 'beta-1'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("nested_name", ['beta-0', 'beta-1', 'beta-2'])
+    def test_group_lists_visible_children_and_nested_invocation_name(nested_name):
+&gt;       @click.group(add_help_json=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7cb5f91fe900&gt;
+name = 'root', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'add_help_json': True, 'callback': &lt;function test_group_lists_visible_children_and_nested_invocation_name.&lt;locals&gt;.root at 0x7cb5f8ec0400&gt;, 'help': None, 'params': []}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'add_help_json'
+
+src/click/core.py:1721: TypeError</failure></testcase><testcase classname="tests.test_feature" name="test_group_lists_visible_children_and_nested_invocation_name[beta-2]" time="0.001"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'add_help_json'">nested_name = 'beta-2'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("nested_name", ['beta-0', 'beta-1', 'beta-2'])
+    def test_group_lists_visible_children_and_nested_invocation_name(nested_name):
+&gt;       @click.group(add_help_json=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7cb5f91fff50&gt;
+name = 'root', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'add_help_json': True, 'callback': &lt;function test_group_lists_visible_children_and_nested_invocation_name.&lt;locals&gt;.root at 0x7cb5f8ec04a0&gt;, 'help': None, 'params': []}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'add_help_json'
+
+src/click/core.py:1721: TypeError</failure></testcase><testcase classname="tests.test_feature" name="test_text_help_primary_collision_and_help_alias" time="0.000"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'add_help_json'">@pytest.mark.requirement("R4")
+    def test_text_help_primary_collision_and_help_alias():
+&gt;       @click.command(add_help_json=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = &lt;function test_text_help_primary_collision_and_help_alias.&lt;locals&gt;.configured at 0x7cb5f8ec0e00&gt;
+
+    def decorator(f: _AnyCallable) -&gt; CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+&gt;       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'add_help_json'
+
+src/click/decorators.py:248: TypeError</failure></testcase><testcase classname="tests.test_feature" name="test_secondary_option_spelling_owns_the_flag" time="0.000"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'add_help_json'">@pytest.mark.requirement("R4")
+    def test_secondary_option_spelling_owns_the_flag():
+&gt;       @click.command(add_help_json=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = &lt;function test_secondary_option_spelling_owns_the_flag.&lt;locals&gt;.claimed at 0x7cb5f8ec0b80&gt;
+
+    def decorator(f: _AnyCallable) -&gt; CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+&gt;       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'add_help_json'
+
+src/click/decorators.py:248: TypeError</failure></testcase><testcase classname="tests.test_feature" name="test_disabled_and_resilient" time="0.000"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'add_help_json'">@pytest.mark.requirement("R5")
+    def test_disabled_and_resilient():
+&gt;       @click.command(add_help_json=False)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = &lt;function test_disabled_and_resilient.&lt;locals&gt;.disabled at 0x7cb5f8ec0180&gt;
+
+    def decorator(f: _AnyCallable) -&gt; CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+&gt;       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'add_help_json'
+
+src/click/decorators.py:248: TypeError</failure></testcase></testsuite></testsuites>

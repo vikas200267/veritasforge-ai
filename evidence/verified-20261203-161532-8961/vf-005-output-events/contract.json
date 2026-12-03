@@ -1,0 +1,41 @@
+{
+  "id": "vf-005-output-events",
+  "title": "Ordered CliRunner output events",
+  "subsystem": "testing utilities",
+  "difficulty": "hard",
+  "anchor": "click.testing:CliRunner.isolation",
+  "summary": "Add opt-in write-level events to CliRunner so tests can assert the stream, order and raw bytes of interleaved Python output.",
+  "example": "result = CliRunner(capture_events=True).invoke(tool)\nassert result.output_events == ((\"stdout\", b\"start\\n\"), (\"stderr\", b\"warn\\n\"))",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Accept `capture_events=False` on `click.testing.CliRunner`. Every `Result` exposes `output_events` as a tuple of `(stream, bytes)` tuples. It is empty when the option is disabled or nothing was written."
+    },
+    {
+      "id": "R2",
+      "text": "During opted-in sys capture, emit one event per nonempty Python stdout/stderr text or buffer write, labeled `stdout` or `stderr`, in chronological order without merging adjacent writes. Encode text by using the configured runner charset and retain raw binary bytes. Empty writes and flushes do not create events."
+    },
+    {
+      "id": "R3",
+      "text": "Preserve output through `stdout_bytes`, `stderr_bytes` and `output_bytes`. For opted-in sys capture, joining the events in order yields `output_bytes`, and filtering by stream yields the corresponding per-stream bytes."
+    },
+    {
+      "id": "R4",
+      "text": "Keep captured events when a command fails and `CliRunner` returns a result. Events do not leak across sequential or nested invocations, and earlier results remain unchanged."
+    },
+    {
+      "id": "R5",
+      "text": "Raise `ValueError` when `capture_events=True` is combined with `capture='fd'`. Keep sys capture, echoing of stdin when requested, and the shape of the public `isolation` context-manager result compatible."
+    }
+  ],
+  "novelty_symbols": [
+    "click.testing:CliRunner.__init__@capture_events",
+    "click.testing:Result.__init__@output_events"
+  ],
+  "search_terms": [
+    "CliRunner output events",
+    "CliRunner event capture",
+    "StreamMixer event recording"
+  ],
+  "recipe": "output_events"
+}

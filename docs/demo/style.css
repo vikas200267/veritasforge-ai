@@ -1,0 +1,60 @@
+* { box-sizing: border-box; }
+:root {
+  color-scheme: dark;
+  --background: #0b1526;
+  --surface: #14243a;
+  --rule: #334a65;
+  --text: #edf6ff;
+  --muted: #b6c7dc;
+  --accent: #82def0;
+}
+html { scroll-margin-top: 1rem; }
+body { margin: 0; background: var(--background); color: var(--text); font: 1rem/1.55 system-ui, sans-serif; }
+.layout { width: min(100% - 2.4rem, 68rem); margin-inline: auto; }
+.masthead { border-bottom: 1px solid var(--rule); }
+.bar { min-height: 4.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1.1rem; }
+.wordmark { color: var(--text); font-weight: 750; letter-spacing: -.035em; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: .3rem 1.15rem; }
+nav a { color: var(--muted); font-size: .91rem; }
+a { color: var(--accent); text-underline-offset: .22em; }
+a:hover { color: #c3f4fe; }
+a:focus-visible, button:focus-visible, .table-frame:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.hero { padding: clamp(2.8rem, 7vw, 5.8rem) 0 1rem; }
+.context { margin: 0 0 .85rem; color: var(--accent); font-size: .82rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
+h1 { max-width: 18ch; margin: 0; font-size: clamp(2.25rem, 5.5vw, 4.7rem); line-height: 1.04; letter-spacing: -.055em; }
+.lede { max-width: 57ch; margin: 1.2rem 0 0; color: var(--muted); font-size: clamp(1rem, 2vw, 1.22rem); }
+.metrics { margin: 2.35rem 0 0; padding-block: 1.05rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; border-block: 1px solid var(--rule); }
+.metrics > div { display: grid; grid-template-rows: auto 1fr; gap: .2rem; }
+.metrics dt { order: 1; font-size: .88rem; color: var(--muted); }
+.metrics dd { margin: 0; font-weight: 750; font-size: 1.7rem; letter-spacing: -.03em; }
+.section { padding-top: clamp(2.6rem, 6vw, 4.6rem); }
+.section-title { display: flex; align-items: end; flex-wrap: wrap; gap: .9rem 1.5rem; justify-content: space-between; margin-bottom: 1.08rem; }
+.section-title h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.14; letter-spacing: -.035em; }
+.section-title p { margin: .3rem 0 0; color: var(--muted); }
+.section-title > a, .replay > a { font-size: .91rem; }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #08101d; border: 1px solid var(--rule); border-radius: .68rem; object-fit: contain; }
+.table-frame { overflow-x: auto; border: 1px solid var(--rule); border-radius: .6rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+th, td { padding: .7rem 1rem; border-bottom: 1px solid var(--rule); }
+thead { background: var(--surface); }
+thead th { color: var(--muted); font-size: .88rem; }
+thead th:not(:first-child), td { text-align: right; white-space: nowrap; }
+tbody tr:last-child > * { border-bottom: 0; }
+tbody th a { color: var(--text); font-weight: 620; }
+.replay { padding: clamp(.95rem, 3vw, 1.55rem); background: var(--surface); border: 1px solid var(--rule); border-radius: .6rem; }
+.replay-buttons { display: flex; flex-wrap: wrap; gap: .6rem; }
+button { font: inherit; font-size: .91rem; cursor: pointer; padding: .5rem .75rem; border: 1px solid var(--rule); border-radius: .35rem; background: var(--background); color: var(--text); }
+button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.replay-results { display: flex; flex-wrap: wrap; gap: .65rem clamp(1.35rem, 6vw, 4rem); margin-block: 1.2rem; }
+.replay-results dt { color: var(--muted); font-size: .82rem; }
+.replay-results dd { margin: 0; font-size: 1.1rem; font-weight: 650; }
+#verdict[data-state="pass"] { color: #8de9b7; }
+#verdict[data-state="fail"] { color: #ffc084; }
+footer { margin-top: 3.5rem; border-top: 1px solid var(--rule); padding: .75rem 0 1.5rem; color: var(--muted); font-size: .84rem; }
+footer code { margin-left: .6rem; overflow-wrap: anywhere; }
+@media (max-width: 35rem) {
+  .bar { padding-block: .7rem; align-items: flex-start; }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding-inline: .62rem; }
+  footer code { margin-left: 0; display: block; }
+}

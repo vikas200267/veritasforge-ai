@@ -1,0 +1,88 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index 0eb8462..4e50f68 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,13 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -579,6 +581,57 @@ class DateTime(ParamType[datetime]):
+         return "DateTime"
+ 
+ 
++class Duration(ParamType[timedelta]):
++    """Parse an integer duration such as '2h30m', with optional bounds."""
++
++    name = "duration"
++    _parts = re.compile(r"(?:(?P<days>[0-9]+)d)?(?:(?P<hours>[0-9]+)h)?"
++                        r"(?:(?P<minutes>[0-9]+)m)?(?:(?P<seconds>[0-9]+)s)?")
++
++    def __init__(
++        self,
++        *,
++        allow_negative: bool = False,
++        minimum: timedelta | None = None,
++        maximum: timedelta | None = None,
++    ) -> None:
++        for bound in (minimum, maximum):
++            if bound is not None and not isinstance(bound, timedelta):
++                raise TypeError("Duration bounds must be timedelta values.")
++        if minimum is not None and maximum is not None and minimum > maximum:
++            raise ValueError("The minimum duration exceeds the maximum.")
++        self.allow_negative = allow_negative
++        self.minimum = minimum
++        self.maximum = maximum
++
++    def convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -> timedelta:
++        if isinstance(value, timedelta):
++            duration = value
++        elif isinstance(value, str):
++            negative = value.startswith("-")
++            digits = value[1:] if negative else value
++            match = self._parts.fullmatch(digits)
++            if not digits or match is None or (negative and not self.allow_negative):
++                self.fail(_("{value!r} is not a valid duration.").format(value=value), param, ctx)
++            sign = 1
++            try:
++                duration = timedelta(**{
++                    unit: sign * int(amount) for unit, amount in match.groupdict().items()
++                    if amount is not None
++                })
++            except (OverflowError, ValueError):
++                self.fail(_("Duration is outside the supported range."), param, ctx)
++        else:
++            self.fail(_("{value!r} is not a valid duration.").format(value=value), param, ctx)
++
++        if duration < timedelta() and not self.allow_negative:
++            self.fail(_("Negative durations are disabled."), param, ctx)
++        if self.minimum is not None and duration < self.minimum:
++            self.fail(_("Duration is below its minimum."), param, ctx)
++        if self.maximum is not None and duration > self.maximum:
++            self.fail(_("Duration is above its maximum."), param, ctx)
++        return duration
++
+ class _NumberParamTypeBase(
+     ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]
+ ):

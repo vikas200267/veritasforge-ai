@@ -1,0 +1,36 @@
+{
+  "coverage": {
+    "R1": [
+      "tests/test_feature.py::test_eager_schema_without_runtime_values"
+    ],
+    "R2": [
+      "tests/test_feature.py::test_eager_schema_without_runtime_values",
+      "tests/test_feature.py::test_group_lists_visible_children_and_nested_invocation_name[beta-0]",
+      "tests/test_feature.py::test_group_lists_visible_children_and_nested_invocation_name[beta-1]",
+      "tests/test_feature.py::test_group_lists_visible_children_and_nested_invocation_name[beta-2]"
+    ],
+    "R3": [
+      "tests/test_feature.py::test_eager_schema_without_runtime_values",
+      "tests/test_feature.py::test_group_lists_visible_children_and_nested_invocation_name[beta-0]",
+      "tests/test_feature.py::test_group_lists_visible_children_and_nested_invocation_name[beta-1]",
+      "tests/test_feature.py::test_group_lists_visible_children_and_nested_invocation_name[beta-2]"
+    ],
+    "R4": [
+      "tests/test_feature.py::test_text_help_primary_collision_and_help_alias",
+      "tests/test_feature.py::test_secondary_option_spelling_owns_the_flag"
+    ],
+    "R5": [
+      "tests/test_feature.py::test_eager_schema_without_runtime_values",
+      "tests/test_feature.py::test_disabled_and_resilient"
+    ]
+  },
+  "nodes": [
+    "tests/test_feature.py::test_disabled_and_resilient",
+    "tests/test_feature.py::test_eager_schema_without_runtime_values",
+    "tests/test_feature.py::test_group_lists_visible_children_and_nested_invocation_name[beta-0]",
+    "tests/test_feature.py::test_group_lists_visible_children_and_nested_invocation_name[beta-1]",
+    "tests/test_feature.py::test_group_lists_visible_children_and_nested_invocation_name[beta-2]",
+    "tests/test_feature.py::test_secondary_option_spelling_owns_the_flag",
+    "tests/test_feature.py::test_text_help_primary_collision_and_help_alias"
+  ]
+}

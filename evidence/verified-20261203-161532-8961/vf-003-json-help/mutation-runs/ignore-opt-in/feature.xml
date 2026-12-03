@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="7" time="0.221" timestamp="2026-12-03T16:41:30.975331+00:00" hostname="5bb5b5fc0236"><testcase classname="tests.test_feature" name="test_eager_schema_without_runtime_values" time="0.003" /><testcase classname="tests.test_feature" name="test_group_lists_visible_children_and_nested_invocation_name[beta-0]" time="0.002" /><testcase classname="tests.test_feature" name="test_group_lists_visible_children_and_nested_invocation_name[beta-1]" time="0.002" /><testcase classname="tests.test_feature" name="test_group_lists_visible_children_and_nested_invocation_name[beta-2]" time="0.001" /><testcase classname="tests.test_feature" name="test_text_help_primary_collision_and_help_alias" time="0.004" /><testcase classname="tests.test_feature" name="test_secondary_option_spelling_owns_the_flag" time="0.001" /><testcase classname="tests.test_feature" name="test_disabled_and_resilient" time="0.001"><failure message="AssertionError: assert 0 == 2&#10; +  where 0 = &lt;Result okay&gt;.exit_code&#10; +    where &lt;Result okay&gt; = invoke(&lt;Command disabled&gt;, ['--help-json'])&#10; +      where invoke = &lt;click.testing.CliRunner object at 0x719c37e753a0&gt;.invoke&#10; +        where &lt;click.testing.CliRunner object at 0x719c37e753a0&gt; = CliRunner()">@pytest.mark.requirement("R5")
+    def test_disabled_and_resilient():
+        @click.command(add_help_json=False)
+        def disabled():
+            pass
+    
+        @click.command(add_help_json=True)
+        def enabled():
+            pass
+    
+&gt;       assert CliRunner().invoke(disabled, ["--help-json"]).exit_code == 2
+E       AssertionError: assert 0 == 2
+E        +  where 0 = &lt;Result okay&gt;.exit_code
+E        +    where &lt;Result okay&gt; = invoke(&lt;Command disabled&gt;, ['--help-json'])
+E        +      where invoke = &lt;click.testing.CliRunner object at 0x719c37e753a0&gt;.invoke
+E        +        where &lt;click.testing.CliRunner object at 0x719c37e753a0&gt; = CliRunner()
+
+/tests/test_feature.py:131: AssertionError</failure></testcase></testsuite></testsuites>

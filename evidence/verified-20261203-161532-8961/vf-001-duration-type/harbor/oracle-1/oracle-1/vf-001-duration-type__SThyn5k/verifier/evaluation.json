@@ -1,0 +1,17 @@
+{
+  "feature": {
+    "passed": 37,
+    "selected": 37
+  },
+  "invalid": null,
+  "regression": {
+    "ok": true,
+    "passed": 1991,
+    "required": 1991,
+    "required_not_passing": 0,
+    "selected": 2016,
+    "skipped": 24,
+    "xfailed": 1
+  },
+  "reward": 1.0
+}

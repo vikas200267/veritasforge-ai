@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="17" time="0.321" timestamp="2026-12-03T16:41:26.383539+00:00" hostname="1901c34f4b74"><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args0-2-names0-omit0]" time="0.005"><failure message="assert 'region' in &quot;Usage: deploy [OPTIONS]\nTry 'deploy --help' for help.\n\nError: Use at least one of: local, remote.\n&quot;&#10; +  where &quot;Usage: deploy [OPTIONS]\nTry 'deploy --help' for help.\n\nError: Use at least one of: local, remote.\n&quot; = &lt;Result SystemExit(2)&gt;.output">args = ['--no-remote'], code = 2, names = ('remote', 'region'), omit = ()
+
+    @pytest.mark.requirement("R1", "R2", "R3", "R5")
+    @pytest.mark.parametrize(("args", "code", "names", "omit"), [(['--no-remote'], 2, ('remote', 'region'), ()), (['--local', '--region', 'asia'], 0, (), ()), (['--no-remote', '--region', 'north'], 0, (), ()), (['--region', 'asia'], 2, ('remote', 'local'), ()), (['--local'], 0, (), ()), (['--local', '--remote', '--region', 'asia'], 2, ('local', 'remote'), ('region',)), (['--remote', '--region', 'asia'], 0, (), ()), ([], 2, ('remote', 'local'), ()), (['--local', '--remote'], 2, ('local', 'remote'), ('region',)), (['--remote'], 2, ('remote', 'region'), ('local',))])
+    def test_option_rules_order_and_callback(args, code, names, omit):
+        deploy, calls = make_deploy()
+        result = CliRunner().invoke(deploy, args)
+        assert result.exit_code == code, result.output
+        assert bool(calls) == (code == 0)
+        for name in names:
+&gt;           assert name in result.output
+E           assert 'region' in "Usage: deploy [OPTIONS]\nTry 'deploy --help' for help.\n\nError: Use at least one of: local, remote.\n"
+E            +  where "Usage: deploy [OPTIONS]\nTry 'deploy --help' for help.\n\nError: Use at least one of: local, remote.\n" = &lt;Result SystemExit(2)&gt;.output
+
+/tests/test_feature.py:31: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args1-0-names1-omit1]" time="0.002" /><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args2-0-names2-omit2]" time="0.002"><failure message="AssertionError: Usage: deploy [OPTIONS]&#10;  Try 'deploy --help' for help.&#10;  &#10;  Error: Use at least one of: local, remote.&#10;  &#10;assert 2 == 0&#10; +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code">args = ['--no-remote', '--region', 'north'], code = 0, names = (), omit = ()
+
+    @pytest.mark.requirement("R1", "R2", "R3", "R5")
+    @pytest.mark.parametrize(("args", "code", "names", "omit"), [(['--no-remote'], 2, ('remote', 'region'), ()), (['--local', '--region', 'asia'], 0, (), ()), (['--no-remote', '--region', 'north'], 0, (), ()), (['--region', 'asia'], 2, ('remote', 'local'), ()), (['--local'], 0, (), ()), (['--local', '--remote', '--region', 'asia'], 2, ('local', 'remote'), ('region',)), (['--remote', '--region', 'asia'], 0, (), ()), ([], 2, ('remote', 'local'), ()), (['--local', '--remote'], 2, ('local', 'remote'), ('region',)), (['--remote'], 2, ('remote', 'region'), ('local',))])
+    def test_option_rules_order_and_callback(args, code, names, omit):
+        deploy, calls = make_deploy()
+        result = CliRunner().invoke(deploy, args)
+&gt;       assert result.exit_code == code, result.output
+E       AssertionError: Usage: deploy [OPTIONS]
+E         Try 'deploy --help' for help.
+E         
+E         Error: Use at least one of: local, remote.
+E         
+E       assert 2 == 0
+E        +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code
+
+/tests/test_feature.py:28: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args3-2-names3-omit3]" time="0.001" /><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args4-0-names4-omit4]" time="0.001" /><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args5-2-names5-omit5]" time="0.001" /><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args6-0-names6-omit6]" time="0.001" /><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args7-2-names7-omit7]" time="0.001" /><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args8-2-names8-omit8]" time="0.001" /><testcase classname="tests.test_feature" name="test_option_rules_order_and_callback[args9-2-names9-omit9]" time="0.001" /><testcase classname="tests.test_feature" name="test_environment_counts_and_default_map_does_not" time="0.002" /><testcase classname="tests.test_feature" name="test_prompt_is_an_active_source" time="0.001" /><testcase classname="tests.test_feature" name="test_unknown_argument_and_internal_names[missing]" time="0.001" /><testcase classname="tests.test_feature" name="test_unknown_argument_and_internal_names[item]" time="0.001" /><testcase classname="tests.test_feature" name="test_unknown_argument_and_internal_names[internal]" time="0.001" /><testcase classname="tests.test_feature" name="test_invalid_members" time="0.000" /><testcase classname="tests.test_feature" name="test_eager_help_resilient_parsing_and_group_rules" time="0.003" /></testsuite></testsuites>

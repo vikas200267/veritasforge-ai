@@ -1,0 +1,43 @@
+F.F..............                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_option_rules_order_and_callback[args0-2-names0-omit0] __________
+
+args = ['--no-remote'], code = 2, names = ('remote', 'region'), omit = ()
+
+    @pytest.mark.requirement("R1", "R2", "R3", "R5")
+    @pytest.mark.parametrize(("args", "code", "names", "omit"), [(['--no-remote'], 2, ('remote', 'region'), ()), (['--local', '--region', 'asia'], 0, (), ()), (['--no-remote', '--region', 'north'], 0, (), ()), (['--region', 'asia'], 2, ('remote', 'local'), ()), (['--local'], 0, (), ()), (['--local', '--remote', '--region', 'asia'], 2, ('local', 'remote'), ('region',)), (['--remote', '--region', 'asia'], 0, (), ()), ([], 2, ('remote', 'local'), ()), (['--local', '--remote'], 2, ('local', 'remote'), ('region',)), (['--remote'], 2, ('remote', 'region'), ('local',))])
+    def test_option_rules_order_and_callback(args, code, names, omit):
+        deploy, calls = make_deploy()
+        result = CliRunner().invoke(deploy, args)
+        assert result.exit_code == code, result.output
+        assert bool(calls) == (code == 0)
+        for name in names:
+>           assert name in result.output
+E           assert 'region' in "Usage: deploy [OPTIONS]\nTry 'deploy --help' for help.\n\nError: Use at least one of: local, remote.\n"
+E            +  where "Usage: deploy [OPTIONS]\nTry 'deploy --help' for help.\n\nError: Use at least one of: local, remote.\n" = <Result SystemExit(2)>.output
+
+/tests/test_feature.py:31: AssertionError
+__________ test_option_rules_order_and_callback[args2-0-names2-omit2] __________
+
+args = ['--no-remote', '--region', 'north'], code = 0, names = (), omit = ()
+
+    @pytest.mark.requirement("R1", "R2", "R3", "R5")
+    @pytest.mark.parametrize(("args", "code", "names", "omit"), [(['--no-remote'], 2, ('remote', 'region'), ()), (['--local', '--region', 'asia'], 0, (), ()), (['--no-remote', '--region', 'north'], 0, (), ()), (['--region', 'asia'], 2, ('remote', 'local'), ()), (['--local'], 0, (), ()), (['--local', '--remote', '--region', 'asia'], 2, ('local', 'remote'), ('region',)), (['--remote', '--region', 'asia'], 0, (), ()), ([], 2, ('remote', 'local'), ()), (['--local', '--remote'], 2, ('local', 'remote'), ('region',)), (['--remote'], 2, ('remote', 'region'), ('local',))])
+    def test_option_rules_order_and_callback(args, code, names, omit):
+        deploy, calls = make_deploy()
+        result = CliRunner().invoke(deploy, args)
+>       assert result.exit_code == code, result.output
+E       AssertionError: Usage: deploy [OPTIONS]
+E         Try 'deploy --help' for help.
+E         
+E         Error: Use at least one of: local, remote.
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/tests/test_feature.py:28: AssertionError
+----- generated xml file: /logs/verifier/ignore-negative-flag/feature.xml ------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_option_rules_order_and_callback[args0-2-names0-omit0]
+FAILED ../tests/test_feature.py::test_option_rules_order_and_callback[args2-0-names2-omit2]
+2 failed, 15 passed in 0.32s

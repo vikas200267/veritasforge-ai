@@ -1,0 +1,87 @@
+{
+  "id": "vf-001-duration-type",
+  "title": "Bounded compound durations",
+  "status": "rejected",
+  "gates": {
+    "G01": {
+      "name": "Baseline integrity",
+      "passed": true,
+      "detail": {
+        "repository": "pallets/click",
+        "commit": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d",
+        "clean": true,
+        "license": "BSD-3-Clause"
+      }
+    },
+    "G02": {
+      "name": "Feature novelty",
+      "passed": true,
+      "detail": {
+        "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "matches": {
+          "baseline": [],
+          "upstream": []
+        },
+        "passes": true,
+        "anchor_present": true
+      }
+    },
+    "G10": {
+      "name": "Task diversity",
+      "passed": true,
+      "detail": {
+        "duplicates": [],
+        "subsystem": "type conversion"
+      }
+    },
+    "G03": {
+      "name": "Requirement coverage",
+      "passed": true,
+      "detail": {
+        "required": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "mapped": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "feature_tests": 37
+      }
+    },
+    "G12": {
+      "name": "Provenance",
+      "passed": true,
+      "detail": {
+        "file_hashes": "package-sha256.json",
+        "patch_sha256": "57ff3992dd582a8f4de226a3b892ff3958d93f12b889aaa14980cfea43d029a1"
+      }
+    },
+    "G09": {
+      "name": "Agent environment",
+      "passed": true,
+      "detail": {
+        "ok": true,
+        "context_files": [
+          "Dockerfile",
+          "verifier-requirements.txt"
+        ],
+        "checkpoint": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d"
+      }
+    },
+    "G11": {
+      "name": "Environment stability",
+      "passed": false,
+      "detail": "docker could not complete: Command '['docker', 'run', '--rm', '--network', 'none', '--cpus', '1', '--memory', '1536m', '--env', 'PYTHONHASHSEED=0', '--mount', 'type=bind,source=C:\\\\Users\\\\Admin\\\\Downloads\\\\VeritasForge\\\\build\\\\final\\\\evidence\\\\20261203-161532-8961\\\\vf-001-duration-type\\\\feature-smoke,target=/logs/verifier', '--mount', 'type=bind,source=C:\\\\Users\\\\Admin\\\\Downloads\\\\VeritasForge\\\\build\\\\final\\\\build\\\\20261203-161532-8961\\\\vf-001-duration-type\\\\tests,target=/tests,readonly', '--mount', 'type=bind,source=C:\\\\Users\\\\Admin\\\\Downloads\\\\VeritasForge\\\\build\\\\final\\\\evidence\\\\20261203-161532-8961\\\\vf-001-duration-type\\\\feature-smoke-inputs,target=/inputs,readonly', 'veritasforge-click:8b19813f-ba93c2cf', 'python', '/inputs/mutation_batch.py']' timed out after -134.21799999999985 seconds"
+    }
+  },
+  "feature_cases": 37,
+  "reason": "docker could not complete: Command '['docker', 'run', '--rm', '--network', 'none', '--cpus', '1', '--memory', '1536m', '--env', 'PYTHONHASHSEED=0', '--mount', 'type=bind,source=C:\\\\Users\\\\Admin\\\\Downloads\\\\VeritasForge\\\\build\\\\final\\\\evidence\\\\20261203-161532-8961\\\\vf-001-duration-type\\\\feature-smoke,target=/logs/verifier', '--mount', 'type=bind,source=C:\\\\Users\\\\Admin\\\\Downloads\\\\VeritasForge\\\\build\\\\final\\\\build\\\\20261203-161532-8961\\\\vf-001-duration-type\\\\tests,target=/tests,readonly', '--mount', 'type=bind,source=C:\\\\Users\\\\Admin\\\\Downloads\\\\VeritasForge\\\\build\\\\final\\\\evidence\\\\20261203-161532-8961\\\\vf-001-duration-type\\\\feature-smoke-inputs,target=/inputs,readonly', 'veritasforge-click:8b19813f-ba93c2cf', 'python', '/inputs/mutation_batch.py']' timed out after -134.21799999999985 seconds",
+  "package": "rejected_tasks/vf-001-duration-type"
+}

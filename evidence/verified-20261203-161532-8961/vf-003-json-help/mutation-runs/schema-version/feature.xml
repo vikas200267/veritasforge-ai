@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="7" time="0.224" timestamp="2026-12-03T16:41:15.380837+00:00" hostname="5bb5b5fc0236"><testcase classname="tests.test_feature" name="test_eager_schema_without_runtime_values" time="0.003"><failure message="AssertionError: assert {'commands': ...', ...}], ...} == {'commands': ...', ...}], ...}&#10;  &#10;  Omitting 4 identical items, use -vv to show&#10;  Differing items:&#10;  {'schema_version': 2} != {'schema_version': 1}&#10;  Use -v to get more diff">@pytest.mark.requirement("R1", "R2", "R3", "R5")
+    def test_eager_schema_without_runtime_values():
+        calls = []
+    
+        class AnonymousType(click.ParamType):
+            def convert(self, value, param, ctx):
+                return value
+    
+        def lazy_default():
+            calls.append("default")
+            return object()
+    
+        @click.command(add_help_json=True, help="Édition du catalogue")
+        @click.argument("resource", type=AnonymousType())
+        @click.option("-L", "--limit", type=int, help="Maximum rows", required=True)
+        @click.option("--live/--offline", default=True)
+        @click.option("--opaque", type=click.UNPROCESSED, default=lazy_default, envvar="VF_JSON_VALUE")
+        @click.option("--internal", hidden=True)
+        def command(**params):
+            calls.append(params)
+    
+        result = CliRunner().invoke(command, ["--help-json"], env={"VF_JSON_VALUE": "private"})
+        assert result.exit_code == 0, result.output
+        assert calls == []
+        data = json.loads(result.output)
+&gt;       assert data == {
+            "schema_version": 1,
+            "name": "command",
+            "help": "Édition du catalogue",
+            "parameters": [
+                {"kind": "argument", "name": "resource", "type": "AnonymousType",
+                 "required": True, "help": None, "flags": []},
+                {"kind": "option", "name": "limit", "type": "integer",
+                 "required": True, "help": "Maximum rows", "flags": ["-L", "--limit"]},
+                {"kind": "option", "name": "live", "type": "boolean",
+                 "required": False, "help": None, "flags": ["--live", "--offline"]},
+                {"kind": "option", "name": "opaque", "type": "text",
+                 "required": False, "help": None, "flags": ["--opaque"]},
+            ],
+            "commands": [],
+        }
+E       AssertionError: assert {'commands': ...', ...}], ...} == {'commands': ...', ...}], ...}
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Differing items:
+E         {'schema_version': 2} != {'schema_version': 1}
+E         Use -v to get more diff
+
+/tests/test_feature.py:33: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_group_lists_visible_children_and_nested_invocation_name[beta-0]" time="0.003" /><testcase classname="tests.test_feature" name="test_group_lists_visible_children_and_nested_invocation_name[beta-1]" time="0.002" /><testcase classname="tests.test_feature" name="test_group_lists_visible_children_and_nested_invocation_name[beta-2]" time="0.002" /><testcase classname="tests.test_feature" name="test_text_help_primary_collision_and_help_alias" time="0.004" /><testcase classname="tests.test_feature" name="test_secondary_option_spelling_owns_the_flag" time="0.001" /><testcase classname="tests.test_feature" name="test_disabled_and_resilient" time="0.001" /></testsuite></testsuites>

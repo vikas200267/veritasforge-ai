@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\Admin\\Downloads\\VeritasForge\\build\\final\\build\\20261203-161532-8961\\vf-004-default-command"
+    },
+    "trial_name": "vf-004-default-command__whwB7xi",
+    "trials_dir": "C:\\Users\\Admin\\Downloads\\VeritasForge\\build\\final\\evidence\\20261203-161532-8961\\vf-004-default-command\\harbor\\nop-1\\nop-1",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "ca9d1492-4522-4817-8890-0153a84a11e9"
+}

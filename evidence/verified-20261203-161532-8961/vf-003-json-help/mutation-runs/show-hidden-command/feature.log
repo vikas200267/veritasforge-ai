@@ -1,0 +1,119 @@
+.FFF...                                                                  [100%]
+=================================== FAILURES ===================================
+_____ test_group_lists_visible_children_and_nested_invocation_name[beta-0] _____
+
+nested_name = 'beta-0'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("nested_name", ['beta-0', 'beta-1', 'beta-2'])
+    def test_group_lists_visible_children_and_nested_invocation_name(nested_name):
+        @click.group(add_help_json=True)
+        def root():
+            pass
+    
+        @root.command("zulu", help="Last action")
+        def last():
+            pass
+    
+        @root.command("secret", hidden=True)
+        def secret():
+            pass
+    
+        @click.command("internal-name", add_help_json=True, help="First action")
+        def child():
+            pass
+    
+        root.add_command(child, name=nested_name)
+        runner = CliRunner()
+        root_json = json.loads(runner.invoke(root, ["--help-json"]).output)
+>       assert root_json["commands"] == [
+            {"name": nested_name, "help": "First action"},
+            {"name": "zulu", "help": "Last action"},
+        ]
+E       AssertionError: assert [{'help': 'Fi...ame': 'zulu'}] == [{'help': 'Fi...ame': 'zulu'}]
+E         
+E         At index 1 diff: {'name': 'secret', 'help': None} != {'name': 'zulu', 'help': 'Last action'}
+E         Left contains one more item: {'help': 'Last action', 'name': 'zulu'}
+E         Use -v to get more diff
+
+/tests/test_feature.py:77: AssertionError
+_____ test_group_lists_visible_children_and_nested_invocation_name[beta-1] _____
+
+nested_name = 'beta-1'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("nested_name", ['beta-0', 'beta-1', 'beta-2'])
+    def test_group_lists_visible_children_and_nested_invocation_name(nested_name):
+        @click.group(add_help_json=True)
+        def root():
+            pass
+    
+        @root.command("zulu", help="Last action")
+        def last():
+            pass
+    
+        @root.command("secret", hidden=True)
+        def secret():
+            pass
+    
+        @click.command("internal-name", add_help_json=True, help="First action")
+        def child():
+            pass
+    
+        root.add_command(child, name=nested_name)
+        runner = CliRunner()
+        root_json = json.loads(runner.invoke(root, ["--help-json"]).output)
+>       assert root_json["commands"] == [
+            {"name": nested_name, "help": "First action"},
+            {"name": "zulu", "help": "Last action"},
+        ]
+E       AssertionError: assert [{'help': 'Fi...ame': 'zulu'}] == [{'help': 'Fi...ame': 'zulu'}]
+E         
+E         At index 1 diff: {'name': 'secret', 'help': None} != {'name': 'zulu', 'help': 'Last action'}
+E         Left contains one more item: {'help': 'Last action', 'name': 'zulu'}
+E         Use -v to get more diff
+
+/tests/test_feature.py:77: AssertionError
+_____ test_group_lists_visible_children_and_nested_invocation_name[beta-2] _____
+
+nested_name = 'beta-2'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("nested_name", ['beta-0', 'beta-1', 'beta-2'])
+    def test_group_lists_visible_children_and_nested_invocation_name(nested_name):
+        @click.group(add_help_json=True)
+        def root():
+            pass
+    
+        @root.command("zulu", help="Last action")
+        def last():
+            pass
+    
+        @root.command("secret", hidden=True)
+        def secret():
+            pass
+    
+        @click.command("internal-name", add_help_json=True, help="First action")
+        def child():
+            pass
+    
+        root.add_command(child, name=nested_name)
+        runner = CliRunner()
+        root_json = json.loads(runner.invoke(root, ["--help-json"]).output)
+>       assert root_json["commands"] == [
+            {"name": nested_name, "help": "First action"},
+            {"name": "zulu", "help": "Last action"},
+        ]
+E       AssertionError: assert [{'help': 'Fi...ame': 'zulu'}] == [{'help': 'Fi...ame': 'zulu'}]
+E         
+E         At index 1 diff: {'name': 'secret', 'help': None} != {'name': 'zulu', 'help': 'Last action'}
+E         Left contains one more item: {'help': 'Last action', 'name': 'zulu'}
+E         Use -v to get more diff
+
+/tests/test_feature.py:77: AssertionError
+------ generated xml file: /logs/verifier/show-hidden-command/feature.xml ------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_group_lists_visible_children_and_nested_invocation_name[beta-0]
+FAILED ../tests/test_feature.py::test_group_lists_visible_children_and_nested_invocation_name[beta-1]
+FAILED ../tests/test_feature.py::test_group_lists_visible_children_and_nested_invocation_name[beta-2]
+3 failed, 4 passed in 0.24s

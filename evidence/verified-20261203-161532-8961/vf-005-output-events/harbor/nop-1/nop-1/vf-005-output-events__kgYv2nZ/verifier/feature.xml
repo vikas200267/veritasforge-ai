@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="9" time="0.190" timestamp="2026-12-03T16:35:10.257119+00:00" hostname="cb17c4073a39"><testcase classname="tests.test_feature" name="test_chronological_text_and_raw_writes[writes0]" time="0.001"><failure message="TypeError: CliRunner.__init__() got an unexpected keyword argument 'capture_events'">writes = [('stdout', 'a'), ('stderr', 'é'), ('stdout', b'\xff'), ('stderr', ''), ('stdout', 'b')]
+
+    @pytest.mark.requirement("R1", "R2", "R3")
+    @pytest.mark.parametrize("writes", [[('stdout', 'a'), ('stderr', 'é'), ('stdout', b'\xff'), ('stderr', ''), ('stdout', 'b')], [('stderr', b'\xff'), ('stderr', 'one'), ('stderr', 'two'), ('stdout', b'\x00')], [('stdout', 'ok\n'), ('stderr', b'\x00'), ('stderr', 'ok\n'), ('stderr', b'\x98'), ('stderr', 'ok\n')], [('stderr', 'ok\n'), ('stdout', b'\x98'), ('stderr', b'\x98'), ('stderr', b'\x98'), ('stdout', b'\x98')], [('stderr', 'é'), ('stderr', 'ok\n'), ('stderr', 'ok\n'), ('stderr', b'\x00'), ('stdout', 'ok\n')]])
+    def test_chronological_text_and_raw_writes(writes):
+        @click.command()
+        def command():
+            for name, value in writes:
+                stream = getattr(sys, name)
+                if isinstance(value, str):
+                    stream.write(value)
+                else:
+                    stream.buffer.write(value)
+                if not value:
+                    stream.flush()
+    
+&gt;       result = CliRunner(charset="latin-1", capture_events=True).invoke(command)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: CliRunner.__init__() got an unexpected keyword argument 'capture_events'
+
+/tests/test_feature.py:22: TypeError</failure></testcase><testcase classname="tests.test_feature" name="test_chronological_text_and_raw_writes[writes1]" time="0.001"><failure message="TypeError: CliRunner.__init__() got an unexpected keyword argument 'capture_events'">writes = [('stderr', b'\xff'), ('stderr', 'one'), ('stderr', 'two'), ('stdout', b'\x00')]
+
+    @pytest.mark.requirement("R1", "R2", "R3")
+    @pytest.mark.parametrize("writes", [[('stdout', 'a'), ('stderr', 'é'), ('stdout', b'\xff'), ('stderr', ''), ('stdout', 'b')], [('stderr', b'\xff'), ('stderr', 'one'), ('stderr', 'two'), ('stdout', b'\x00')], [('stdout', 'ok\n'), ('stderr', b'\x00'), ('stderr', 'ok\n'), ('stderr', b'\x98'), ('stderr', 'ok\n')], [('stderr', 'ok\n'), ('stdout', b'\x98'), ('stderr', b'\x98'), ('stderr', b'\x98'), ('stdout', b'\x98')], [('stderr', 'é'), ('stderr', 'ok\n'), ('stderr', 'ok\n'), ('stderr', b'\x00'), ('stdout', 'ok\n')]])
+    def test_chronological_text_and_raw_writes(writes):
+        @click.command()
+        def command():
+            for name, value in writes:
+                stream = getattr(sys, name)
+                if isinstance(value, str):
+                    stream.write(value)
+                else:
+                    stream.buffer.write(value)
+                if not value:
+                    stream.flush()
+    
+&gt;       result = CliRunner(charset="latin-1", capture_events=True).invoke(command)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: CliRunner.__init__() got an unexpected keyword argument 'capture_events'
+
+/tests/test_feature.py:22: TypeError</failure></testcase><testcase classname="tests.test_feature" name="test_chronological_text_and_raw_writes[writes2]" time="0.001"><failure message="TypeError: CliRunner.__init__() got an unexpected keyword argument 'capture_events'">writes = [('stdout', 'ok\n'), ('stderr', b'\x00'), ('stderr', 'ok\n'), ('stderr', b'\x98'), ('stderr', 'ok\n')]
+
+    @pytest.mark.requirement("R1", "R2", "R3")
+    @pytest.mark.parametrize("writes", [[('stdout', 'a'), ('stderr', 'é'), ('stdout', b'\xff'), ('stderr', ''), ('stdout', 'b')], [('stderr', b'\xff'), ('stderr', 'one'), ('stderr', 'two'), ('stdout', b'\x00')], [('stdout', 'ok\n'), ('stderr', b'\x00'), ('stderr', 'ok\n'), ('stderr', b'\x98'), ('stderr', 'ok\n')], [('stderr', 'ok\n'), ('stdout', b'\x98'), ('stderr', b'\x98'), ('stderr', b'\x98'), ('stdout', b'\x98')], [('stderr', 'é'), ('stderr', 'ok\n'), ('stderr', 'ok\n'), ('stderr', b'\x00'), ('stdout', 'ok\n')]])
+    def test_chronological_text_and_raw_writes(writes):
+        @click.command()
+        def command():
+            for name, value in writes:
+                stream = getattr(sys, name)
+                if isinstance(value, str):
+                    stream.write(value)
+                else:
+                    stream.buffer.write(value)
+                if not value:
+                    stream.flush()
+    
+&gt;       result = CliRunner(charset="latin-1", capture_events=True).invoke(command)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: CliRunner.__init__() got an unexpected keyword argument 'capture_events'
+
+/tests/test_feature.py:22: TypeError</failure></testcase><testcase classname="tests.test_feature" name="test_chronological_text_and_raw_writes[writes3]" time="0.001"><failure message="TypeError: CliRunner.__init__() got an unexpected keyword argument 'capture_events'">writes = [('stderr', 'ok\n'), ('stdout', b'\x98'), ('stderr', b'\x98'), ('stderr', b'\x98'), ('stdout', b'\x98')]
+
+    @pytest.mark.requirement("R1", "R2", "R3")
+    @pytest.mark.parametrize("writes", [[('stdout', 'a'), ('stderr', 'é'), ('stdout', b'\xff'), ('stderr', ''), ('stdout', 'b')], [('stderr', b'\xff'), ('stderr', 'one'), ('stderr', 'two'), ('stdout', b'\x00')], [('stdout', 'ok\n'), ('stderr', b'\x00'), ('stderr', 'ok\n'), ('stderr', b'\x98'), ('stderr', 'ok\n')], [('stderr', 'ok\n'), ('stdout', b'\x98'), ('stderr', b'\x98'), ('stderr', b'\x98'), ('stdout', b'\x98')], [('stderr', 'é'), ('stderr', 'ok\n'), ('stderr', 'ok\n'), ('stderr', b'\x00'), ('stdout', 'ok\n')]])
+    def test_chronological_text_and_raw_writes(writes):
+        @click.command()
+        def command():
+            for name, value in writes:
+                stream = getattr(sys, name)
+                if isinstance(value, str):
+                    stream.write(value)
+                else:
+                    stream.buffer.write(value)
+                if not value:
+                    stream.flush()
+    
+&gt;       result = CliRunner(charset="latin-1", capture_events=True).invoke(command)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: CliRunner.__init__() got an unexpected keyword argument 'capture_events'
+
+/tests/test_feature.py:22: TypeError</failure></testcase><testcase classname="tests.test_feature" name="test_chronological_text_and_raw_writes[writes4]" time="0.001"><failure message="TypeError: CliRunner.__init__() got an unexpected keyword argument 'capture_events'">writes = [('stderr', 'é'), ('stderr', 'ok\n'), ('stderr', 'ok\n'), ('stderr', b'\x00'), ('stdout', 'ok\n')]
+
+    @pytest.mark.requirement("R1", "R2", "R3")
+    @pytest.mark.parametrize("writes", [[('stdout', 'a'), ('stderr', 'é'), ('stdout', b'\xff'), ('stderr', ''), ('stdout', 'b')], [('stderr', b'\xff'), ('stderr', 'one'), ('stderr', 'two'), ('stdout', b'\x00')], [('stdout', 'ok\n'), ('stderr', b'\x00'), ('stderr', 'ok\n'), ('stderr', b'\x98'), ('stderr', 'ok\n')], [('stderr', 'ok\n'), ('stdout', b'\x98'), ('stderr', b'\x98'), ('stderr', b'\x98'), ('stdout', b'\x98')], [('stderr', 'é'), ('stderr', 'ok\n'), ('stderr', 'ok\n'), ('stderr', b'\x00'), ('stdout', 'ok\n')]])
+    def test_chronological_text_and_raw_writes(writes):
+        @click.command()
+        def command():
+            for name, value in writes:
+                stream = getattr(sys, name)
+                if isinstance(value, str):
+                    stream.write(value)
+                else:
+                    stream.buffer.write(value)
+                if not value:
+                    stream.flush()
+    
+&gt;       result = CliRunner(charset="latin-1", capture_events=True).invoke(command)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: CliRunner.__init__() got an unexpected keyword argument 'capture_events'
+
+/tests/test_feature.py:22: TypeError</failure></testcase><testcase classname="tests.test_feature" name="test_disabled_empty_and_echo_behavior" time="0.001"><failure message="TypeError: CliRunner.__init__() got an unexpected keyword argument 'capture_events'">@pytest.mark.requirement("R1", "R2")
+    def test_disabled_empty_and_echo_behavior():
+        @click.command()
+        def noisy():
+            click.echo("ok")
+    
+        @click.command()
+        def empty():
+            sys.stdout.write("")
+            sys.stderr.buffer.write(b"")
+            sys.stderr.flush()
+    
+&gt;       runner = CliRunner(capture_events=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: CliRunner.__init__() got an unexpected keyword argument 'capture_events'
+
+/tests/test_feature.py:46: TypeError</failure></testcase><testcase classname="tests.test_feature" name="test_reused_runner_keeps_independent_results_and_failure_output" time="0.001"><failure message="TypeError: CliRunner.__init__() got an unexpected keyword argument 'capture_events'">@pytest.mark.requirement("R4")
+    def test_reused_runner_keeps_independent_results_and_failure_output():
+&gt;       runner = CliRunner(capture_events=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: CliRunner.__init__() got an unexpected keyword argument 'capture_events'
+
+/tests/test_feature.py:55: TypeError</failure></testcase><testcase classname="tests.test_feature" name="test_fd_is_incompatible_and_isolation_contract_is_unchanged" time="0.001"><failure message="TypeError: CliRunner.__init__() got an unexpected keyword argument 'capture_events'">@pytest.mark.requirement("R5")
+    def test_fd_is_incompatible_and_isolation_contract_is_unchanged():
+        with pytest.raises(ValueError):
+&gt;           CliRunner(capture="fd", capture_events=True)
+E           TypeError: CliRunner.__init__() got an unexpected keyword argument 'capture_events'
+
+/tests/test_feature.py:78: TypeError</failure></testcase><testcase classname="tests.test_feature" name="test_echo_stdin_is_recorded_as_stdout" time="0.001"><failure message="TypeError: CliRunner.__init__() got an unexpected keyword argument 'capture_events'">@pytest.mark.requirement("R5")
+    def test_echo_stdin_is_recorded_as_stdout():
+        @click.command()
+        def command():
+            sys.stdin.read(1)
+            sys.stderr.write("done")
+    
+&gt;       result = CliRunner(echo_stdin=True, capture_events=True).invoke(command, input="x")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: CliRunner.__init__() got an unexpected keyword argument 'capture_events'
+
+/tests/test_feature.py:92: TypeError</failure></testcase></testsuite></testsuites>

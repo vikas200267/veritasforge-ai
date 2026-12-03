@@ -1,0 +1,206 @@
+[
+  {
+    "id": "vf-001-duration-type",
+    "title": "Bounded compound durations",
+    "subsystem": "type conversion",
+    "difficulty": "medium",
+    "anchor": "click.types:ParamType",
+    "recipe": "duration",
+    "summary": "Add a public click.Duration parameter type that converts compact time spans into datetime.timedelta values so applications can apply their own interval bounds.",
+    "example": "@click.option(\"--timeout\", type=click.Duration(minimum=timedelta(seconds=1)))\n# --timeout 2h30m passes timedelta(seconds=9000) to the callback.",
+    "requirements": [
+      {
+        "id": "R1",
+        "text": "Export `click.Duration(*, allow_negative=False, minimum=None, maximum=None)`. Convert an ASCII, lowercase compound of unsigned integer `d`, `h`, `m`, and `s` tokens to `datetime.timedelta`. Accept zero and leading zeros. For example, `5m` is 300 seconds and `2h30m` is 9,000 seconds."
+      },
+      {
+        "id": "R2",
+        "text": "Require each unit to occur at most once and to appear in descending order (`d`, `h`, `m`, `s`). Reject empty strings, unknown units, Unicode digits, uppercase units, bare numbers, decimals, embedded whitespace, a leading `+`, and values outside the `timedelta` range as `click.BadParameter`."
+      },
+      {
+        "id": "R3",
+        "text": "Reject a leading `-` by default, including `-0s`. With `allow_negative=True`, apply the leading sign to the whole compound. A negative `timedelta` also requires `allow_negative=True`."
+      },
+      {
+        "id": "R4",
+        "text": "Treat `minimum` and `maximum` as optional inclusive `timedelta` bounds. Report an out-of-bounds value as `click.BadParameter`. Reject a non-`timedelta` bound with `TypeError` and a minimum greater than the maximum with `ValueError`."
+      },
+      {
+        "id": "R5",
+        "text": "Accept already converted `timedelta` values, applying the same sign and bounds checks. Preserve Click's normal handling of `None`. Use the type for command-line options and string or `timedelta` defaults, and expose `DURATION` as its default help metavar."
+      }
+    ],
+    "novelty_symbols": [
+      "click.types:Duration"
+    ],
+    "search_terms": [
+      "Duration timedelta",
+      "duration parameter",
+      "human readable duration"
+    ]
+  },
+  {
+    "id": "vf-002-option-rules",
+    "title": "Source-aware option dependency rules",
+    "subsystem": "parameter validation",
+    "difficulty": "hard",
+    "anchor": "click.core:Command.parse_args",
+    "recipe": "option_rules",
+    "summary": "Let CLI authors declare option dependencies on a Click command and enforce them consistently across literal flags, environment values, and prompts.",
+    "example": "@click.command(option_rules=[\n    click.OptionRule.exclusive(\"local\", \"remote\"),\n    click.OptionRule.requires(\"remote\", \"region\"),\n    click.OptionRule.at_least_one(\"local\", \"remote\"),\n])",
+    "requirements": [
+      {
+        "id": "R1",
+        "text": "Export `click.OptionRule` with constructors `exclusive(*names)`, `requires(option, dependency)` and `at_least_one(*names)`. Accept an optional `option_rules` sequence on `click.Command`, including the `@click.command` and `@click.group` decorators. Names are exposed option parameter names, such as `region` for `--region`."
+      },
+      {
+        "id": "R2",
+        "text": "An exclusive rule allows zero or one active option, a requires rule needs its dependency whenever its trigger is active, and an at-least-one rule needs one or more active options. Evaluate all configured rules in order, reporting the first violation as a usage error that identifies the implicated option names."
+      },
+      {
+        "id": "R3",
+        "text": "Command-line, environment and prompt sources activate options even when the parsed value is false. Ordinary defaults and `default_map` values never activate options."
+      },
+      {
+        "id": "R4",
+        "text": "Reject empty groups, duplicate member names, non-string or empty names, and references to arguments, non-exposed options or undeclared names with `ValueError` when the invalid configuration is used."
+      },
+      {
+        "id": "R5",
+        "text": "Run validation after parameter parsing and before any command callback. Eager help still succeeds and resilient parsing skips these rules. Group rules validate the group before a subcommand runs. No rules are applied when no rules were configured."
+      }
+    ],
+    "novelty_symbols": [
+      "click.core:OptionRule",
+      "click.core:Command.__init__@option_rules"
+    ],
+    "search_terms": [
+      "option dependencies",
+      "mutually exclusive options",
+      "required option groups",
+      "option rules"
+    ]
+  },
+  {
+    "id": "vf-003-json-help",
+    "title": "Versioned JSON command help",
+    "subsystem": "help generation",
+    "difficulty": "medium",
+    "anchor": "click.core:Command.get_help_option",
+    "recipe": "json_help",
+    "summary": "Provide an opt-in JSON help entry point with a stable, deliberate schema that tools can consume without evaluating application logic.",
+    "example": "@click.command(add_help_json=True)\n# mycli --help-json",
+    "requirements": [
+      {
+        "id": "R1",
+        "text": "Accept `add_help_json=False` on `click.Command` and its decorators. When enabled and unclaimed, `--help-json` eagerly prints a single JSON object and exits successfully without executing the command or resolving ordinary required options."
+      },
+      {
+        "id": "R2",
+        "text": "Always emit `schema_version` (the integer `1`), `name` (the invoked command name), `help` (the declared help text or null), `parameters` (an array), and `commands` (an array). Include each declared visible parameter in declaration order with `kind` (`option` or `argument`), `name`, `type` (the Click type's name, with its class name as a fallback), `required`, `help` (text or null), and `flags` (primary and secondary option names, or an empty array for arguments)."
+      },
+      {
+        "id": "R3",
+        "text": "Exclude hidden options, hidden subcommands, automatically injected help flags, defaults and environment values from the JSON. Include visible immediate subcommands as objects containing `name` and `help`, sorted by registered name. A subcommand can opt into its own JSON help and reports the registered invocation name."
+      },
+      {
+        "id": "R4",
+        "text": "Keep ordinary `--help` as text and list the JSON flag when it is active. If a declared option (including any secondary spelling) or the effective text help option already owns `--help-json`, keep that option's original behavior and do not inject a second flag."
+      },
+      {
+        "id": "R5",
+        "text": "Do not change flag parsing when JSON help is disabled or run the JSON help action during resilient parsing. Help must remain serializable for unusual defaults and non-ASCII descriptions."
+      }
+    ],
+    "novelty_symbols": [
+      "click.core:Command.__init__@add_help_json",
+      "click.core:Command.get_json_help"
+    ],
+    "search_terms": [
+      "JSON help",
+      "machine readable help",
+      "structured help"
+    ]
+  },
+  {
+    "id": "vf-004-default-command",
+    "title": "Default routing after group options",
+    "subsystem": "command dispatch",
+    "difficulty": "medium-hard",
+    "anchor": "click.core:Group.parse_args",
+    "recipe": "default_command",
+    "summary": "Let a non-chained group dispatch to a named subcommand when parsing leaves no explicit command, so a CLI can provide a natural default action.",
+    "example": "@click.group(default_command=\"status\")\n# tool and tool --verbose run status; tool sync runs sync.",
+    "requirements": [
+      {
+        "id": "R1",
+        "text": "Accept `default_command=None` on `click.Group` and `@click.group`. With a configured nonempty registered name, route to that subcommand when no explicit command remains, including when the invocation contains only group-level options. Run the group callback and selected command exactly once through normal Click dispatch."
+      },
+      {
+        "id": "R2",
+        "text": "Explicit subcommands always win. Unknown explicit tokens still produce an unknown-command usage error. A configured default that is absent is a usage error, identified by name, before the group callback runs."
+      },
+      {
+        "id": "R3",
+        "text": "Keep the ordinary text help option and the meaning of an explicitly configured `no_args_is_help=True`: a tokenless invocation uses normal no-args help. If `no_args_is_help` is unset, a configured default takes precedence even when `invoke_without_command=True`."
+      },
+      {
+        "id": "R4",
+        "text": "Apply defaults at each nested group independently. Preserve context and `default_map`, set `ctx.invoked_subcommand` to the selected name in the group callback, and show the command token as optional in generated usage unless a custom command metavar was supplied."
+      },
+      {
+        "id": "R5",
+        "text": "Reject `chain=True` combined with a default and reject an empty string as a default with `ValueError`. Do not route a synthetic default during resilient parsing. Preserve group behavior when the default is unset."
+      }
+    ],
+    "novelty_symbols": [
+      "click.core:Group.__init__@default_command",
+      "click.core:Group.__init__@default_subcommand"
+    ],
+    "search_terms": [
+      "default subcommand",
+      "default command group"
+    ]
+  },
+  {
+    "id": "vf-005-output-events",
+    "title": "Ordered CliRunner output events",
+    "subsystem": "testing utilities",
+    "difficulty": "hard",
+    "anchor": "click.testing:CliRunner.isolation",
+    "recipe": "output_events",
+    "summary": "Add opt-in write-level events to CliRunner so tests can assert the stream, order and raw bytes of interleaved Python output.",
+    "example": "result = CliRunner(capture_events=True).invoke(tool)\nassert result.output_events == ((\"stdout\", b\"start\\n\"), (\"stderr\", b\"warn\\n\"))",
+    "requirements": [
+      {
+        "id": "R1",
+        "text": "Accept `capture_events=False` on `click.testing.CliRunner`. Every `Result` exposes `output_events` as a tuple of `(stream, bytes)` tuples. It is empty when the option is disabled or nothing was written."
+      },
+      {
+        "id": "R2",
+        "text": "During opted-in sys capture, emit one event per nonempty Python stdout/stderr text or buffer write, labeled `stdout` or `stderr`, in chronological order without merging adjacent writes. Encode text by using the configured runner charset and retain raw binary bytes. Empty writes and flushes do not create events."
+      },
+      {
+        "id": "R3",
+        "text": "Preserve output through `stdout_bytes`, `stderr_bytes` and `output_bytes`. For opted-in sys capture, joining the events in order yields `output_bytes`, and filtering by stream yields the corresponding per-stream bytes."
+      },
+      {
+        "id": "R4",
+        "text": "Keep captured events when a command fails and `CliRunner` returns a result. Events do not leak across sequential or nested invocations, and earlier results remain unchanged."
+      },
+      {
+        "id": "R5",
+        "text": "Raise `ValueError` when `capture_events=True` is combined with `capture='fd'`. Keep sys capture, echoing of stdin when requested, and the shape of the public `isolation` context-manager result compatible."
+      }
+    ],
+    "novelty_symbols": [
+      "click.testing:CliRunner.__init__@capture_events",
+      "click.testing:Result.__init__@output_events"
+    ],
+    "search_terms": [
+      "CliRunner output events",
+      "CliRunner event capture",
+      "StreamMixer event recording"
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+  1/1 Mean: 0.000 ---------------------------------------- 0:01:05 0:00:00
+
+adhoc • nop
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┌────────┬───────┐
+│ Reward │ Count │
+├────────┼───────┤
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 1m 5s
+Results written to 
+C:\Users\Admin\Downloads\VeritasForge\build\final\evidence\20261203-161532-8961
+\vf-004-default-command\harbor\nop-1\nop-1\result.json
+Inspect results by running `harbor view 
+C:\Users\Admin\Downloads\VeritasForge\build\final\evidence\20261203-161532-8961
+\vf-004-default-command\harbor\nop-1`
+Share results by running `harbor upload 
+C:\Users\Admin\Downloads\VeritasForge\build\final\evidence\20261203-161532-8961
+\vf-004-default-command\harbor\nop-1\nop-1`
+
+fatal: bad revision 'HEAD'
+Agent 'nop' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.

@@ -1,0 +1,24 @@
+.....F.                                                                  [100%]
+=================================== FAILURES ===================================
+_________________ test_secondary_option_spelling_owns_the_flag _________________
+
+    @pytest.mark.requirement("R4")
+    def test_secondary_option_spelling_owns_the_flag():
+        @click.command(add_help_json=True)
+        @click.option("--use-json/--help-json", default=True)
+        def claimed(use_json):
+            click.echo(use_json)
+    
+        result = CliRunner().invoke(claimed, ["--help-json"])
+        assert result.exit_code == 0, result.output
+>       assert result.output == "False\n"
+E       assert '{"schema_ver...mands": []}\n' == 'False\n'
+E         
+E         - False
+E         + {"schema_version": 1, "name": "claimed", "help": null, "parameters": [{"kind": "option", "name": "use_json", "type": "boolean", "required": false, "help": null, "flags": ["--use-json", "--help-json"]}], "commands": []}
+
+/tests/test_feature.py:118: AssertionError
+---- generated xml file: /logs/verifier/discard-secondary-owner/feature.xml ----
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_secondary_option_spelling_owns_the_flag
+1 failed, 6 passed in 0.21s

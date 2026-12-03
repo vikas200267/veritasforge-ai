@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\Admin\\Downloads\\VeritasForge\\build\\import-repair\\build\\20261203-164005-40fd\\vf-003-json-help"
+    },
+    "trial_name": "vf-003-json-help__6oXCjHw",
+    "trials_dir": "C:\\Users\\Admin\\Downloads\\VeritasForge\\build\\import-repair\\evidence\\20261203-164005-40fd\\vf-003-json-help\\harbor\\nop-1\\nop-1",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "b85d581d-c126-4d5a-9552-413c0b6cd0f7"
+}

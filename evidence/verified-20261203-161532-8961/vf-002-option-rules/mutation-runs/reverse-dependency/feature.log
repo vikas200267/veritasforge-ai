@@ -1,0 +1,91 @@
+FF.F.....FF......                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_option_rules_order_and_callback[args0-2-names0-omit0] __________
+
+args = ['--no-remote'], code = 2, names = ('remote', 'region'), omit = ()
+
+    @pytest.mark.requirement("R1", "R2", "R3", "R5")
+    @pytest.mark.parametrize(("args", "code", "names", "omit"), [(['--no-remote'], 2, ('remote', 'region'), ()), (['--local', '--region', 'asia'], 0, (), ()), (['--no-remote', '--region', 'north'], 0, (), ()), (['--region', 'asia'], 2, ('remote', 'local'), ()), (['--local'], 0, (), ()), (['--local', '--remote', '--region', 'asia'], 2, ('local', 'remote'), ('region',)), (['--remote', '--region', 'asia'], 0, (), ()), ([], 2, ('remote', 'local'), ()), (['--local', '--remote'], 2, ('local', 'remote'), ('region',)), (['--remote'], 2, ('remote', 'region'), ('local',))])
+    def test_option_rules_order_and_callback(args, code, names, omit):
+        deploy, calls = make_deploy()
+        result = CliRunner().invoke(deploy, args)
+>       assert result.exit_code == code, result.output
+E       AssertionError: 
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+
+/tests/test_feature.py:28: AssertionError
+__________ test_option_rules_order_and_callback[args1-0-names1-omit1] __________
+
+args = ['--local', '--region', 'asia'], code = 0, names = (), omit = ()
+
+    @pytest.mark.requirement("R1", "R2", "R3", "R5")
+    @pytest.mark.parametrize(("args", "code", "names", "omit"), [(['--no-remote'], 2, ('remote', 'region'), ()), (['--local', '--region', 'asia'], 0, (), ()), (['--no-remote', '--region', 'north'], 0, (), ()), (['--region', 'asia'], 2, ('remote', 'local'), ()), (['--local'], 0, (), ()), (['--local', '--remote', '--region', 'asia'], 2, ('local', 'remote'), ('region',)), (['--remote', '--region', 'asia'], 0, (), ()), ([], 2, ('remote', 'local'), ()), (['--local', '--remote'], 2, ('local', 'remote'), ('region',)), (['--remote'], 2, ('remote', 'region'), ('local',))])
+    def test_option_rules_order_and_callback(args, code, names, omit):
+        deploy, calls = make_deploy()
+        result = CliRunner().invoke(deploy, args)
+>       assert result.exit_code == code, result.output
+E       AssertionError: Usage: deploy [OPTIONS]
+E         Try 'deploy --help' for help.
+E         
+E         Error: remote requires region.
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/tests/test_feature.py:28: AssertionError
+__________ test_option_rules_order_and_callback[args3-2-names3-omit3] __________
+
+args = ['--region', 'asia'], code = 2, names = ('remote', 'local'), omit = ()
+
+    @pytest.mark.requirement("R1", "R2", "R3", "R5")
+    @pytest.mark.parametrize(("args", "code", "names", "omit"), [(['--no-remote'], 2, ('remote', 'region'), ()), (['--local', '--region', 'asia'], 0, (), ()), (['--no-remote', '--region', 'north'], 0, (), ()), (['--region', 'asia'], 2, ('remote', 'local'), ()), (['--local'], 0, (), ()), (['--local', '--remote', '--region', 'asia'], 2, ('local', 'remote'), ('region',)), (['--remote', '--region', 'asia'], 0, (), ()), ([], 2, ('remote', 'local'), ()), (['--local', '--remote'], 2, ('local', 'remote'), ('region',)), (['--remote'], 2, ('remote', 'region'), ('local',))])
+    def test_option_rules_order_and_callback(args, code, names, omit):
+        deploy, calls = make_deploy()
+        result = CliRunner().invoke(deploy, args)
+        assert result.exit_code == code, result.output
+        assert bool(calls) == (code == 0)
+        for name in names:
+>           assert name in result.output
+E           assert 'local' in "Usage: deploy [OPTIONS]\nTry 'deploy --help' for help.\n\nError: remote requires region.\n"
+E            +  where "Usage: deploy [OPTIONS]\nTry 'deploy --help' for help.\n\nError: remote requires region.\n" = <Result SystemExit(2)>.output
+
+/tests/test_feature.py:31: AssertionError
+__________ test_option_rules_order_and_callback[args9-2-names9-omit9] __________
+
+args = ['--remote'], code = 2, names = ('remote', 'region'), omit = ('local',)
+
+    @pytest.mark.requirement("R1", "R2", "R3", "R5")
+    @pytest.mark.parametrize(("args", "code", "names", "omit"), [(['--no-remote'], 2, ('remote', 'region'), ()), (['--local', '--region', 'asia'], 0, (), ()), (['--no-remote', '--region', 'north'], 0, (), ()), (['--region', 'asia'], 2, ('remote', 'local'), ()), (['--local'], 0, (), ()), (['--local', '--remote', '--region', 'asia'], 2, ('local', 'remote'), ('region',)), (['--remote', '--region', 'asia'], 0, (), ()), ([], 2, ('remote', 'local'), ()), (['--local', '--remote'], 2, ('local', 'remote'), ('region',)), (['--remote'], 2, ('remote', 'region'), ('local',))])
+    def test_option_rules_order_and_callback(args, code, names, omit):
+        deploy, calls = make_deploy()
+        result = CliRunner().invoke(deploy, args)
+>       assert result.exit_code == code, result.output
+E       AssertionError: 
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+
+/tests/test_feature.py:28: AssertionError
+_______________ test_environment_counts_and_default_map_does_not _______________
+
+    @pytest.mark.requirement("R3")
+    def test_environment_counts_and_default_map_does_not():
+        deploy, calls = make_deploy()
+        runner = CliRunner()
+        result = runner.invoke(deploy, env={"VF_REMOTE_TEST": "true", "VF_REGION_TEST": "east"})
+        assert result.exit_code == 0, result.output
+        assert calls == [(True, True, "east")]
+        result = runner.invoke(deploy, env={"VF_REMOTE_TEST": "true"}, default_map={"region": "west"})
+>       assert result.exit_code == 2
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+
+/tests/test_feature.py:44: AssertionError
+------ generated xml file: /logs/verifier/reverse-dependency/feature.xml -------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_option_rules_order_and_callback[args0-2-names0-omit0]
+FAILED ../tests/test_feature.py::test_option_rules_order_and_callback[args1-0-names1-omit1]
+FAILED ../tests/test_feature.py::test_option_rules_order_and_callback[args3-2-names3-omit3]
+FAILED ../tests/test_feature.py::test_option_rules_order_and_callback[args9-2-names9-omit9]
+FAILED ../tests/test_feature.py::test_environment_counts_and_default_map_does_not
+5 failed, 12 passed in 0.39s

@@ -1,0 +1,120 @@
+{
+    "id": "865640d3-24f5-4383-97d0-cad92f8f3a09",
+    "task_name": "vf-003-json-help",
+    "trial_name": "vf-003-json-help__ymVw8YX",
+    "trial_uri": "file:///C:/Users/Admin/Downloads/VeritasForge/build/import-repair/evidence/20261203-164005-40fd/vf-003-json-help/harbor/oracle-3/oracle-3/vf-003-json-help__ymVw8YX",
+    "task_id": {
+        "path": "C:\\Users\\Admin\\Downloads\\VeritasForge\\build\\import-repair\\build\\20261203-164005-40fd\\vf-003-json-help"
+    },
+    "source": null,
+    "task_checksum": "557b70c2a332b2983a0415353b4e6333982e786bef37557654a54a0a9c4d5980",
+    "config": {
+        "task": {
+            "path": "C:\\Users\\Admin\\Downloads\\VeritasForge\\build\\import-repair\\build\\20261203-164005-40fd\\vf-003-json-help",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "vf-003-json-help__ymVw8YX",
+        "trials_dir": "C:\\Users\\Admin\\Downloads\\VeritasForge\\build\\import-repair\\evidence\\20261203-164005-40fd\\vf-003-json-help\\harbor\\oracle-3\\oracle-3",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "oracle",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "27a9926b-c45d-434a-92eb-a665ed042fd3",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "oracle",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-03T16:43:58.139154Z",
+    "finished_at": "2026-12-03T16:44:43.666645Z",
+    "environment_setup": {
+        "started_at": "2026-12-03T16:43:58.691240Z",
+        "finished_at": "2026-12-03T16:44:12.258015Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-03T16:44:12.258531Z",
+        "finished_at": "2026-12-03T16:44:12.258531Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-03T16:44:12.258531Z",
+        "finished_at": "2026-12-03T16:44:14.790025Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-03T16:44:17.190413Z",
+        "finished_at": "2026-12-03T16:44:31.710080Z"
+    },
+    "step_results": null
+}

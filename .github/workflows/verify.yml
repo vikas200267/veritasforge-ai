@@ -1,0 +1,45 @@
+name: Verify benchmark packages
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "factory/**"
+      - "config/**"
+      - "templates/**"
+      - "requirements.lock"
+      - ".github/workflows/verify.yml"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install factory and Harbor
+        run: |
+          python -m pip install -r requirements.lock pytest==8.4.2
+          python -m venv .harbor
+          .harbor/bin/python -m pip install 'harbor==0.25.0'
+      - name: Check factory logic
+        run: python -m pytest tests -q
+      - name: Check out Click
+        run: |
+          git clone --no-checkout https://github.com/pallets/click.git repositories/click
+          git -C repositories/click checkout --detach 8b19813f2bfca99f1018a587a8cf54fc959f2e5d
+      - name: Generate and verify
+        run: |
+          python -m factory generate --repo repositories/click --count 5 --validate \
+            --mutation-test --output build/ci
+      - name: Retain evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: veritasforge-verification
+          path: build/ci
+          if-no-files-found: warn

@@ -1,0 +1,26 @@
+......F                                                                  [100%]
+=================================== FAILURES ===================================
+_________________________ test_disabled_and_resilient __________________________
+
+    @pytest.mark.requirement("R5")
+    def test_disabled_and_resilient():
+        @click.command(add_help_json=False)
+        def disabled():
+            pass
+    
+        @click.command(add_help_json=True)
+        def enabled():
+            pass
+    
+>       assert CliRunner().invoke(disabled, ["--help-json"]).exit_code == 2
+E       AssertionError: assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+E        +    where <Result okay> = invoke(<Command disabled>, ['--help-json'])
+E        +      where invoke = <click.testing.CliRunner object at 0x719c37e753a0>.invoke
+E        +        where <click.testing.CliRunner object at 0x719c37e753a0> = CliRunner()
+
+/tests/test_feature.py:131: AssertionError
+--------- generated xml file: /logs/verifier/ignore-opt-in/feature.xml ---------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_disabled_and_resilient - AssertionError...
+1 failed, 6 passed in 0.22s

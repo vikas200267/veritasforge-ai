@@ -1,0 +1,163 @@
+{
+  "counts": {
+    "survived": 1,
+    "killed": 6
+  },
+  "eligible": 7,
+  "score": 0.8571428571428571,
+  "mutants": [
+    {
+      "id": "only-empty-argv",
+      "file": "src/click/core.py",
+      "requirement": "R1",
+      "behavior": "Skip routing when group-level flags were supplied.",
+      "patch": "only-empty-argv.patch",
+      "sha256": "ec7a10f3989744d6cfa1f438e5e4bec641a2132333eee6c85f3aca88bc26cfa1",
+      "equivalent": false,
+      "status": "survived",
+      "execution": {
+        "returncode": 0,
+        "seconds": 26.375,
+        "feature": {
+          "passed": 10,
+          "selected": 10
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 1.0
+      }
+    },
+    {
+      "id": "override-explicit-command",
+      "file": "src/click/core.py",
+      "requirement": "R2",
+      "behavior": "Route to the default even when a command was named.",
+      "patch": "override-explicit-command.patch",
+      "sha256": "3f3b090b2f82a5e37d440f8923e3b27da872b5edca9d9ce04587b1d8bf232094",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "returncode": 0,
+        "seconds": 20.829,
+        "feature": {
+          "failed": 4,
+          "passed": 6,
+          "selected": 10
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.6
+      }
+    },
+    {
+      "id": "ignore-no-args-help",
+      "file": "src/click/core.py",
+      "requirement": "R3",
+      "behavior": "Bypass an explicitly requested no-args help.",
+      "patch": "ignore-no-args-help.patch",
+      "sha256": "9b5cff5e4587ca106a579622a3c0eafbca4a3178b3a605f41ce0da07e34d6616",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "returncode": 0,
+        "seconds": 25.422,
+        "feature": {
+          "failed": 1,
+          "passed": 9,
+          "selected": 10
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.9
+      }
+    },
+    {
+      "id": "drop-default-on-group-only-mode",
+      "file": "src/click/core.py",
+      "requirement": "R3",
+      "behavior": "Let group-only mode swallow a configured default.",
+      "patch": "drop-default-on-group-only-mode.patch",
+      "sha256": "09a06dfaa46fa696a18b303494d5ffdf0e2457e5319b293dce18d0b85f9d33f3",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "returncode": 0,
+        "seconds": 24.11,
+        "feature": {
+          "failed": 1,
+          "passed": 9,
+          "selected": 10
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.9
+      }
+    },
+    {
+      "id": "required-metavar",
+      "file": "src/click/core.py",
+      "requirement": "R4",
+      "behavior": "Present the optional command token as mandatory.",
+      "patch": "required-metavar.patch",
+      "sha256": "d4e5cff093bec3e4471ede578932e65c7eec2bd18c3cc38337ef0b15df31867d",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "returncode": 0,
+        "seconds": 20.297,
+        "feature": {
+          "failed": 1,
+          "passed": 9,
+          "selected": 10
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.9
+      }
+    },
+    {
+      "id": "permit-chain-default",
+      "file": "src/click/core.py",
+      "requirement": "R5",
+      "behavior": "Accept defaults with chained groups.",
+      "patch": "permit-chain-default.patch",
+      "sha256": "6e47e67374094a6836d12f90b2f347a415a07a996de003ebe3bafe01fae1b523",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "returncode": 0,
+        "seconds": 28.094,
+        "feature": {
+          "failed": 1,
+          "passed": 9,
+          "selected": 10
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.9
+      }
+    },
+    {
+      "id": "route-while-resilient",
+      "file": "src/click/core.py",
+      "requirement": "R5",
+      "behavior": "Inject a default into resilient parsing.",
+      "patch": "route-while-resilient.patch",
+      "sha256": "2a440a26fe9d90096422afbab1d99dc9924a6a2df647effebd0e0b61b58d56fd",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "returncode": 0,
+        "seconds": 21.109,
+        "feature": {
+          "failed": 1,
+          "passed": 9,
+          "selected": 10
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.9
+      }
+    }
+  ]
+}

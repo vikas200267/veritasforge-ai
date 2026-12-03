@@ -1,0 +1,995 @@
+{
+  "run_id": "verified-20261203-161532-8961",
+  "factory_version": "1.0.0",
+  "seed": 20261203,
+  "generator": "seeded",
+  "repository": "pallets/click",
+  "commit": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d",
+  "requested": 5,
+  "accepted": 5,
+  "tasks": [
+    {
+      "id": "vf-001-duration-type",
+      "title": "Bounded compound durations",
+      "status": "accepted",
+      "gates": {
+        "G01": {
+          "name": "Baseline integrity",
+          "passed": true,
+          "detail": {
+            "repository": "pallets/click",
+            "commit": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d",
+            "clean": true,
+            "license": "BSD-3-Clause"
+          }
+        },
+        "G02": {
+          "name": "Feature novelty",
+          "passed": true,
+          "detail": {
+            "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+            "matches": {
+              "baseline": [],
+              "upstream": []
+            },
+            "passes": true,
+            "anchor_present": true
+          }
+        },
+        "G10": {
+          "name": "Task diversity",
+          "passed": true,
+          "detail": {
+            "duplicates": [],
+            "subsystem": "type conversion"
+          }
+        },
+        "G03": {
+          "name": "Requirement coverage",
+          "passed": true,
+          "detail": {
+            "required": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ],
+            "mapped": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ],
+            "feature_tests": 37
+          }
+        },
+        "G12": {
+          "name": "Provenance",
+          "passed": true,
+          "detail": {
+            "file_hashes": "package-sha256.json",
+            "patch_sha256": "57ff3992dd582a8f4de226a3b892ff3958d93f12b889aaa14980cfea43d029a1"
+          }
+        },
+        "G09": {
+          "name": "Agent environment",
+          "passed": true,
+          "detail": {
+            "ok": true,
+            "context_files": [
+              "Dockerfile",
+              "verifier-requirements.txt"
+            ],
+            "checkpoint": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d"
+          }
+        },
+        "G07": {
+          "name": "Mutation resistance",
+          "passed": true,
+          "detail": {
+            "counts": {
+              "killed": 8,
+              "equivalent": 1
+            },
+            "eligible": 8,
+            "score": 1.0,
+            "threshold": 0.9
+          }
+        },
+        "G04": {
+          "name": "Baseline reward",
+          "passed": true,
+          "detail": {
+            "agent": "nop",
+            "repeat": 1,
+            "reward": 0.0,
+            "invalid": null,
+            "exit_code": 0,
+            "evaluation": {
+              "feature": {
+                "failed": 37,
+                "selected": 37
+              },
+              "invalid": null,
+              "regression": {
+                "ok": true,
+                "passed": 1991,
+                "required": 1991,
+                "required_not_passing": 0,
+                "selected": 2016,
+                "skipped": 24,
+                "xfailed": 1
+              },
+              "reward": 0.0
+            },
+            "result_file": "nop-1/nop-1/vf-001-duration-type__ThYiPhT/result.json",
+            "seconds": 67.39
+          }
+        },
+        "G05": {
+          "name": "Reference reward",
+          "passed": true,
+          "detail": {
+            "agent": "oracle",
+            "repeat": 1,
+            "reward": 1.0,
+            "invalid": null,
+            "exit_code": 0,
+            "evaluation": {
+              "feature": {
+                "passed": 37,
+                "selected": 37
+              },
+              "invalid": null,
+              "regression": {
+                "ok": true,
+                "passed": 1991,
+                "required": 1991,
+                "required_not_passing": 0,
+                "selected": 2016,
+                "skipped": 24,
+                "xfailed": 1
+              },
+              "reward": 1.0
+            },
+            "result_file": "oracle-1/oracle-1/vf-001-duration-type__SThyn5k/result.json",
+            "seconds": 67.188
+          }
+        },
+        "G06": {
+          "name": "Regression protection",
+          "passed": true,
+          "detail": {
+            "successful_suites": 6,
+            "required_suites": 6
+          }
+        },
+        "G08": {
+          "name": "Repeatability",
+          "passed": true,
+          "detail": {
+            "required_per_agent": 3,
+            "nop": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "oracle": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "G11": {
+          "name": "Environment stability",
+          "passed": true,
+          "detail": {
+            "invalid_trials": 0,
+            "invalid_mutants": 0
+          }
+        }
+      },
+      "feature_cases": 37,
+      "package": "tasks/vf-001-duration-type",
+      "source_run": "20261203-163610-1924"
+    },
+    {
+      "id": "vf-002-option-rules",
+      "title": "Source-aware option dependency rules",
+      "status": "accepted",
+      "gates": {
+        "G01": {
+          "name": "Baseline integrity",
+          "passed": true,
+          "detail": {
+            "repository": "pallets/click",
+            "commit": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d",
+            "clean": true,
+            "license": "BSD-3-Clause"
+          }
+        },
+        "G02": {
+          "name": "Feature novelty",
+          "passed": true,
+          "detail": {
+            "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+            "matches": {
+              "baseline": [],
+              "upstream": []
+            },
+            "passes": true,
+            "anchor_present": true
+          }
+        },
+        "G10": {
+          "name": "Task diversity",
+          "passed": true,
+          "detail": {
+            "duplicates": [],
+            "subsystem": "parameter validation"
+          }
+        },
+        "G03": {
+          "name": "Requirement coverage",
+          "passed": true,
+          "detail": {
+            "required": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ],
+            "mapped": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ],
+            "feature_tests": 17
+          }
+        },
+        "G12": {
+          "name": "Provenance",
+          "passed": true,
+          "detail": {
+            "file_hashes": "package-sha256.json",
+            "patch_sha256": "22c83f1b41d031a865d441a63da7440b9ff316812beb4f18bcee06d56242deef"
+          }
+        },
+        "G09": {
+          "name": "Agent environment",
+          "passed": true,
+          "detail": {
+            "ok": true,
+            "context_files": [
+              "Dockerfile",
+              "verifier-requirements.txt"
+            ],
+            "checkpoint": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d"
+          }
+        },
+        "G07": {
+          "name": "Mutation resistance",
+          "passed": true,
+          "detail": {
+            "counts": {
+              "killed": 8
+            },
+            "eligible": 8,
+            "score": 1.0,
+            "threshold": 0.9
+          }
+        },
+        "G04": {
+          "name": "Baseline reward",
+          "passed": true,
+          "detail": {
+            "agent": "nop",
+            "repeat": 1,
+            "reward": 0.0,
+            "invalid": null,
+            "exit_code": 0,
+            "evaluation": {
+              "feature": {
+                "failed": 17,
+                "selected": 17
+              },
+              "invalid": null,
+              "regression": {
+                "ok": true,
+                "passed": 1991,
+                "required": 1991,
+                "required_not_passing": 0,
+                "selected": 2016,
+                "skipped": 24,
+                "xfailed": 1
+              },
+              "reward": 0.0
+            },
+            "result_file": "nop-1/nop-1/vf-002-option-rules__6iKehoD/result.json",
+            "seconds": 72.328
+          }
+        },
+        "G05": {
+          "name": "Reference reward",
+          "passed": true,
+          "detail": {
+            "agent": "oracle",
+            "repeat": 1,
+            "reward": 1.0,
+            "invalid": null,
+            "exit_code": 0,
+            "evaluation": {
+              "feature": {
+                "passed": 17,
+                "selected": 17
+              },
+              "invalid": null,
+              "regression": {
+                "ok": true,
+                "passed": 1991,
+                "required": 1991,
+                "required_not_passing": 0,
+                "selected": 2016,
+                "skipped": 24,
+                "xfailed": 1
+              },
+              "reward": 1.0
+            },
+            "result_file": "oracle-1/oracle-1/vf-002-option-rules__KQHme3b/result.json",
+            "seconds": 73.938
+          }
+        },
+        "G06": {
+          "name": "Regression protection",
+          "passed": true,
+          "detail": {
+            "successful_suites": 6,
+            "required_suites": 6
+          }
+        },
+        "G08": {
+          "name": "Repeatability",
+          "passed": true,
+          "detail": {
+            "required_per_agent": 3,
+            "nop": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "oracle": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "G11": {
+          "name": "Environment stability",
+          "passed": true,
+          "detail": {
+            "invalid_trials": 0,
+            "invalid_mutants": 0
+          }
+        }
+      },
+      "feature_cases": 17,
+      "package": "tasks/vf-002-option-rules",
+      "source_run": "20261203-164005-40fd"
+    },
+    {
+      "id": "vf-003-json-help",
+      "title": "Versioned JSON command help",
+      "status": "accepted",
+      "gates": {
+        "G01": {
+          "name": "Baseline integrity",
+          "passed": true,
+          "detail": {
+            "repository": "pallets/click",
+            "commit": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d",
+            "clean": true,
+            "license": "BSD-3-Clause"
+          }
+        },
+        "G02": {
+          "name": "Feature novelty",
+          "passed": true,
+          "detail": {
+            "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+            "matches": {
+              "baseline": [],
+              "upstream": []
+            },
+            "passes": true,
+            "anchor_present": true
+          }
+        },
+        "G10": {
+          "name": "Task diversity",
+          "passed": true,
+          "detail": {
+            "duplicates": [],
+            "subsystem": "help generation"
+          }
+        },
+        "G03": {
+          "name": "Requirement coverage",
+          "passed": true,
+          "detail": {
+            "required": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ],
+            "mapped": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ],
+            "feature_tests": 7
+          }
+        },
+        "G12": {
+          "name": "Provenance",
+          "passed": true,
+          "detail": {
+            "file_hashes": "package-sha256.json",
+            "patch_sha256": "00cfa875092d737f51ade3f4e2a0baba8767b8522df0857864dcc30fd2eb83d6"
+          }
+        },
+        "G09": {
+          "name": "Agent environment",
+          "passed": true,
+          "detail": {
+            "ok": true,
+            "context_files": [
+              "Dockerfile",
+              "verifier-requirements.txt"
+            ],
+            "checkpoint": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d"
+          }
+        },
+        "G07": {
+          "name": "Mutation resistance",
+          "passed": true,
+          "detail": {
+            "counts": {
+              "killed": 8
+            },
+            "eligible": 8,
+            "score": 1.0,
+            "threshold": 0.9
+          }
+        },
+        "G04": {
+          "name": "Baseline reward",
+          "passed": true,
+          "detail": {
+            "agent": "nop",
+            "repeat": 1,
+            "reward": 0.0,
+            "invalid": null,
+            "exit_code": 0,
+            "evaluation": {
+              "feature": {
+                "failed": 7,
+                "selected": 7
+              },
+              "invalid": null,
+              "regression": {
+                "ok": true,
+                "passed": 1991,
+                "required": 1991,
+                "required_not_passing": 0,
+                "selected": 2016,
+                "skipped": 24,
+                "xfailed": 1
+              },
+              "reward": 0.0
+            },
+            "result_file": "nop-1/nop-1/vf-003-json-help__6oXCjHw/result.json",
+            "seconds": 73.281
+          }
+        },
+        "G05": {
+          "name": "Reference reward",
+          "passed": true,
+          "detail": {
+            "agent": "oracle",
+            "repeat": 1,
+            "reward": 1.0,
+            "invalid": null,
+            "exit_code": 0,
+            "evaluation": {
+              "feature": {
+                "passed": 7,
+                "selected": 7
+              },
+              "invalid": null,
+              "regression": {
+                "ok": true,
+                "passed": 1991,
+                "required": 1991,
+                "required_not_passing": 0,
+                "selected": 2016,
+                "skipped": 24,
+                "xfailed": 1
+              },
+              "reward": 1.0
+            },
+            "result_file": "oracle-1/oracle-1/vf-003-json-help__Qc4xRpN/result.json",
+            "seconds": 74.703
+          }
+        },
+        "G06": {
+          "name": "Regression protection",
+          "passed": true,
+          "detail": {
+            "successful_suites": 6,
+            "required_suites": 6
+          }
+        },
+        "G08": {
+          "name": "Repeatability",
+          "passed": true,
+          "detail": {
+            "required_per_agent": 3,
+            "nop": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "oracle": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "G11": {
+          "name": "Environment stability",
+          "passed": true,
+          "detail": {
+            "invalid_trials": 0,
+            "invalid_mutants": 0
+          }
+        }
+      },
+      "feature_cases": 7,
+      "package": "tasks/vf-003-json-help",
+      "source_run": "20261203-164005-40fd"
+    },
+    {
+      "id": "vf-004-default-command",
+      "title": "Default routing after group options",
+      "status": "accepted",
+      "gates": {
+        "G01": {
+          "name": "Baseline integrity",
+          "passed": true,
+          "detail": {
+            "repository": "pallets/click",
+            "commit": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d",
+            "clean": true,
+            "license": "BSD-3-Clause"
+          }
+        },
+        "G02": {
+          "name": "Feature novelty",
+          "passed": true,
+          "detail": {
+            "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+            "matches": {
+              "baseline": [],
+              "upstream": []
+            },
+            "passes": true,
+            "anchor_present": true
+          }
+        },
+        "G10": {
+          "name": "Task diversity",
+          "passed": true,
+          "detail": {
+            "duplicates": [],
+            "subsystem": "command dispatch"
+          }
+        },
+        "G03": {
+          "name": "Requirement coverage",
+          "passed": true,
+          "detail": {
+            "required": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ],
+            "mapped": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ],
+            "feature_tests": 10
+          }
+        },
+        "G12": {
+          "name": "Provenance",
+          "passed": true,
+          "detail": {
+            "file_hashes": "package-sha256.json",
+            "patch_sha256": "63988e120d3e4ca57fba310bacde348b9e570581224d790c116c89181e6013d6"
+          }
+        },
+        "G09": {
+          "name": "Agent environment",
+          "passed": true,
+          "detail": {
+            "ok": true,
+            "context_files": [
+              "Dockerfile",
+              "verifier-requirements.txt"
+            ],
+            "checkpoint": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d"
+          }
+        },
+        "G07": {
+          "name": "Mutation resistance",
+          "passed": true,
+          "detail": {
+            "counts": {
+              "killed": 7
+            },
+            "eligible": 7,
+            "score": 1.0,
+            "threshold": 0.9
+          }
+        },
+        "G04": {
+          "name": "Baseline reward",
+          "passed": true,
+          "detail": {
+            "agent": "nop",
+            "repeat": 1,
+            "reward": 0.0,
+            "invalid": null,
+            "exit_code": 0,
+            "evaluation": {
+              "feature": {
+                "failed": 10,
+                "selected": 10
+              },
+              "invalid": null,
+              "regression": {
+                "ok": true,
+                "passed": 1991,
+                "required": 1991,
+                "required_not_passing": 0,
+                "selected": 2016,
+                "skipped": 24,
+                "xfailed": 1
+              },
+              "reward": 0.0
+            },
+            "result_file": "nop-1/nop-1/vf-004-default-command__whwB7xi/result.json",
+            "seconds": 86.891
+          }
+        },
+        "G05": {
+          "name": "Reference reward",
+          "passed": true,
+          "detail": {
+            "agent": "oracle",
+            "repeat": 1,
+            "reward": 1.0,
+            "invalid": null,
+            "exit_code": 0,
+            "evaluation": {
+              "feature": {
+                "passed": 10,
+                "selected": 10
+              },
+              "invalid": null,
+              "regression": {
+                "ok": true,
+                "passed": 1991,
+                "required": 1991,
+                "required_not_passing": 0,
+                "selected": 2016,
+                "skipped": 24,
+                "xfailed": 1
+              },
+              "reward": 1.0
+            },
+            "result_file": "oracle-1/oracle-1/vf-004-default-command__iHEKAFS/result.json",
+            "seconds": 88.875
+          }
+        },
+        "G06": {
+          "name": "Regression protection",
+          "passed": true,
+          "detail": {
+            "successful_suites": 6,
+            "required_suites": 6
+          }
+        },
+        "G08": {
+          "name": "Repeatability",
+          "passed": true,
+          "detail": {
+            "required_per_agent": 3,
+            "nop": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "oracle": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "G11": {
+          "name": "Environment stability",
+          "passed": true,
+          "detail": {
+            "invalid_trials": 0,
+            "invalid_mutants": 0
+          }
+        }
+      },
+      "feature_cases": 10,
+      "package": "tasks/vf-004-default-command",
+      "source_run": "20261203-161532-8961"
+    },
+    {
+      "id": "vf-005-output-events",
+      "title": "Ordered CliRunner output events",
+      "status": "accepted",
+      "gates": {
+        "G01": {
+          "name": "Baseline integrity",
+          "passed": true,
+          "detail": {
+            "repository": "pallets/click",
+            "commit": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d",
+            "clean": true,
+            "license": "BSD-3-Clause"
+          }
+        },
+        "G02": {
+          "name": "Feature novelty",
+          "passed": true,
+          "detail": {
+            "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+            "matches": {
+              "baseline": [],
+              "upstream": []
+            },
+            "passes": true,
+            "anchor_present": true
+          }
+        },
+        "G10": {
+          "name": "Task diversity",
+          "passed": true,
+          "detail": {
+            "duplicates": [],
+            "subsystem": "testing utilities"
+          }
+        },
+        "G03": {
+          "name": "Requirement coverage",
+          "passed": true,
+          "detail": {
+            "required": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ],
+            "mapped": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ],
+            "feature_tests": 9
+          }
+        },
+        "G12": {
+          "name": "Provenance",
+          "passed": true,
+          "detail": {
+            "file_hashes": "package-sha256.json",
+            "patch_sha256": "80637ca01add4c0d226fc4ae566b2e4f60307e96e197a3c63050eaa41c66b55f"
+          }
+        },
+        "G09": {
+          "name": "Agent environment",
+          "passed": true,
+          "detail": {
+            "ok": true,
+            "context_files": [
+              "Dockerfile",
+              "verifier-requirements.txt"
+            ],
+            "checkpoint": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d"
+          }
+        },
+        "G07": {
+          "name": "Mutation resistance",
+          "passed": true,
+          "detail": {
+            "counts": {
+              "killed": 7
+            },
+            "eligible": 7,
+            "score": 1.0,
+            "threshold": 0.9
+          }
+        },
+        "G04": {
+          "name": "Baseline reward",
+          "passed": true,
+          "detail": {
+            "agent": "nop",
+            "repeat": 1,
+            "reward": 0.0,
+            "invalid": null,
+            "exit_code": 0,
+            "evaluation": {
+              "feature": {
+                "failed": 9,
+                "selected": 9
+              },
+              "invalid": null,
+              "regression": {
+                "ok": true,
+                "passed": 1991,
+                "required": 1991,
+                "required_not_passing": 0,
+                "selected": 2016,
+                "skipped": 24,
+                "xfailed": 1
+              },
+              "reward": 0.0
+            },
+            "result_file": "nop-1/nop-1/vf-005-output-events__kgYv2nZ/result.json",
+            "seconds": 75.984
+          }
+        },
+        "G05": {
+          "name": "Reference reward",
+          "passed": true,
+          "detail": {
+            "agent": "oracle",
+            "repeat": 1,
+            "reward": 1.0,
+            "invalid": null,
+            "exit_code": 0,
+            "evaluation": {
+              "feature": {
+                "passed": 9,
+                "selected": 9
+              },
+              "invalid": null,
+              "regression": {
+                "ok": true,
+                "passed": 1991,
+                "required": 1991,
+                "required_not_passing": 0,
+                "selected": 2016,
+                "skipped": 24,
+                "xfailed": 1
+              },
+              "reward": 1.0
+            },
+            "result_file": "oracle-1/oracle-1/vf-005-output-events__3uafruG/result.json",
+            "seconds": 76.703
+          }
+        },
+        "G06": {
+          "name": "Regression protection",
+          "passed": true,
+          "detail": {
+            "successful_suites": 6,
+            "required_suites": 6
+          }
+        },
+        "G08": {
+          "name": "Repeatability",
+          "passed": true,
+          "detail": {
+            "required_per_agent": 3,
+            "nop": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "oracle": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "G11": {
+          "name": "Environment stability",
+          "passed": true,
+          "detail": {
+            "invalid_trials": 0,
+            "invalid_mutants": 0
+          }
+        }
+      },
+      "feature_cases": 9,
+      "package": "tasks/vf-005-output-events",
+      "source_run": "20261203-161532-8961"
+    }
+  ],
+  "state": "complete",
+  "policy": {
+    "minimum_mutation_score": 0.9,
+    "repetitions": 3,
+    "maximum_workers": 4,
+    "harbor_version": "0.25.0"
+  },
+  "host_python": "3.12.10",
+  "environment": {
+    "base_image": "python:3.12.10-bookworm@sha256:91487c05f87617b9d1165274c07a9b0040dfef21a855b5b418a0ebc6aa26c5de",
+    "dockerfile_sha256": "ba93c2cf304c6693a74f2abf6931f9ef9401ff19809e4acd41ec50b27191993e",
+    "requirements_sha256": "2cd01cc559188952e1c56419eb27792d5b6c3d8ae5938f62416b5d3528c9aad9",
+    "image_id": "sha256:6853986f8eeb7f9b49fd4743109180b5ab73c0000d70fbbb87e6af1aa52e654f",
+    "python": "3.12.10",
+    "pytest": "8.4.2"
+  },
+  "harbor_version": "0.25.0",
+  "docker_version": "28.3.2",
+  "git_version": "git version 2.51.0.windows.1",
+  "baseline_counts": {
+    "passed": 1991,
+    "selected": 2016,
+    "skipped": 24,
+    "xfailed": 1
+  },
+  "source_runs": [
+    "20261203-161532-8961",
+    "20261203-163610-1924",
+    "20261203-164005-40fd"
+  ],
+  "retries": [
+    {
+      "task_ids": [
+        "vf-001-duration-type"
+      ],
+      "run": "20261203-163610-1924",
+      "reason": "Docker timed out during the initial feature smoke check."
+    },
+    {
+      "task_ids": [
+        "vf-002-option-rules",
+        "vf-003-json-help"
+      ],
+      "run": "20261203-164005-40fd",
+      "reason": "Repaired import-footprint regressions caught by the upstream suite."
+    }
+  ]
+}

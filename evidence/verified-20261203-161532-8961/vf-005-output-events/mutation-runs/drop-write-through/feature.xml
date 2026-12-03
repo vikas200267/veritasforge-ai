@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="9" time="0.331" timestamp="2026-12-03T16:34:09.269453+00:00" hostname="8c2067d4262c"><testcase classname="tests.test_feature" name="test_chronological_text_and_raw_writes[writes0]" time="0.003"><failure message="AssertionError: assert (('stderr', b...dout', b'ab')) == (('stdout', b...tdout', b'b'))&#10;  &#10;  At index 0 diff: ('stderr', b'\xe9') != ('stdout', b'a')&#10;  Right contains one more item: ('stdout', b'b')&#10;  Use -v to get more diff">writes = [('stdout', 'a'), ('stderr', 'é'), ('stdout', b'\xff'), ('stderr', ''), ('stdout', 'b')]
+
+    @pytest.mark.requirement("R1", "R2", "R3")
+    @pytest.mark.parametrize("writes", [[('stdout', 'a'), ('stderr', 'é'), ('stdout', b'\xff'), ('stderr', ''), ('stdout', 'b')], [('stderr', b'\xff'), ('stderr', 'one'), ('stderr', 'two'), ('stdout', b'\x00')], [('stdout', 'ok\n'), ('stderr', b'\x00'), ('stderr', 'ok\n'), ('stderr', b'\x98'), ('stderr', 'ok\n')], [('stderr', 'ok\n'), ('stdout', b'\x98'), ('stderr', b'\x98'), ('stderr', b'\x98'), ('stdout', b'\x98')], [('stderr', 'é'), ('stderr', 'ok\n'), ('stderr', 'ok\n'), ('stderr', b'\x00'), ('stdout', 'ok\n')]])
+    def test_chronological_text_and_raw_writes(writes):
+        @click.command()
+        def command():
+            for name, value in writes:
+                stream = getattr(sys, name)
+                if isinstance(value, str):
+                    stream.write(value)
+                else:
+                    stream.buffer.write(value)
+                if not value:
+                    stream.flush()
+    
+        result = CliRunner(charset="latin-1", capture_events=True).invoke(command)
+        assert result.exit_code == 0, result.exception
+        expected = tuple(
+            (name, value.encode("latin-1") if isinstance(value, str) else value)
+            for name, value in writes if value
+        )
+&gt;       assert result.output_events == expected
+E       AssertionError: assert (('stderr', b...dout', b'ab')) == (('stdout', b...tdout', b'b'))
+E         
+E         At index 0 diff: ('stderr', b'\xe9') != ('stdout', b'a')
+E         Right contains one more item: ('stdout', b'b')
+E         Use -v to get more diff
+
+/tests/test_feature.py:28: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_chronological_text_and_raw_writes[writes1]" time="0.001" /><testcase classname="tests.test_feature" name="test_chronological_text_and_raw_writes[writes2]" time="0.003"><failure message="AssertionError: assert (('stderr', b...ut', b'ok\n')) == (('stdout', b...rr', b'ok\n'))&#10;  &#10;  At index 0 diff: ('stderr', b'\x00') != ('stdout', b'ok\n')&#10;  Use -v to get more diff">writes = [('stdout', 'ok\n'), ('stderr', b'\x00'), ('stderr', 'ok\n'), ('stderr', b'\x98'), ('stderr', 'ok\n')]
+
+    @pytest.mark.requirement("R1", "R2", "R3")
+    @pytest.mark.parametrize("writes", [[('stdout', 'a'), ('stderr', 'é'), ('stdout', b'\xff'), ('stderr', ''), ('stdout', 'b')], [('stderr', b'\xff'), ('stderr', 'one'), ('stderr', 'two'), ('stdout', b'\x00')], [('stdout', 'ok\n'), ('stderr', b'\x00'), ('stderr', 'ok\n'), ('stderr', b'\x98'), ('stderr', 'ok\n')], [('stderr', 'ok\n'), ('stdout', b'\x98'), ('stderr', b'\x98'), ('stderr', b'\x98'), ('stdout', b'\x98')], [('stderr', 'é'), ('stderr', 'ok\n'), ('stderr', 'ok\n'), ('stderr', b'\x00'), ('stdout', 'ok\n')]])
+    def test_chronological_text_and_raw_writes(writes):
+        @click.command()
+        def command():
+            for name, value in writes:
+                stream = getattr(sys, name)
+                if isinstance(value, str):
+                    stream.write(value)
+                else:
+                    stream.buffer.write(value)
+                if not value:
+                    stream.flush()
+    
+        result = CliRunner(charset="latin-1", capture_events=True).invoke(command)
+        assert result.exit_code == 0, result.exception
+        expected = tuple(
+            (name, value.encode("latin-1") if isinstance(value, str) else value)
+            for name, value in writes if value
+        )
+&gt;       assert result.output_events == expected
+E       AssertionError: assert (('stderr', b...ut', b'ok\n')) == (('stdout', b...rr', b'ok\n'))
+E         
+E         At index 0 diff: ('stderr', b'\x00') != ('stdout', b'ok\n')
+E         Use -v to get more diff
+
+/tests/test_feature.py:28: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_chronological_text_and_raw_writes[writes3]" time="0.001" /><testcase classname="tests.test_feature" name="test_chronological_text_and_raw_writes[writes4]" time="0.001" /><testcase classname="tests.test_feature" name="test_disabled_empty_and_echo_behavior" time="0.002" /><testcase classname="tests.test_feature" name="test_reused_runner_keeps_independent_results_and_failure_output" time="0.002"><failure message="AssertionError: assert (('stderr', b...t', b'first')) == (('stdout', b...', b'second'))&#10;  &#10;  At index 0 diff: ('stderr', b'second') != ('stdout', b'first')&#10;  Use -v to get more diff">@pytest.mark.requirement("R4")
+    def test_reused_runner_keeps_independent_results_and_failure_output():
+        runner = CliRunner(capture_events=True)
+    
+        @click.command()
+        def inner():
+            sys.stderr.write("inner")
+    
+        @click.command()
+        def outer():
+            sys.stdout.write("first")
+            assert runner.invoke(inner).output_events == (("stderr", b"inner"),)
+            sys.stderr.write("second")
+            raise RuntimeError("stop")
+    
+        before = runner.invoke(outer)
+        after = runner.invoke(inner)
+        assert isinstance(before.exception, RuntimeError)
+&gt;       assert before.output_events == (("stdout", b"first"), ("stderr", b"second"))
+E       AssertionError: assert (('stderr', b...t', b'first')) == (('stdout', b...', b'second'))
+E         
+E         At index 0 diff: ('stderr', b'second') != ('stdout', b'first')
+E         Use -v to get more diff
+
+/tests/test_feature.py:71: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_fd_is_incompatible_and_isolation_contract_is_unchanged" time="0.001"><failure message="AssertionError: assert b'' == b'x'&#10;  &#10;  Use -v to get more diff">@pytest.mark.requirement("R5")
+    def test_fd_is_incompatible_and_isolation_contract_is_unchanged():
+        with pytest.raises(ValueError):
+            CliRunner(capture="fd", capture_events=True)
+        with CliRunner(capture_events=True).isolation() as streams:
+            sys.stdout.write("x")
+            assert len(streams) == 3
+&gt;           assert streams[0].getvalue() == b"x"
+E           AssertionError: assert b'' == b'x'
+E             
+E             Use -v to get more diff
+
+/tests/test_feature.py:82: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_echo_stdin_is_recorded_as_stdout" time="0.001" /></testsuite></testsuites>

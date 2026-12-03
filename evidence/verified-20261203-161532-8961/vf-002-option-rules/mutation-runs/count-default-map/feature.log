@@ -1,0 +1,21 @@
+..........F......                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_environment_counts_and_default_map_does_not _______________
+
+    @pytest.mark.requirement("R3")
+    def test_environment_counts_and_default_map_does_not():
+        deploy, calls = make_deploy()
+        runner = CliRunner()
+        result = runner.invoke(deploy, env={"VF_REMOTE_TEST": "true", "VF_REGION_TEST": "east"})
+        assert result.exit_code == 0, result.output
+        assert calls == [(True, True, "east")]
+        result = runner.invoke(deploy, env={"VF_REMOTE_TEST": "true"}, default_map={"region": "west"})
+>       assert result.exit_code == 2
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+
+/tests/test_feature.py:44: AssertionError
+------- generated xml file: /logs/verifier/count-default-map/feature.xml -------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_environment_counts_and_default_map_does_not
+1 failed, 16 passed in 0.31s

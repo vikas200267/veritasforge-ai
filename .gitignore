@@ -1,0 +1,11 @@
+/.venv/
+/.harbor/
+/repositories/
+/.verify/
+/build/
+/dist/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.hypothesis/
+.env

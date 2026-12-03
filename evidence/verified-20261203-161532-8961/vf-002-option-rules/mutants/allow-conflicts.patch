@@ -1,0 +1,109 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..8ee2ec0 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -13,6 +13,7 @@ from .core import CommandCollection as CommandCollection
+ from .core import Context as Context
+ from .core import Group as Group
+ from .core import Option as Option
++from .core import OptionRule as OptionRule
+ from .core import Parameter as Parameter
+ from .core import ParameterSource as ParameterSource
+ from .decorators import argument as argument
+diff --git a/src/click/core.py b/src/click/core.py
+index de129ec..8ad3e8b 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -956,6 +956,39 @@ class Context:
+         return self._parameter_source.get(name)
+ 
+ 
++class OptionRule:
++    """A relationship between option parameter names on one command."""
++
++    __slots__ = ("kind", "names")
++
++    def __init__(
++        self,
++        kind: t.Literal["exclusive", "requires", "at_least_one"],
++        names: tuple[str, ...],
++    ) -> None:
++        if kind not in {"exclusive", "requires", "at_least_one"}:
++            raise ValueError(f"Unknown option rule: {kind!r}")
++        if not names or any(not isinstance(name, str) or not name for name in names):
++            raise ValueError("An option rule needs nonempty option names.")
++        if len(set(names)) != len(names):
++            raise ValueError("An option rule cannot repeat an option name.")
++        if kind == "requires" and len(names) != 2:
++            raise ValueError("A requires rule needs a trigger and one dependency.")
++        self.kind = kind
++        self.names = tuple(names)
++
++    @classmethod
++    def exclusive(cls, *names: str) -> OptionRule:
++        return cls("exclusive", names)
++
++    @classmethod
++    def requires(cls, option: str, dependency: str) -> OptionRule:
++        return cls("requires", (option, dependency))
++
++    @classmethod
++    def at_least_one(cls, *names: str) -> OptionRule:
++        return cls("at_least_one", names)
++
+ class Command:
+     """Commands are the basic building block of command line interfaces in
+     Click.  A basic command handles command line parsing and might dispatch
+@@ -1046,6 +1079,8 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        *,
++        option_rules: cabc.Sequence[OptionRule] | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1075,6 +1110,7 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        self.option_rules = tuple(option_rules or ())
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1394,10 +1430,35 @@ class Command:
+                 ).format(args=" ".join(map(str, args)))
+             )
+ 
++        if self.option_rules and not ctx.resilient_parsing:
++            self._validate_option_rules(ctx)
++
+         ctx.args = args
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _validate_option_rules(self, ctx: Context) -> None:
++        options = {param.name for param in self.params if isinstance(param, Option) and param.expose_value}
++        active = {
++            name for name in options
++            if name is not None and ctx.get_parameter_source(name) in (
++                ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT, ParameterSource.PROMPT,
++            )
++        }
++        for rule in self.option_rules:
++            unknown = set(rule.names) - options
++            if unknown:
++                raise ValueError(f"Unknown option names in rule: {', '.join(sorted(unknown))}")
++        for rule in self.option_rules:
++            selected = active.intersection(rule.names)
++            if rule.kind == "exclusive" and len(selected) > 2:
++                ctx.fail(_("Use at most one of: {names}.").format(names=", ".join(rule.names)))
++            if rule.kind == "requires" and rule.names[0] in active and rule.names[1] not in active:
++                trigger, dependency = rule.names
++                ctx.fail(_("{trigger} requires {dependency}.").format(trigger=trigger, dependency=dependency))
++            if rule.kind == "at_least_one" and not selected:
++                ctx.fail(_("Use at least one of: {names}.").format(names=", ".join(rule.names)))
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.

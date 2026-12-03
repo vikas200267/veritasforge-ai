@@ -1,0 +1,36 @@
+........F.                                                               [100%]
+=================================== FAILURES ===================================
+_______________ test_nested_defaults_with_invoke_without_command _______________
+
+    @pytest.mark.requirement("R3", "R4")
+    def test_nested_defaults_with_invoke_without_command():
+        calls = []
+    
+        @click.group(default_command="nested", invoke_without_command=True)
+        @click.pass_context
+        def parent(ctx):
+            calls.append(ctx.invoked_subcommand)
+    
+        @parent.group(default_command="leaf", subcommand_metavar="ACTION")
+        @click.pass_context
+        def nested(ctx):
+            calls.append(ctx.invoked_subcommand)
+    
+        @nested.command()
+        def leaf():
+            calls.append("ran-leaf")
+    
+        runner = CliRunner()
+        assert runner.invoke(parent).exit_code == 0
+>       assert calls == ["nested", "leaf", "ran-leaf"]
+E       AssertionError: assert [None] == ['nested', 'leaf', 'ran-leaf']
+E         
+E         At index 0 diff: None != 'nested'
+E         Right contains 2 more items, first extra item: 'leaf'
+E         Use -v to get more diff
+
+/tests/test_feature.py:86: AssertionError
+- generated xml file: /logs/verifier/drop-default-on-group-only-mode/feature.xml -
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_nested_defaults_with_invoke_without_command
+1 failed, 9 passed in 0.28s

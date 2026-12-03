@@ -1,0 +1,15 @@
+.........F                                                               [100%]
+=================================== FAILURES ===================================
+______________ test_resilient_parsing_and_invalid_configurations _______________
+
+    @pytest.mark.requirement("R5")
+    def test_resilient_parsing_and_invalid_configurations():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+/tests/test_feature.py:92: Failed
+----- generated xml file: /logs/verifier/permit-chain-default/feature.xml ------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_resilient_parsing_and_invalid_configurations
+1 failed, 9 passed in 0.25s

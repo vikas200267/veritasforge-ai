@@ -1,0 +1,193 @@
+{
+  "counts": {
+    "killed": 8
+  },
+  "eligible": 8,
+  "score": 1.0,
+  "mutants": [
+    {
+      "id": "remove-eager-help",
+      "file": "src/click/core.py",
+      "requirement": "R1",
+      "behavior": "Parse required parameters before JSON help.",
+      "patch": "remove-eager-help.patch",
+      "sha256": "7497bafe0d6352d8fac103b3493d730283419bf5bb0e6ea7340b29867c381f7d",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 1,
+          "passed": 6,
+          "selected": 7
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.8571428571428571,
+        "returncode": 0,
+        "seconds": 2.596,
+        "log_directory": "mutation-runs"
+      }
+    },
+    {
+      "id": "schema-version",
+      "file": "src/click/core.py",
+      "requirement": "R2",
+      "behavior": "Emit a different version integer.",
+      "patch": "schema-version.patch",
+      "sha256": "50566933963fe26996a8248dba5514dbc21674e01f14ac925c2958b31566b466",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 1,
+          "passed": 6,
+          "selected": 7
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.8571428571428571,
+        "returncode": 0,
+        "seconds": 2.525,
+        "log_directory": "mutation-runs"
+      }
+    },
+    {
+      "id": "lose-secondary-flags",
+      "file": "src/click/core.py",
+      "requirement": "R2",
+      "behavior": "Omit secondary spellings.",
+      "patch": "lose-secondary-flags.patch",
+      "sha256": "6c3717a28ee2f6c4dc22130eb8a2c45f8691fd22a25b07a2d399d3a3e4e6b913",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 1,
+          "passed": 6,
+          "selected": 7
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.8571428571428571,
+        "returncode": 0,
+        "seconds": 2.629,
+        "log_directory": "mutation-runs"
+      }
+    },
+    {
+      "id": "show-hidden-option",
+      "file": "src/click/core.py",
+      "requirement": "R3",
+      "behavior": "Show hidden options in JSON.",
+      "patch": "show-hidden-option.patch",
+      "sha256": "1cc4a1d2f2fe1e2d00137bf830108fef5fd5f096abc1a2e2288e37faba02919c",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 1,
+          "passed": 6,
+          "selected": 7
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.8571428571428571,
+        "returncode": 0,
+        "seconds": 2.528,
+        "log_directory": "mutation-runs"
+      }
+    },
+    {
+      "id": "show-hidden-command",
+      "file": "src/click/core.py",
+      "requirement": "R3",
+      "behavior": "Include a hidden child.",
+      "patch": "show-hidden-command.patch",
+      "sha256": "e1945ac179dd407b7929caf925fe9ff2000be89de70e80f03f099c3911297a4e",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 3,
+          "passed": 4,
+          "selected": 7
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.5714285714285714,
+        "returncode": 0,
+        "seconds": 2.616,
+        "log_directory": "mutation-runs"
+      }
+    },
+    {
+      "id": "ignore-registered-alias",
+      "file": "src/click/core.py",
+      "requirement": "R3",
+      "behavior": "Report an internal name in place of the registered name.",
+      "patch": "ignore-registered-alias.patch",
+      "sha256": "575f165945113944b6a562ab88d61df9f062be753a17b6e69bdb9251bbba5cca",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 3,
+          "passed": 4,
+          "selected": 7
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.5714285714285714,
+        "returncode": 0,
+        "seconds": 2.633,
+        "log_directory": "mutation-runs"
+      }
+    },
+    {
+      "id": "discard-secondary-owner",
+      "file": "src/click/core.py",
+      "requirement": "R4",
+      "behavior": "Replace a declared secondary option.",
+      "patch": "discard-secondary-owner.patch",
+      "sha256": "d6d38f3bfd5774c545e80dc2da3506da820b23a73e75d75eafa7d7b6a3be34de",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 1,
+          "passed": 6,
+          "selected": 7
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.8571428571428571,
+        "returncode": 0,
+        "seconds": 2.64,
+        "log_directory": "mutation-runs"
+      }
+    },
+    {
+      "id": "ignore-opt-in",
+      "file": "src/click/core.py",
+      "requirement": "R5",
+      "behavior": "Enable JSON help even when it is disabled.",
+      "patch": "ignore-opt-in.patch",
+      "sha256": "da6f9836d7f7d855c0cf640e785f0e6c4bd66b7959b3fa43e9d81a3169eeeab4",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 1,
+          "passed": 6,
+          "selected": 7
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.8571428571428571,
+        "returncode": 0,
+        "seconds": 2.482,
+        "log_directory": "mutation-runs"
+      }
+    }
+  ]
+}

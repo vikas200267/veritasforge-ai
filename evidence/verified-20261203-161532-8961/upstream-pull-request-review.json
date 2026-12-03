@@ -1,0 +1,81 @@
+[
+  {
+    "feature": "Duration",
+    "response": {
+      "items": [
+        {
+          "html_url": "https://github.com/pallets/click/pull/3529",
+          "merged_at": null,
+          "number": 3529,
+          "state": "closed",
+          "title": "AI spam"
+        },
+        {
+          "html_url": "https://github.com/pallets/click/pull/3222",
+          "merged_at": null,
+          "number": 3222,
+          "state": "closed",
+          "title": "close mkstemp fd before reopening file in _tempfilepager"
+        },
+        {
+          "html_url": "https://github.com/pallets/click/pull/3648",
+          "merged_at": null,
+          "number": 3648,
+          "state": "closed",
+          "title": "AI junk"
+        },
+        {
+          "html_url": "https://github.com/pallets/click/pull/3514",
+          "merged_at": null,
+          "number": 3514,
+          "state": "closed",
+          "title": "AI junk"
+        },
+        {
+          "html_url": "https://github.com/pallets/click/pull/1676",
+          "merged_at": "2020-10-01T08:25:42Z",
+          "number": 1676,
+          "state": "closed",
+          "title": "Bump pytest from 6.0.2 to 6.1.0"
+        }
+      ],
+      "total_count": 5
+    }
+  },
+  {
+    "feature": "Option dependencies",
+    "response": {
+      "items": [],
+      "total_count": 0
+    }
+  },
+  {
+    "feature": "JSON help",
+    "response": {
+      "items": [],
+      "total_count": 0
+    }
+  },
+  {
+    "feature": "Default routing",
+    "response": {
+      "items": [
+        {
+          "html_url": "https://github.com/pallets/click/pull/3271",
+          "merged_at": null,
+          "number": 3271,
+          "state": "closed",
+          "title": "Fix usage string for invoke_without_command groups to mark subcommand as optional"
+        }
+      ],
+      "total_count": 1
+    }
+  },
+  {
+    "feature": "Output events",
+    "response": {
+      "items": [],
+      "total_count": 0
+    }
+  }
+]

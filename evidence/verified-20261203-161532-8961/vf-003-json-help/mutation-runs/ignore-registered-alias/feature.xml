@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="7" time="0.267" timestamp="2026-12-03T16:41:25.767249+00:00" hostname="5bb5b5fc0236"><testcase classname="tests.test_feature" name="test_eager_schema_without_runtime_values" time="0.002" /><testcase classname="tests.test_feature" name="test_group_lists_visible_children_and_nested_invocation_name[beta-0]" time="0.003"><failure message="AssertionError: assert 'internal-name' == 'beta-0'&#10;  &#10;  - beta-0&#10;  + internal-name">nested_name = 'beta-0'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("nested_name", ['beta-0', 'beta-1', 'beta-2'])
+    def test_group_lists_visible_children_and_nested_invocation_name(nested_name):
+        @click.group(add_help_json=True)
+        def root():
+            pass
+    
+        @root.command("zulu", help="Last action")
+        def last():
+            pass
+    
+        @root.command("secret", hidden=True)
+        def secret():
+            pass
+    
+        @click.command("internal-name", add_help_json=True, help="First action")
+        def child():
+            pass
+    
+        root.add_command(child, name=nested_name)
+        runner = CliRunner()
+        root_json = json.loads(runner.invoke(root, ["--help-json"]).output)
+        assert root_json["commands"] == [
+            {"name": nested_name, "help": "First action"},
+            {"name": "zulu", "help": "Last action"},
+        ]
+        result = runner.invoke(root, [nested_name, "--help-json"])
+        assert result.exit_code == 0, result.output
+&gt;       assert json.loads(result.output)["name"] == nested_name
+E       AssertionError: assert 'internal-name' == 'beta-0'
+E         
+E         - beta-0
+E         + internal-name
+
+/tests/test_feature.py:83: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_group_lists_visible_children_and_nested_invocation_name[beta-1]" time="0.002"><failure message="AssertionError: assert 'internal-name' == 'beta-1'&#10;  &#10;  - beta-1&#10;  + internal-name">nested_name = 'beta-1'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("nested_name", ['beta-0', 'beta-1', 'beta-2'])
+    def test_group_lists_visible_children_and_nested_invocation_name(nested_name):
+        @click.group(add_help_json=True)
+        def root():
+            pass
+    
+        @root.command("zulu", help="Last action")
+        def last():
+            pass
+    
+        @root.command("secret", hidden=True)
+        def secret():
+            pass
+    
+        @click.command("internal-name", add_help_json=True, help="First action")
+        def child():
+            pass
+    
+        root.add_command(child, name=nested_name)
+        runner = CliRunner()
+        root_json = json.loads(runner.invoke(root, ["--help-json"]).output)
+        assert root_json["commands"] == [
+            {"name": nested_name, "help": "First action"},
+            {"name": "zulu", "help": "Last action"},
+        ]
+        result = runner.invoke(root, [nested_name, "--help-json"])
+        assert result.exit_code == 0, result.output
+&gt;       assert json.loads(result.output)["name"] == nested_name
+E       AssertionError: assert 'internal-name' == 'beta-1'
+E         
+E         - beta-1
+E         + internal-name
+
+/tests/test_feature.py:83: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_group_lists_visible_children_and_nested_invocation_name[beta-2]" time="0.002"><failure message="AssertionError: assert 'internal-name' == 'beta-2'&#10;  &#10;  - beta-2&#10;  + internal-name">nested_name = 'beta-2'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("nested_name", ['beta-0', 'beta-1', 'beta-2'])
+    def test_group_lists_visible_children_and_nested_invocation_name(nested_name):
+        @click.group(add_help_json=True)
+        def root():
+            pass
+    
+        @root.command("zulu", help="Last action")
+        def last():
+            pass
+    
+        @root.command("secret", hidden=True)
+        def secret():
+            pass
+    
+        @click.command("internal-name", add_help_json=True, help="First action")
+        def child():
+            pass
+    
+        root.add_command(child, name=nested_name)
+        runner = CliRunner()
+        root_json = json.loads(runner.invoke(root, ["--help-json"]).output)
+        assert root_json["commands"] == [
+            {"name": nested_name, "help": "First action"},
+            {"name": "zulu", "help": "Last action"},
+        ]
+        result = runner.invoke(root, [nested_name, "--help-json"])
+        assert result.exit_code == 0, result.output
+&gt;       assert json.loads(result.output)["name"] == nested_name
+E       AssertionError: assert 'internal-name' == 'beta-2'
+E         
+E         - beta-2
+E         + internal-name
+
+/tests/test_feature.py:83: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_text_help_primary_collision_and_help_alias" time="0.004" /><testcase classname="tests.test_feature" name="test_secondary_option_spelling_owns_the_flag" time="0.001" /><testcase classname="tests.test_feature" name="test_disabled_and_resilient" time="0.001" /></testsuite></testsuites>

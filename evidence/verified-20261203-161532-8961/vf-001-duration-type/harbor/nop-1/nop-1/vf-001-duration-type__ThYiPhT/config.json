@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\Admin\\Downloads\\VeritasForge\\build\\duration-recovery\\build\\20261203-163610-1924\\vf-001-duration-type"
+    },
+    "trial_name": "vf-001-duration-type__ThYiPhT",
+    "trials_dir": "C:\\Users\\Admin\\Downloads\\VeritasForge\\build\\duration-recovery\\evidence\\20261203-163610-1924\\vf-001-duration-type\\harbor\\nop-1\\nop-1",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "9978c2c9-c7d7-44b6-a057-614cbf326703"
+}

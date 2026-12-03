@@ -1,0 +1,29 @@
+  1/1 Mean: 1.000 ---------------------------------------- 0:00:45 0:00:00
+
+adhoc • oracle
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┌────────┬───────┐
+│ Reward │ Count │
+├────────┼───────┤
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 45s
+Results written to 
+C:\Users\Admin\Downloads\VeritasForge\build\duration-recovery\evidence\20261203
+-163610-1924\vf-001-duration-type\harbor\oracle-3\oracle-3\result.json
+Inspect results by running `harbor view 
+C:\Users\Admin\Downloads\VeritasForge\build\duration-recovery\evidence\20261203
+-163610-1924\vf-001-duration-type\harbor\oracle-3`
+Share results by running `harbor upload 
+C:\Users\Admin\Downloads\VeritasForge\build\duration-recovery\evidence\20261203
+-163610-1924\vf-001-duration-type\harbor\oracle-3\oracle-3`
+
+fatal: bad revision 'HEAD'
+Agent 'oracle' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.

@@ -1,0 +1,186 @@
+{
+  "id": "vf-005-output-events",
+  "title": "Ordered CliRunner output events",
+  "status": "accepted",
+  "gates": {
+    "G01": {
+      "name": "Baseline integrity",
+      "passed": true,
+      "detail": {
+        "repository": "pallets/click",
+        "commit": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d",
+        "clean": true,
+        "license": "BSD-3-Clause"
+      }
+    },
+    "G02": {
+      "name": "Feature novelty",
+      "passed": true,
+      "detail": {
+        "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "matches": {
+          "baseline": [],
+          "upstream": []
+        },
+        "passes": true,
+        "anchor_present": true
+      }
+    },
+    "G10": {
+      "name": "Task diversity",
+      "passed": true,
+      "detail": {
+        "duplicates": [],
+        "subsystem": "testing utilities"
+      }
+    },
+    "G03": {
+      "name": "Requirement coverage",
+      "passed": true,
+      "detail": {
+        "required": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "mapped": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "feature_tests": 9
+      }
+    },
+    "G12": {
+      "name": "Provenance",
+      "passed": true,
+      "detail": {
+        "file_hashes": "package-sha256.json",
+        "patch_sha256": "80637ca01add4c0d226fc4ae566b2e4f60307e96e197a3c63050eaa41c66b55f"
+      }
+    },
+    "G09": {
+      "name": "Agent environment",
+      "passed": true,
+      "detail": {
+        "ok": true,
+        "context_files": [
+          "Dockerfile",
+          "verifier-requirements.txt"
+        ],
+        "checkpoint": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d"
+      }
+    },
+    "G07": {
+      "name": "Mutation resistance",
+      "passed": true,
+      "detail": {
+        "counts": {
+          "killed": 7
+        },
+        "eligible": 7,
+        "score": 1.0,
+        "threshold": 0.9
+      }
+    },
+    "G04": {
+      "name": "Baseline reward",
+      "passed": true,
+      "detail": {
+        "agent": "nop",
+        "repeat": 1,
+        "reward": 0.0,
+        "invalid": null,
+        "exit_code": 0,
+        "evaluation": {
+          "feature": {
+            "failed": 9,
+            "selected": 9
+          },
+          "invalid": null,
+          "regression": {
+            "ok": true,
+            "passed": 1991,
+            "required": 1991,
+            "required_not_passing": 0,
+            "selected": 2016,
+            "skipped": 24,
+            "xfailed": 1
+          },
+          "reward": 0.0
+        },
+        "result_file": "nop-1/nop-1/vf-005-output-events__kgYv2nZ/result.json",
+        "seconds": 75.984
+      }
+    },
+    "G05": {
+      "name": "Reference reward",
+      "passed": true,
+      "detail": {
+        "agent": "oracle",
+        "repeat": 1,
+        "reward": 1.0,
+        "invalid": null,
+        "exit_code": 0,
+        "evaluation": {
+          "feature": {
+            "passed": 9,
+            "selected": 9
+          },
+          "invalid": null,
+          "regression": {
+            "ok": true,
+            "passed": 1991,
+            "required": 1991,
+            "required_not_passing": 0,
+            "selected": 2016,
+            "skipped": 24,
+            "xfailed": 1
+          },
+          "reward": 1.0
+        },
+        "result_file": "oracle-1/oracle-1/vf-005-output-events__3uafruG/result.json",
+        "seconds": 76.703
+      }
+    },
+    "G06": {
+      "name": "Regression protection",
+      "passed": true,
+      "detail": {
+        "successful_suites": 6,
+        "required_suites": 6
+      }
+    },
+    "G08": {
+      "name": "Repeatability",
+      "passed": true,
+      "detail": {
+        "required_per_agent": 3,
+        "nop": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "G11": {
+      "name": "Environment stability",
+      "passed": true,
+      "detail": {
+        "invalid_trials": 0,
+        "invalid_mutants": 0
+      }
+    }
+  },
+  "feature_cases": 9,
+  "package": "tasks/vf-005-output-events"
+}

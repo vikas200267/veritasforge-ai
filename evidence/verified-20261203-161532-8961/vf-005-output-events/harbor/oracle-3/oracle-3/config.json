@@ -1,0 +1,10 @@
+{
+    "job_name": "oracle-3",
+    "jobs_dir": "C:\\Users\\Admin\\Downloads\\VeritasForge\\build\\final\\evidence\\20261203-161532-8961\\vf-005-output-events\\harbor\\oracle-3",
+    "quiet": true,
+    "tasks": [
+        {
+            "path": "C:\\Users\\Admin\\Downloads\\VeritasForge\\build\\final\\build\\20261203-161532-8961\\vf-005-output-events"
+        }
+    ]
+}

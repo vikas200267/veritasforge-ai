@@ -1,0 +1,86 @@
+{
+  "drop-write-through": {
+    "feature": {
+      "failed": 4,
+      "passed": 5,
+      "selected": 9
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.5555555555555556,
+    "returncode": 0,
+    "seconds": 2.688
+  },
+  "swap-stream-label": {
+    "feature": {
+      "failed": 7,
+      "passed": 2,
+      "selected": 9
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.2222222222222222,
+    "returncode": 0,
+    "seconds": 2.583
+  },
+  "record-empty-writes": {
+    "feature": {
+      "failed": 2,
+      "passed": 7,
+      "selected": 9
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.7777777777777778,
+    "returncode": 0,
+    "seconds": 2.905
+  },
+  "decode-then-encode-bytes": {
+    "feature": {
+      "failed": 5,
+      "passed": 4,
+      "selected": 9
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.4444444444444444,
+    "returncode": 0,
+    "seconds": 4.191
+  },
+  "reverse-event-list": {
+    "feature": {
+      "failed": 7,
+      "passed": 2,
+      "selected": 9
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.2222222222222222,
+    "returncode": 0,
+    "seconds": 3.037
+  },
+  "discard-events-on-error": {
+    "feature": {
+      "failed": 1,
+      "passed": 8,
+      "selected": 9
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.8888888888888888,
+    "returncode": 0,
+    "seconds": 1.778
+  },
+  "allow-fd": {
+    "feature": {
+      "failed": 1,
+      "passed": 8,
+      "selected": 9
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.8888888888888888,
+    "returncode": 0,
+    "seconds": 1.827
+  }
+}

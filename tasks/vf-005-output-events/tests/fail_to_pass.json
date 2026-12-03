@@ -1,0 +1,11 @@
+[
+  "tests/test_feature.py::test_chronological_text_and_raw_writes[writes0]",
+  "tests/test_feature.py::test_chronological_text_and_raw_writes[writes1]",
+  "tests/test_feature.py::test_chronological_text_and_raw_writes[writes2]",
+  "tests/test_feature.py::test_chronological_text_and_raw_writes[writes3]",
+  "tests/test_feature.py::test_chronological_text_and_raw_writes[writes4]",
+  "tests/test_feature.py::test_disabled_empty_and_echo_behavior",
+  "tests/test_feature.py::test_echo_stdin_is_recorded_as_stdout",
+  "tests/test_feature.py::test_fd_is_incompatible_and_isolation_contract_is_unchanged",
+  "tests/test_feature.py::test_reused_runner_keeps_independent_results_and_failure_output"
+]

@@ -1,0 +1,15 @@
+{
+    "job_name": "nop-2",
+    "jobs_dir": "C:\\Users\\Admin\\Downloads\\VeritasForge\\build\\final\\evidence\\20261203-161532-8961\\vf-005-output-events\\harbor\\nop-2",
+    "quiet": true,
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "C:\\Users\\Admin\\Downloads\\VeritasForge\\build\\final\\build\\20261203-161532-8961\\vf-005-output-events"
+        }
+    ]
+}

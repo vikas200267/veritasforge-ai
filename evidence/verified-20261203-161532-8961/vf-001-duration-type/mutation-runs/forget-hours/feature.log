@@ -1,0 +1,252 @@
+F.F..FFFF.FFF.F......................                                    [100%]
+=================================== FAILURES ===================================
+_________________ test_duration_conversion_and_cli[2h30m-9000] _________________
+
+value = '2h30m', seconds = 9000
+
+    @pytest.mark.requirement("R1", "R5")
+    @pytest.mark.parametrize(("value", "seconds"), [('2h30m', 9000), ('1d', 86400), ('1h61m59s', 7319), ('03s', 3), ('0s', 0), ('1h0m59s', 3659), ('7h61m59s', 28919), ('1h0m1s', 3601), ('1h61m1s', 7261), ('30s', 30), ('7h0m59s', 25259), ('7h0m1s', 25201), ('7h61m1s', 28861), ('5m', 300)])
+    def test_duration_conversion_and_cli(value, seconds):
+        @click.command()
+        @click.option("--span", type=click.Duration(), required=True)
+        def command(span):
+            assert isinstance(span, timedelta)
+            click.echo(int(span.total_seconds()))
+    
+        result = CliRunner().invoke(command, ["--span", value])
+        assert result.exit_code == 0, result.output
+>       assert result.output == f"{seconds}\n"
+E       AssertionError: assert '1800\n' == '9000\n'
+E         
+E         - 9000
+E         + 1800
+
+/tests/test_feature.py:21: AssertionError
+_______________ test_duration_conversion_and_cli[1h61m59s-7319] ________________
+
+value = '1h61m59s', seconds = 7319
+
+    @pytest.mark.requirement("R1", "R5")
+    @pytest.mark.parametrize(("value", "seconds"), [('2h30m', 9000), ('1d', 86400), ('1h61m59s', 7319), ('03s', 3), ('0s', 0), ('1h0m59s', 3659), ('7h61m59s', 28919), ('1h0m1s', 3601), ('1h61m1s', 7261), ('30s', 30), ('7h0m59s', 25259), ('7h0m1s', 25201), ('7h61m1s', 28861), ('5m', 300)])
+    def test_duration_conversion_and_cli(value, seconds):
+        @click.command()
+        @click.option("--span", type=click.Duration(), required=True)
+        def command(span):
+            assert isinstance(span, timedelta)
+            click.echo(int(span.total_seconds()))
+    
+        result = CliRunner().invoke(command, ["--span", value])
+        assert result.exit_code == 0, result.output
+>       assert result.output == f"{seconds}\n"
+E       AssertionError: assert '3719\n' == '7319\n'
+E         
+E         - 7319
+E         ?  -
+E         + 3719
+E         ? +
+
+/tests/test_feature.py:21: AssertionError
+________________ test_duration_conversion_and_cli[1h0m59s-3659] ________________
+
+value = '1h0m59s', seconds = 3659
+
+    @pytest.mark.requirement("R1", "R5")
+    @pytest.mark.parametrize(("value", "seconds"), [('2h30m', 9000), ('1d', 86400), ('1h61m59s', 7319), ('03s', 3), ('0s', 0), ('1h0m59s', 3659), ('7h61m59s', 28919), ('1h0m1s', 3601), ('1h61m1s', 7261), ('30s', 30), ('7h0m59s', 25259), ('7h0m1s', 25201), ('7h61m1s', 28861), ('5m', 300)])
+    def test_duration_conversion_and_cli(value, seconds):
+        @click.command()
+        @click.option("--span", type=click.Duration(), required=True)
+        def command(span):
+            assert isinstance(span, timedelta)
+            click.echo(int(span.total_seconds()))
+    
+        result = CliRunner().invoke(command, ["--span", value])
+        assert result.exit_code == 0, result.output
+>       assert result.output == f"{seconds}\n"
+E       AssertionError: assert '59\n' == '3659\n'
+E         
+E         - 3659
+E         ? --
+E         + 59
+
+/tests/test_feature.py:21: AssertionError
+_______________ test_duration_conversion_and_cli[7h61m59s-28919] _______________
+
+value = '7h61m59s', seconds = 28919
+
+    @pytest.mark.requirement("R1", "R5")
+    @pytest.mark.parametrize(("value", "seconds"), [('2h30m', 9000), ('1d', 86400), ('1h61m59s', 7319), ('03s', 3), ('0s', 0), ('1h0m59s', 3659), ('7h61m59s', 28919), ('1h0m1s', 3601), ('1h61m1s', 7261), ('30s', 30), ('7h0m59s', 25259), ('7h0m1s', 25201), ('7h61m1s', 28861), ('5m', 300)])
+    def test_duration_conversion_and_cli(value, seconds):
+        @click.command()
+        @click.option("--span", type=click.Duration(), required=True)
+        def command(span):
+            assert isinstance(span, timedelta)
+            click.echo(int(span.total_seconds()))
+    
+        result = CliRunner().invoke(command, ["--span", value])
+        assert result.exit_code == 0, result.output
+>       assert result.output == f"{seconds}\n"
+E       AssertionError: assert '3719\n' == '28919\n'
+E         
+E         - 28919
+E         + 3719
+
+/tests/test_feature.py:21: AssertionError
+________________ test_duration_conversion_and_cli[1h0m1s-3601] _________________
+
+value = '1h0m1s', seconds = 3601
+
+    @pytest.mark.requirement("R1", "R5")
+    @pytest.mark.parametrize(("value", "seconds"), [('2h30m', 9000), ('1d', 86400), ('1h61m59s', 7319), ('03s', 3), ('0s', 0), ('1h0m59s', 3659), ('7h61m59s', 28919), ('1h0m1s', 3601), ('1h61m1s', 7261), ('30s', 30), ('7h0m59s', 25259), ('7h0m1s', 25201), ('7h61m1s', 28861), ('5m', 300)])
+    def test_duration_conversion_and_cli(value, seconds):
+        @click.command()
+        @click.option("--span", type=click.Duration(), required=True)
+        def command(span):
+            assert isinstance(span, timedelta)
+            click.echo(int(span.total_seconds()))
+    
+        result = CliRunner().invoke(command, ["--span", value])
+        assert result.exit_code == 0, result.output
+>       assert result.output == f"{seconds}\n"
+E       AssertionError: assert '1\n' == '3601\n'
+E         
+E         - 3601
+E         + 1
+
+/tests/test_feature.py:21: AssertionError
+________________ test_duration_conversion_and_cli[1h61m1s-7261] ________________
+
+value = '1h61m1s', seconds = 7261
+
+    @pytest.mark.requirement("R1", "R5")
+    @pytest.mark.parametrize(("value", "seconds"), [('2h30m', 9000), ('1d', 86400), ('1h61m59s', 7319), ('03s', 3), ('0s', 0), ('1h0m59s', 3659), ('7h61m59s', 28919), ('1h0m1s', 3601), ('1h61m1s', 7261), ('30s', 30), ('7h0m59s', 25259), ('7h0m1s', 25201), ('7h61m1s', 28861), ('5m', 300)])
+    def test_duration_conversion_and_cli(value, seconds):
+        @click.command()
+        @click.option("--span", type=click.Duration(), required=True)
+        def command(span):
+            assert isinstance(span, timedelta)
+            click.echo(int(span.total_seconds()))
+    
+        result = CliRunner().invoke(command, ["--span", value])
+        assert result.exit_code == 0, result.output
+>       assert result.output == f"{seconds}\n"
+E       AssertionError: assert '3661\n' == '7261\n'
+E         
+E         - 7261
+E         + 3661
+
+/tests/test_feature.py:21: AssertionError
+_______________ test_duration_conversion_and_cli[7h0m59s-25259] ________________
+
+value = '7h0m59s', seconds = 25259
+
+    @pytest.mark.requirement("R1", "R5")
+    @pytest.mark.parametrize(("value", "seconds"), [('2h30m', 9000), ('1d', 86400), ('1h61m59s', 7319), ('03s', 3), ('0s', 0), ('1h0m59s', 3659), ('7h61m59s', 28919), ('1h0m1s', 3601), ('1h61m1s', 7261), ('30s', 30), ('7h0m59s', 25259), ('7h0m1s', 25201), ('7h61m1s', 28861), ('5m', 300)])
+    def test_duration_conversion_and_cli(value, seconds):
+        @click.command()
+        @click.option("--span", type=click.Duration(), required=True)
+        def command(span):
+            assert isinstance(span, timedelta)
+            click.echo(int(span.total_seconds()))
+    
+        result = CliRunner().invoke(command, ["--span", value])
+        assert result.exit_code == 0, result.output
+>       assert result.output == f"{seconds}\n"
+E       AssertionError: assert '59\n' == '25259\n'
+E         
+E         - 25259
+E         + 59
+
+/tests/test_feature.py:21: AssertionError
+________________ test_duration_conversion_and_cli[7h0m1s-25201] ________________
+
+value = '7h0m1s', seconds = 25201
+
+    @pytest.mark.requirement("R1", "R5")
+    @pytest.mark.parametrize(("value", "seconds"), [('2h30m', 9000), ('1d', 86400), ('1h61m59s', 7319), ('03s', 3), ('0s', 0), ('1h0m59s', 3659), ('7h61m59s', 28919), ('1h0m1s', 3601), ('1h61m1s', 7261), ('30s', 30), ('7h0m59s', 25259), ('7h0m1s', 25201), ('7h61m1s', 28861), ('5m', 300)])
+    def test_duration_conversion_and_cli(value, seconds):
+        @click.command()
+        @click.option("--span", type=click.Duration(), required=True)
+        def command(span):
+            assert isinstance(span, timedelta)
+            click.echo(int(span.total_seconds()))
+    
+        result = CliRunner().invoke(command, ["--span", value])
+        assert result.exit_code == 0, result.output
+>       assert result.output == f"{seconds}\n"
+E       AssertionError: assert '1\n' == '25201\n'
+E         
+E         - 25201
+E         + 1
+
+/tests/test_feature.py:21: AssertionError
+_______________ test_duration_conversion_and_cli[7h61m1s-28861] ________________
+
+value = '7h61m1s', seconds = 28861
+
+    @pytest.mark.requirement("R1", "R5")
+    @pytest.mark.parametrize(("value", "seconds"), [('2h30m', 9000), ('1d', 86400), ('1h61m59s', 7319), ('03s', 3), ('0s', 0), ('1h0m59s', 3659), ('7h61m59s', 28919), ('1h0m1s', 3601), ('1h61m1s', 7261), ('30s', 30), ('7h0m59s', 25259), ('7h0m1s', 25201), ('7h61m1s', 28861), ('5m', 300)])
+    def test_duration_conversion_and_cli(value, seconds):
+        @click.command()
+        @click.option("--span", type=click.Duration(), required=True)
+        def command(span):
+            assert isinstance(span, timedelta)
+            click.echo(int(span.total_seconds()))
+    
+        result = CliRunner().invoke(command, ["--span", value])
+        assert result.exit_code == 0, result.output
+>       assert result.output == f"{seconds}\n"
+E       AssertionError: assert '3661\n' == '28861\n'
+E         
+E         - 28861
+E         + 3661
+
+/tests/test_feature.py:21: AssertionError
+______________________ test_compound_duration_arithmetic _______________________
+
+    @pytest.mark.requirement("R1", "R3")
+>   @given(days=st.integers(0, 12), hours=st.integers(0, 49),
+                   ^^^
+           minutes=st.integers(0, 120), seconds=st.integers(0, 120), negative=st.booleans())
+
+/tests/test_feature.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+days = 0, hours = 1, minutes = 0, seconds = 0, negative = False
+
+    @pytest.mark.requirement("R1", "R3")
+    @given(days=st.integers(0, 12), hours=st.integers(0, 49),
+           minutes=st.integers(0, 120), seconds=st.integers(0, 120), negative=st.booleans())
+    @settings(max_examples=35, derandomize=True, database=None)
+    def test_compound_duration_arithmetic(days, hours, minutes, seconds, negative):
+        sign = "-" if negative else ""
+        source = f"{sign}{days}d{hours}h{minutes}m{seconds}s"
+        expected = (days * 86400 + hours * 3600 + minutes * 60 + seconds) * (-1 if negative else 1)
+>       assert click.Duration(allow_negative=True)(source) == timedelta(seconds=expected)
+E       AssertionError: assert datetime.timedelta(0) == datetime.timedelta(seconds=3600)
+E        +  where datetime.timedelta(0) = <click.types.Duration object at 0x7d6505242480>('0d1h0m0s')
+E        +    where <click.types.Duration object at 0x7d6505242480> = <class 'click.types.Duration'>(allow_negative=True)
+E        +      where <class 'click.types.Duration'> = click.Duration
+E        +  and   datetime.timedelta(seconds=3600) = timedelta(seconds=3600)
+E       Falsifying example: test_compound_duration_arithmetic(
+E           # The test always failed when commented parts were varied together.
+E           days=0,  # or any other generated value
+E           hours=1,
+E           minutes=0,  # or any other generated value
+E           seconds=0,  # or any other generated value
+E           negative=False,  # or any other generated value
+E       )
+
+/tests/test_feature.py:32: AssertionError
+--------- generated xml file: /logs/verifier/forget-hours/feature.xml ----------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_duration_conversion_and_cli[2h30m-9000]
+FAILED ../tests/test_feature.py::test_duration_conversion_and_cli[1h61m59s-7319]
+FAILED ../tests/test_feature.py::test_duration_conversion_and_cli[1h0m59s-3659]
+FAILED ../tests/test_feature.py::test_duration_conversion_and_cli[7h61m59s-28919]
+FAILED ../tests/test_feature.py::test_duration_conversion_and_cli[1h0m1s-3601]
+FAILED ../tests/test_feature.py::test_duration_conversion_and_cli[1h61m1s-7261]
+FAILED ../tests/test_feature.py::test_duration_conversion_and_cli[7h0m59s-25259]
+FAILED ../tests/test_feature.py::test_duration_conversion_and_cli[7h0m1s-25201]
+FAILED ../tests/test_feature.py::test_duration_conversion_and_cli[7h61m1s-28861]
+FAILED ../tests/test_feature.py::test_compound_duration_arithmetic - Assertio...
+10 failed, 27 passed in 5.72s

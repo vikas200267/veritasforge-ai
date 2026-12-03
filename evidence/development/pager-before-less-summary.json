@@ -1,0 +1,30 @@
+{
+  "run_id": "20261203-160020-fd2b",
+  "factory_version": "1.0.0",
+  "seed": 20261203,
+  "generator": "seeded",
+  "repository": "pallets/click",
+  "commit": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d",
+  "requested": 5,
+  "accepted": 0,
+  "tasks": [],
+  "state": "invalid",
+  "policy": {
+    "minimum_mutation_score": 0.9,
+    "repetitions": 3,
+    "maximum_workers": 2,
+    "harbor_version": "0.25.0"
+  },
+  "host_python": "3.12.10",
+  "environment": {
+    "base_image": "python:3.12.10-bookworm@sha256:91487c05f87617b9d1165274c07a9b0040dfef21a855b5b418a0ebc6aa26c5de",
+    "dockerfile_sha256": "431d3d5eef8a280a566584615f92cfc5b55561466e34a1ea7198b45c946fb88a",
+    "requirements_sha256": "2cd01cc559188952e1c56419eb27792d5b6c3d8ae5938f62416b5d3528c9aad9",
+    "image_id": "sha256:2538b1e70c7cea08bf1d2eb4c0a2c8caa5d86fc335ffb2e0aa06c2d3f74e8932"
+  },
+  "harbor_version": "0.25.0",
+  "docker_version": "28.3.2",
+  "git_version": "git version 2.51.0.windows.1",
+  "failure": "The pinned upstream regression suite failed. See C:\\Users\\Admin\\Downloads\\VeritasForge\\evidence\\20261203-160020-fd2b\\baseline.",
+  "seconds": 75.73
+}

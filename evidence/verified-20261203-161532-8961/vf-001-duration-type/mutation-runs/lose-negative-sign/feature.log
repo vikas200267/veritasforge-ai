@@ -1,0 +1,59 @@
+..............F..................F...                                    [100%]
+=================================== FAILURES ===================================
+______________________ test_compound_duration_arithmetic _______________________
+
+    @pytest.mark.requirement("R1", "R3")
+>   @given(days=st.integers(0, 12), hours=st.integers(0, 49),
+                   ^^^
+           minutes=st.integers(0, 120), seconds=st.integers(0, 120), negative=st.booleans())
+
+/tests/test_feature.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+days = 0, hours = 0, minutes = 0, seconds = 1, negative = True
+
+    @pytest.mark.requirement("R1", "R3")
+    @given(days=st.integers(0, 12), hours=st.integers(0, 49),
+           minutes=st.integers(0, 120), seconds=st.integers(0, 120), negative=st.booleans())
+    @settings(max_examples=35, derandomize=True, database=None)
+    def test_compound_duration_arithmetic(days, hours, minutes, seconds, negative):
+        sign = "-" if negative else ""
+        source = f"{sign}{days}d{hours}h{minutes}m{seconds}s"
+        expected = (days * 86400 + hours * 3600 + minutes * 60 + seconds) * (-1 if negative else 1)
+>       assert click.Duration(allow_negative=True)(source) == timedelta(seconds=expected)
+E       AssertionError: assert datetime.timedelta(seconds=1) == datetime.timedelta(days=-1, seconds=86399)
+E        +  where datetime.timedelta(seconds=1) = <click.types.Duration object at 0x7f36df92c710>('-0d0h0m1s')
+E        +    where <click.types.Duration object at 0x7f36df92c710> = <class 'click.types.Duration'>(allow_negative=True)
+E        +      where <class 'click.types.Duration'> = click.Duration
+E        +  and   datetime.timedelta(days=-1, seconds=86399) = timedelta(seconds=-1)
+E       Falsifying example: test_compound_duration_arithmetic(
+E           days=0,  # or any other generated value
+E           hours=0,  # or any other generated value
+E           minutes=0,  # or any other generated value
+E           seconds=1,
+E           negative=True,
+E       )
+
+/tests/test_feature.py:32: AssertionError
+_____________________ test_programmatic_negative_and_none ______________________
+
+    @pytest.mark.requirement("R3", "R5")
+    def test_programmatic_negative_and_none():
+        negative = timedelta(microseconds=-1)
+        with pytest.raises(click.BadParameter):
+            click.Duration()(negative)
+        assert click.Duration(allow_negative=True)(negative) == negative
+        assert click.Duration()(None) is None
+>       assert click.Duration(allow_negative=True)("-999999999d") == timedelta.min
+E       AssertionError: assert datetime.timedelta(days=999999999) == datetime.timedelta(days=-999999999)
+E        +  where datetime.timedelta(days=999999999) = <click.types.Duration object at 0x7f36df971580>('-999999999d')
+E        +    where <click.types.Duration object at 0x7f36df971580> = <class 'click.types.Duration'>(allow_negative=True)
+E        +      where <class 'click.types.Duration'> = click.Duration
+E        +  and   datetime.timedelta(days=-999999999) = timedelta.min
+
+/tests/test_feature.py:52: AssertionError
+------ generated xml file: /logs/verifier/lose-negative-sign/feature.xml -------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_compound_duration_arithmetic - Assertio...
+FAILED ../tests/test_feature.py::test_programmatic_negative_and_none - Assert...
+2 failed, 35 passed in 3.73s

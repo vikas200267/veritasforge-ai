@@ -1,0 +1,24 @@
+{
+  "nop": {
+    "feature": {
+      "failed": 37,
+      "selected": 37
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.0,
+    "returncode": 0,
+    "seconds": 12.362
+  },
+  "oracle": {
+    "feature": {
+      "passed": 37,
+      "selected": 37
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 1.0,
+    "returncode": 0,
+    "seconds": 3.996
+  }
+}

@@ -1,0 +1,181 @@
+.................FFFFFFF..FFFF.......                                    [100%]
+=================================== FAILURES ===================================
+____________________________ test_invalid_input[10] ____________________________
+
+source = '10'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("source", [
+        "", "-", "10", "1x", "1h2h", "5m1h", "2H", "2.5s", "+2s", "-0s",
+        "-1d1m", "1h 2m", " 2s", "2s\n", "١s", "1000000000d", 60, b"1m",
+    ])
+    def test_invalid_input(source):
+>       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'click.exceptions.BadParameter'>
+
+/tests/test_feature.py:41: Failed
+____________________________ test_invalid_input[1x] ____________________________
+
+source = '1x'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("source", [
+        "", "-", "10", "1x", "1h2h", "5m1h", "2H", "2.5s", "+2s", "-0s",
+        "-1d1m", "1h 2m", " 2s", "2s\n", "١s", "1000000000d", 60, b"1m",
+    ])
+    def test_invalid_input(source):
+>       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'click.exceptions.BadParameter'>
+
+/tests/test_feature.py:41: Failed
+___________________________ test_invalid_input[1h2h] ___________________________
+
+source = '1h2h'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("source", [
+        "", "-", "10", "1x", "1h2h", "5m1h", "2H", "2.5s", "+2s", "-0s",
+        "-1d1m", "1h 2m", " 2s", "2s\n", "١s", "1000000000d", 60, b"1m",
+    ])
+    def test_invalid_input(source):
+>       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'click.exceptions.BadParameter'>
+
+/tests/test_feature.py:41: Failed
+___________________________ test_invalid_input[5m1h] ___________________________
+
+source = '5m1h'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("source", [
+        "", "-", "10", "1x", "1h2h", "5m1h", "2H", "2.5s", "+2s", "-0s",
+        "-1d1m", "1h 2m", " 2s", "2s\n", "١s", "1000000000d", 60, b"1m",
+    ])
+    def test_invalid_input(source):
+>       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'click.exceptions.BadParameter'>
+
+/tests/test_feature.py:41: Failed
+____________________________ test_invalid_input[2H] ____________________________
+
+source = '2H'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("source", [
+        "", "-", "10", "1x", "1h2h", "5m1h", "2H", "2.5s", "+2s", "-0s",
+        "-1d1m", "1h 2m", " 2s", "2s\n", "١s", "1000000000d", 60, b"1m",
+    ])
+    def test_invalid_input(source):
+>       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'click.exceptions.BadParameter'>
+
+/tests/test_feature.py:41: Failed
+___________________________ test_invalid_input[2.5s] ___________________________
+
+source = '2.5s'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("source", [
+        "", "-", "10", "1x", "1h2h", "5m1h", "2H", "2.5s", "+2s", "-0s",
+        "-1d1m", "1h 2m", " 2s", "2s\n", "١s", "1000000000d", 60, b"1m",
+    ])
+    def test_invalid_input(source):
+>       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'click.exceptions.BadParameter'>
+
+/tests/test_feature.py:41: Failed
+___________________________ test_invalid_input[+2s] ____________________________
+
+source = '+2s'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("source", [
+        "", "-", "10", "1x", "1h2h", "5m1h", "2H", "2.5s", "+2s", "-0s",
+        "-1d1m", "1h 2m", " 2s", "2s\n", "١s", "1000000000d", 60, b"1m",
+    ])
+    def test_invalid_input(source):
+>       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'click.exceptions.BadParameter'>
+
+/tests/test_feature.py:41: Failed
+__________________________ test_invalid_input[1h 2m] ___________________________
+
+source = '1h 2m'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("source", [
+        "", "-", "10", "1x", "1h2h", "5m1h", "2H", "2.5s", "+2s", "-0s",
+        "-1d1m", "1h 2m", " 2s", "2s\n", "١s", "1000000000d", 60, b"1m",
+    ])
+    def test_invalid_input(source):
+>       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'click.exceptions.BadParameter'>
+
+/tests/test_feature.py:41: Failed
+___________________________ test_invalid_input[ 2s] ____________________________
+
+source = ' 2s'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("source", [
+        "", "-", "10", "1x", "1h2h", "5m1h", "2H", "2.5s", "+2s", "-0s",
+        "-1d1m", "1h 2m", " 2s", "2s\n", "١s", "1000000000d", 60, b"1m",
+    ])
+    def test_invalid_input(source):
+>       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'click.exceptions.BadParameter'>
+
+/tests/test_feature.py:41: Failed
+___________________________ test_invalid_input[2s\n] ___________________________
+
+source = '2s\n'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("source", [
+        "", "-", "10", "1x", "1h2h", "5m1h", "2H", "2.5s", "+2s", "-0s",
+        "-1d1m", "1h 2m", " 2s", "2s\n", "١s", "1000000000d", 60, b"1m",
+    ])
+    def test_invalid_input(source):
+>       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'click.exceptions.BadParameter'>
+
+/tests/test_feature.py:41: Failed
+_________________________ test_invalid_input[\u0661s] __________________________
+
+source = '١s'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("source", [
+        "", "-", "10", "1x", "1h2h", "5m1h", "2H", "2.5s", "+2s", "-0s",
+        "-1d1m", "1h 2m", " 2s", "2s\n", "١s", "1000000000d", 60, b"1m",
+    ])
+    def test_invalid_input(source):
+>       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'click.exceptions.BadParameter'>
+
+/tests/test_feature.py:41: Failed
+----- generated xml file: /logs/verifier/accept-trailing-junk/feature.xml ------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_invalid_input[10] - Failed: DID NOT RAI...
+FAILED ../tests/test_feature.py::test_invalid_input[1x] - Failed: DID NOT RAI...
+FAILED ../tests/test_feature.py::test_invalid_input[1h2h] - Failed: DID NOT R...
+FAILED ../tests/test_feature.py::test_invalid_input[5m1h] - Failed: DID NOT R...
+FAILED ../tests/test_feature.py::test_invalid_input[2H] - Failed: DID NOT RAI...
+FAILED ../tests/test_feature.py::test_invalid_input[2.5s] - Failed: DID NOT R...
+FAILED ../tests/test_feature.py::test_invalid_input[+2s] - Failed: DID NOT RA...
+FAILED ../tests/test_feature.py::test_invalid_input[1h 2m] - Failed: DID NOT ...
+FAILED ../tests/test_feature.py::test_invalid_input[ 2s] - Failed: DID NOT RA...
+FAILED ../tests/test_feature.py::test_invalid_input[2s\n] - Failed: DID NOT R...
+FAILED ../tests/test_feature.py::test_invalid_input[\u0661s] - Failed: DID NO...
+11 failed, 26 passed in 1.45s

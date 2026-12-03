@@ -1,0 +1,42 @@
+{
+  "id": "vf-002-option-rules",
+  "title": "Source-aware option dependency rules",
+  "subsystem": "parameter validation",
+  "difficulty": "hard",
+  "anchor": "click.core:Command.parse_args",
+  "summary": "Let CLI authors declare option dependencies on a Click command and enforce them consistently across literal flags, environment values, and prompts.",
+  "example": "@click.command(option_rules=[\n    click.OptionRule.exclusive(\"local\", \"remote\"),\n    click.OptionRule.requires(\"remote\", \"region\"),\n    click.OptionRule.at_least_one(\"local\", \"remote\"),\n])",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Export `click.OptionRule` with constructors `exclusive(*names)`, `requires(option, dependency)` and `at_least_one(*names)`. Accept an optional `option_rules` sequence on `click.Command`, including the `@click.command` and `@click.group` decorators. Names are exposed option parameter names, such as `region` for `--region`."
+    },
+    {
+      "id": "R2",
+      "text": "An exclusive rule allows zero or one active option, a requires rule needs its dependency whenever its trigger is active, and an at-least-one rule needs one or more active options. Evaluate all configured rules in order, reporting the first violation as a usage error that identifies the implicated option names."
+    },
+    {
+      "id": "R3",
+      "text": "Command-line, environment and prompt sources activate options even when the parsed value is false. Ordinary defaults and `default_map` values never activate options."
+    },
+    {
+      "id": "R4",
+      "text": "Reject empty groups, duplicate member names, non-string or empty names, and references to arguments, non-exposed options or undeclared names with `ValueError` when the invalid configuration is used."
+    },
+    {
+      "id": "R5",
+      "text": "Run validation after parameter parsing and before any command callback. Eager help still succeeds and resilient parsing skips these rules. Group rules validate the group before a subcommand runs. No rules are applied when no rules were configured."
+    }
+  ],
+  "novelty_symbols": [
+    "click.core:OptionRule",
+    "click.core:Command.__init__@option_rules"
+  ],
+  "search_terms": [
+    "option dependencies",
+    "mutually exclusive options",
+    "required option groups",
+    "option rules"
+  ],
+  "recipe": "option_rules"
+}

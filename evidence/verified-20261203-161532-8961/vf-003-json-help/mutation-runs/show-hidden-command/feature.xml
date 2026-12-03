@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="7" time="0.243" timestamp="2026-12-03T16:41:23.148989+00:00" hostname="5bb5b5fc0236"><testcase classname="tests.test_feature" name="test_eager_schema_without_runtime_values" time="0.003" /><testcase classname="tests.test_feature" name="test_group_lists_visible_children_and_nested_invocation_name[beta-0]" time="0.002"><failure message="AssertionError: assert [{'help': 'Fi...ame': 'zulu'}] == [{'help': 'Fi...ame': 'zulu'}]&#10;  &#10;  At index 1 diff: {'name': 'secret', 'help': None} != {'name': 'zulu', 'help': 'Last action'}&#10;  Left contains one more item: {'help': 'Last action', 'name': 'zulu'}&#10;  Use -v to get more diff">nested_name = 'beta-0'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("nested_name", ['beta-0', 'beta-1', 'beta-2'])
+    def test_group_lists_visible_children_and_nested_invocation_name(nested_name):
+        @click.group(add_help_json=True)
+        def root():
+            pass
+    
+        @root.command("zulu", help="Last action")
+        def last():
+            pass
+    
+        @root.command("secret", hidden=True)
+        def secret():
+            pass
+    
+        @click.command("internal-name", add_help_json=True, help="First action")
+        def child():
+            pass
+    
+        root.add_command(child, name=nested_name)
+        runner = CliRunner()
+        root_json = json.loads(runner.invoke(root, ["--help-json"]).output)
+&gt;       assert root_json["commands"] == [
+            {"name": nested_name, "help": "First action"},
+            {"name": "zulu", "help": "Last action"},
+        ]
+E       AssertionError: assert [{'help': 'Fi...ame': 'zulu'}] == [{'help': 'Fi...ame': 'zulu'}]
+E         
+E         At index 1 diff: {'name': 'secret', 'help': None} != {'name': 'zulu', 'help': 'Last action'}
+E         Left contains one more item: {'help': 'Last action', 'name': 'zulu'}
+E         Use -v to get more diff
+
+/tests/test_feature.py:77: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_group_lists_visible_children_and_nested_invocation_name[beta-1]" time="0.002"><failure message="AssertionError: assert [{'help': 'Fi...ame': 'zulu'}] == [{'help': 'Fi...ame': 'zulu'}]&#10;  &#10;  At index 1 diff: {'name': 'secret', 'help': None} != {'name': 'zulu', 'help': 'Last action'}&#10;  Left contains one more item: {'help': 'Last action', 'name': 'zulu'}&#10;  Use -v to get more diff">nested_name = 'beta-1'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("nested_name", ['beta-0', 'beta-1', 'beta-2'])
+    def test_group_lists_visible_children_and_nested_invocation_name(nested_name):
+        @click.group(add_help_json=True)
+        def root():
+            pass
+    
+        @root.command("zulu", help="Last action")
+        def last():
+            pass
+    
+        @root.command("secret", hidden=True)
+        def secret():
+            pass
+    
+        @click.command("internal-name", add_help_json=True, help="First action")
+        def child():
+            pass
+    
+        root.add_command(child, name=nested_name)
+        runner = CliRunner()
+        root_json = json.loads(runner.invoke(root, ["--help-json"]).output)
+&gt;       assert root_json["commands"] == [
+            {"name": nested_name, "help": "First action"},
+            {"name": "zulu", "help": "Last action"},
+        ]
+E       AssertionError: assert [{'help': 'Fi...ame': 'zulu'}] == [{'help': 'Fi...ame': 'zulu'}]
+E         
+E         At index 1 diff: {'name': 'secret', 'help': None} != {'name': 'zulu', 'help': 'Last action'}
+E         Left contains one more item: {'help': 'Last action', 'name': 'zulu'}
+E         Use -v to get more diff
+
+/tests/test_feature.py:77: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_group_lists_visible_children_and_nested_invocation_name[beta-2]" time="0.002"><failure message="AssertionError: assert [{'help': 'Fi...ame': 'zulu'}] == [{'help': 'Fi...ame': 'zulu'}]&#10;  &#10;  At index 1 diff: {'name': 'secret', 'help': None} != {'name': 'zulu', 'help': 'Last action'}&#10;  Left contains one more item: {'help': 'Last action', 'name': 'zulu'}&#10;  Use -v to get more diff">nested_name = 'beta-2'
+
+    @pytest.mark.requirement("R2", "R3")
+    @pytest.mark.parametrize("nested_name", ['beta-0', 'beta-1', 'beta-2'])
+    def test_group_lists_visible_children_and_nested_invocation_name(nested_name):
+        @click.group(add_help_json=True)
+        def root():
+            pass
+    
+        @root.command("zulu", help="Last action")
+        def last():
+            pass
+    
+        @root.command("secret", hidden=True)
+        def secret():
+            pass
+    
+        @click.command("internal-name", add_help_json=True, help="First action")
+        def child():
+            pass
+    
+        root.add_command(child, name=nested_name)
+        runner = CliRunner()
+        root_json = json.loads(runner.invoke(root, ["--help-json"]).output)
+&gt;       assert root_json["commands"] == [
+            {"name": nested_name, "help": "First action"},
+            {"name": "zulu", "help": "Last action"},
+        ]
+E       AssertionError: assert [{'help': 'Fi...ame': 'zulu'}] == [{'help': 'Fi...ame': 'zulu'}]
+E         
+E         At index 1 diff: {'name': 'secret', 'help': None} != {'name': 'zulu', 'help': 'Last action'}
+E         Left contains one more item: {'help': 'Last action', 'name': 'zulu'}
+E         Use -v to get more diff
+
+/tests/test_feature.py:77: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_text_help_primary_collision_and_help_alias" time="0.005" /><testcase classname="tests.test_feature" name="test_secondary_option_spelling_owns_the_flag" time="0.001" /><testcase classname="tests.test_feature" name="test_disabled_and_resilient" time="0.001" /></testsuite></testsuites>

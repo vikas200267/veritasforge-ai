@@ -1,0 +1,204 @@
+{
+  "counts": {
+    "killed": 8,
+    "equivalent": 1
+  },
+  "eligible": 8,
+  "score": 1.0,
+  "mutants": [
+    {
+      "id": "minute-scale",
+      "file": "src/click/types.py",
+      "requirement": "R1",
+      "behavior": "Count one minute as two minutes.",
+      "patch": "minute-scale.patch",
+      "sha256": "0282b098ae0f8c101ba573cd7d625573762cb2345442668791f0e6d3191cc7cf",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 8,
+          "passed": 29,
+          "selected": 37
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.7837837837837838,
+        "returncode": 0,
+        "seconds": 15.449,
+        "log_directory": "mutation-runs"
+      }
+    },
+    {
+      "id": "forget-hours",
+      "file": "src/click/types.py",
+      "requirement": "R1",
+      "behavior": "Drop hours from a compound.",
+      "patch": "forget-hours.patch",
+      "sha256": "91226a3cc63a5e208c7bf43f3cdb333a6480551e4f64be4cc766f6fb173fdcea",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 10,
+          "passed": 27,
+          "selected": 37
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.7297297297297297,
+        "returncode": 0,
+        "seconds": 9.624,
+        "log_directory": "mutation-runs"
+      }
+    },
+    {
+      "id": "accept-trailing-junk",
+      "file": "src/click/types.py",
+      "requirement": "R2",
+      "behavior": "Accept a valid prefix followed by an invalid suffix.",
+      "patch": "accept-trailing-junk.patch",
+      "sha256": "cbbc95decffd5b7bef6cbaa44e1822c7819abee705e632806ae597e9c507e32f",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 11,
+          "passed": 26,
+          "selected": 37
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.7027027027027027,
+        "returncode": 0,
+        "seconds": 5.092,
+        "log_directory": "mutation-runs"
+      }
+    },
+    {
+      "id": "allow-negative-zero",
+      "file": "src/click/types.py",
+      "requirement": "R3",
+      "behavior": "Permit the explicit negative spelling of zero by default.",
+      "patch": "allow-negative-zero.patch",
+      "sha256": "cf6d5144d0a584afb8126739227cfef1eeb566299f32c054f0591048972a21a4",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 1,
+          "passed": 36,
+          "selected": 37
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.972972972972973,
+        "returncode": 0,
+        "seconds": 4.08,
+        "log_directory": "mutation-runs"
+      }
+    },
+    {
+      "id": "lose-negative-sign",
+      "file": "src/click/types.py",
+      "requirement": "R3",
+      "behavior": "Turn signed compounds into positive durations.",
+      "patch": "lose-negative-sign.patch",
+      "sha256": "e8ca5d3e9588f4921f0d114914330e0b579022bdf72c1fb6b1ffe411532dfc6f",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 2,
+          "passed": 35,
+          "selected": 37
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.9459459459459459,
+        "returncode": 0,
+        "seconds": 6.745,
+        "log_directory": "mutation-runs"
+      }
+    },
+    {
+      "id": "exclusive-minimum",
+      "file": "src/click/types.py",
+      "requirement": "R4",
+      "behavior": "Exclude the configured minimum itself.",
+      "patch": "exclusive-minimum.patch",
+      "sha256": "5e958f3a60e8130f960a238a816a7f76b9f5df480065b98b3c26a78fefbcb8c8",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 1,
+          "passed": 36,
+          "selected": 37
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.972972972972973,
+        "returncode": 0,
+        "seconds": 3.93,
+        "log_directory": "mutation-runs"
+      }
+    },
+    {
+      "id": "ignore-maximum",
+      "file": "src/click/types.py",
+      "requirement": "R4",
+      "behavior": "Ignore an upper bound.",
+      "patch": "ignore-maximum.patch",
+      "sha256": "06394f07c392c3e3df2b35a2f4655794bd0469db9de219b42feef58854839130",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 1,
+          "passed": 36,
+          "selected": 37
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.972972972972973,
+        "returncode": 0,
+        "seconds": 3.573,
+        "log_directory": "mutation-runs"
+      }
+    },
+    {
+      "id": "coerce-return-type",
+      "file": "src/click/types.py",
+      "requirement": "R5",
+      "behavior": "Return a number instead of a timedelta.",
+      "patch": "coerce-return-type.patch",
+      "sha256": "0ce162264b1dd480c220f57180ced769a37818242fda188a0d695ea6d5c00b06",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 19,
+          "passed": 18,
+          "selected": 37
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.4864864864864865,
+        "returncode": 0,
+        "seconds": 9.625,
+        "log_directory": "mutation-runs"
+      }
+    },
+    {
+      "id": "equivalence-control",
+      "file": "src/click/types.py",
+      "requirement": "R1",
+      "behavior": "Change a comment without changing the parsed Python AST.",
+      "patch": "equivalence-control.patch",
+      "sha256": "705f8a1ac329c830a3cadc92d0aa75f76efc4bb4532ab8a738ee12c2bcdf01bb",
+      "equivalent": true,
+      "status": "equivalent"
+    }
+  ]
+}

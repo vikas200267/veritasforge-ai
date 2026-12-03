@@ -1,0 +1,19 @@
+{
+    "job_name": "nop-1",
+    "jobs_dir": "C:\\Users\\Admin\\Downloads\\VeritasForge\\build\\import-repair\\evidence\\20261203-164005-40fd\\vf-002-option-rules\\harbor\\nop-1",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "C:\\Users\\Admin\\Downloads\\VeritasForge\\build\\import-repair\\build\\20261203-164005-40fd\\vf-002-option-rules"
+        }
+    ]
+}

@@ -1,0 +1,193 @@
+{
+  "counts": {
+    "killed": 8
+  },
+  "eligible": 8,
+  "score": 1.0,
+  "mutants": [
+    {
+      "id": "allow-conflicts",
+      "file": "src/click/core.py",
+      "requirement": "R2",
+      "behavior": "Allow two exclusive options.",
+      "patch": "allow-conflicts.patch",
+      "sha256": "db1074a5410ed29263ded0bf9fd9b68f55481c0d705278eabf0dbdf212c9cf67",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 3,
+          "passed": 14,
+          "selected": 17
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.8235294117647058,
+        "returncode": 0,
+        "seconds": 2.618,
+        "log_directory": "mutation-runs"
+      }
+    },
+    {
+      "id": "reverse-dependency",
+      "file": "src/click/core.py",
+      "requirement": "R2",
+      "behavior": "Reverse the dependency edge.",
+      "patch": "reverse-dependency.patch",
+      "sha256": "8b2dd56448dda0ff7c67619f7482ba64ea2d4da6977497f60b3327ec2ca580ef",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 5,
+          "passed": 12,
+          "selected": 17
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.7058823529411765,
+        "returncode": 0,
+        "seconds": 2.685,
+        "log_directory": "mutation-runs"
+      }
+    },
+    {
+      "id": "allow-empty-selection",
+      "file": "src/click/core.py",
+      "requirement": "R2",
+      "behavior": "Permit a required group to be empty.",
+      "patch": "allow-empty-selection.patch",
+      "sha256": "98996c756ce00af267303cd10e7aa79f97d6ce249e3ecc1ef764fd8429e8f28d",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 3,
+          "passed": 14,
+          "selected": 17
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.8235294117647058,
+        "returncode": 0,
+        "seconds": 2.722,
+        "log_directory": "mutation-runs"
+      }
+    },
+    {
+      "id": "ignore-environment",
+      "file": "src/click/core.py",
+      "requirement": "R3",
+      "behavior": "Ignore environment-sourced options.",
+      "patch": "ignore-environment.patch",
+      "sha256": "fbf449033f195a63342d2c3d24c9956c9a17e7489de712ebabe2b0051755d1f9",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 1,
+          "passed": 16,
+          "selected": 17
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.9411764705882353,
+        "returncode": 0,
+        "seconds": 2.621,
+        "log_directory": "mutation-runs"
+      }
+    },
+    {
+      "id": "count-default-map",
+      "file": "src/click/core.py",
+      "requirement": "R3",
+      "behavior": "Count default-map values as supplied options.",
+      "patch": "count-default-map.patch",
+      "sha256": "80e38532b382139067d94d7338ce64cc975619b3798fe0e7a2f708409ae2075e",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 1,
+          "passed": 16,
+          "selected": 17
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.9411764705882353,
+        "returncode": 0,
+        "seconds": 2.647,
+        "log_directory": "mutation-runs"
+      }
+    },
+    {
+      "id": "ignore-negative-flag",
+      "file": "src/click/core.py",
+      "requirement": "R3",
+      "behavior": "Treat an explicit false flag as absent.",
+      "patch": "ignore-negative-flag.patch",
+      "sha256": "95990732cd3be8ebcf50da274056f1b1faca540480b1cfb21afce20776c362a8",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 2,
+          "passed": 15,
+          "selected": 17
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.8823529411764706,
+        "returncode": 0,
+        "seconds": 2.687,
+        "log_directory": "mutation-runs"
+      }
+    },
+    {
+      "id": "skip-unknown-option",
+      "file": "src/click/core.py",
+      "requirement": "R4",
+      "behavior": "Allow invalid option names.",
+      "patch": "skip-unknown-option.patch",
+      "sha256": "7d1251ba90ba46e877b52c00faa823f35d10fe5f6118faf421d2eca9fdb757c4",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 3,
+          "passed": 14,
+          "selected": 17
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.8235294117647058,
+        "returncode": 0,
+        "seconds": 2.63,
+        "log_directory": "mutation-runs"
+      }
+    },
+    {
+      "id": "validate-in-resilient-parsing",
+      "file": "src/click/core.py",
+      "requirement": "R5",
+      "behavior": "Apply the rules in resilient parsing mode.",
+      "patch": "validate-in-resilient-parsing.patch",
+      "sha256": "b25986c9061ac932b733708ad0ddf5971e3fd0070b803a77c800da66b86c8b0d",
+      "equivalent": false,
+      "status": "killed",
+      "execution": {
+        "feature": {
+          "failed": 1,
+          "passed": 16,
+          "selected": 17
+        },
+        "invalid": null,
+        "regression": null,
+        "reward": 0.9411764705882353,
+        "returncode": 0,
+        "seconds": 2.734,
+        "log_directory": "mutation-runs"
+      }
+    }
+  ]
+}

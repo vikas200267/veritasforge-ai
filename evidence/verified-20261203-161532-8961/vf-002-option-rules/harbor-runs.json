@@ -1,0 +1,158 @@
+[
+  {
+    "agent": "nop",
+    "repeat": 1,
+    "reward": 0.0,
+    "invalid": null,
+    "exit_code": 0,
+    "evaluation": {
+      "feature": {
+        "failed": 17,
+        "selected": 17
+      },
+      "invalid": null,
+      "regression": {
+        "ok": true,
+        "passed": 1991,
+        "required": 1991,
+        "required_not_passing": 0,
+        "selected": 2016,
+        "skipped": 24,
+        "xfailed": 1
+      },
+      "reward": 0.0
+    },
+    "result_file": "nop-1/nop-1/vf-002-option-rules__6iKehoD/result.json",
+    "seconds": 72.328
+  },
+  {
+    "agent": "oracle",
+    "repeat": 1,
+    "reward": 1.0,
+    "invalid": null,
+    "exit_code": 0,
+    "evaluation": {
+      "feature": {
+        "passed": 17,
+        "selected": 17
+      },
+      "invalid": null,
+      "regression": {
+        "ok": true,
+        "passed": 1991,
+        "required": 1991,
+        "required_not_passing": 0,
+        "selected": 2016,
+        "skipped": 24,
+        "xfailed": 1
+      },
+      "reward": 1.0
+    },
+    "result_file": "oracle-1/oracle-1/vf-002-option-rules__KQHme3b/result.json",
+    "seconds": 73.938
+  },
+  {
+    "agent": "nop",
+    "repeat": 2,
+    "reward": 0.0,
+    "invalid": null,
+    "exit_code": 0,
+    "evaluation": {
+      "feature": {
+        "failed": 17,
+        "selected": 17
+      },
+      "invalid": null,
+      "regression": {
+        "ok": true,
+        "passed": 1991,
+        "required": 1991,
+        "required_not_passing": 0,
+        "selected": 2016,
+        "skipped": 24,
+        "xfailed": 1
+      },
+      "reward": 0.0
+    },
+    "result_file": "nop-2/nop-2/vf-002-option-rules__y8KK9Fc/result.json",
+    "seconds": 63.828
+  },
+  {
+    "agent": "oracle",
+    "repeat": 2,
+    "reward": 1.0,
+    "invalid": null,
+    "exit_code": 0,
+    "evaluation": {
+      "feature": {
+        "passed": 17,
+        "selected": 17
+      },
+      "invalid": null,
+      "regression": {
+        "ok": true,
+        "passed": 1991,
+        "required": 1991,
+        "required_not_passing": 0,
+        "selected": 2016,
+        "skipped": 24,
+        "xfailed": 1
+      },
+      "reward": 1.0
+    },
+    "result_file": "oracle-2/oracle-2/vf-002-option-rules__KePQD6G/result.json",
+    "seconds": 65.672
+  },
+  {
+    "agent": "nop",
+    "repeat": 3,
+    "reward": 0.0,
+    "invalid": null,
+    "exit_code": 0,
+    "evaluation": {
+      "feature": {
+        "failed": 17,
+        "selected": 17
+      },
+      "invalid": null,
+      "regression": {
+        "ok": true,
+        "passed": 1991,
+        "required": 1991,
+        "required_not_passing": 0,
+        "selected": 2016,
+        "skipped": 24,
+        "xfailed": 1
+      },
+      "reward": 0.0
+    },
+    "result_file": "nop-3/nop-3/vf-002-option-rules__PFLWL9h/result.json",
+    "seconds": 64.281
+  },
+  {
+    "agent": "oracle",
+    "repeat": 3,
+    "reward": 1.0,
+    "invalid": null,
+    "exit_code": 0,
+    "evaluation": {
+      "feature": {
+        "passed": 17,
+        "selected": 17
+      },
+      "invalid": null,
+      "regression": {
+        "ok": true,
+        "passed": 1991,
+        "required": 1991,
+        "required_not_passing": 0,
+        "selected": 2016,
+        "skipped": 24,
+        "xfailed": 1
+      },
+      "reward": 1.0
+    },
+    "result_file": "oracle-3/oracle-3/vf-002-option-rules__USYmSfh/result.json",
+    "seconds": 66.172
+  }
+]

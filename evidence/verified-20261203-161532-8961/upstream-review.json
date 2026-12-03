@@ -1,0 +1,64 @@
+{
+  "repository": "pallets/click",
+  "baseline": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d",
+  "reviewed_upstream": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "review_date": "2026-12-03",
+  "scope": "Reviewed public source and upstream issue titles for the proposed API and related behavior. The factory refreshes main and checks exact defining AST nodes and keyword arguments on every run.",
+  "features": [
+    {
+      "id": "vf-001-duration-type",
+      "queries": [
+        "Duration timedelta"
+      ],
+      "related": [
+        {
+          "url": "https://kdeldycke.github.io/click-extra/types.html",
+          "relationship": "Click Extra is a separate extension. The proposed Click contract adds strict ordered compounds and timedelta bounds."
+        }
+      ]
+    },
+    {
+      "id": "vf-002-option-rules",
+      "queries": [
+        "option dependencies"
+      ],
+      "related": []
+    },
+    {
+      "id": "vf-003-json-help",
+      "queries": [
+        "JSON help"
+      ],
+      "related": [
+        {
+          "url": "https://click.palletsprojects.com/en/stable/api/#click.Context.to_info_dict",
+          "relationship": "Click exposes context metadata for tooling. The benchmark adds a versioned public CLI flag with filtered fields and child names."
+        }
+      ]
+    },
+    {
+      "id": "vf-004-default-command",
+      "queries": [
+        "default subcommand"
+      ],
+      "related": [
+        {
+          "url": "https://github.com/pallets/click/issues/1654",
+          "relationship": "Closed feature request. The current core API lacks the proposed Group keyword."
+        }
+      ]
+    },
+    {
+      "id": "vf-005-output-events",
+      "queries": [
+        "CliRunner output events"
+      ],
+      "related": [
+        {
+          "url": "https://click.palletsprojects.com/en/stable/api/#click.testing.Result.output",
+          "relationship": "Click exposes concatenated mixed output. The benchmark adds stream-labeled write boundaries and raw bytes."
+        }
+      ]
+    }
+  ]
+}

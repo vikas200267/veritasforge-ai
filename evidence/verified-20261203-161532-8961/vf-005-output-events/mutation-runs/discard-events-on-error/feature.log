@@ -1,0 +1,33 @@
+......F..                                                                [100%]
+=================================== FAILURES ===================================
+_______ test_reused_runner_keeps_independent_results_and_failure_output ________
+
+    @pytest.mark.requirement("R4")
+    def test_reused_runner_keeps_independent_results_and_failure_output():
+        runner = CliRunner(capture_events=True)
+    
+        @click.command()
+        def inner():
+            sys.stderr.write("inner")
+    
+        @click.command()
+        def outer():
+            sys.stdout.write("first")
+            assert runner.invoke(inner).output_events == (("stderr", b"inner"),)
+            sys.stderr.write("second")
+            raise RuntimeError("stop")
+    
+        before = runner.invoke(outer)
+        after = runner.invoke(inner)
+        assert isinstance(before.exception, RuntimeError)
+>       assert before.output_events == (("stdout", b"first"), ("stderr", b"second"))
+E       AssertionError: assert () == (('stdout', b...', b'second'))
+E         
+E         Right contains 2 more items, first extra item: ('stdout', b'first')
+E         Use -v to get more diff
+
+/tests/test_feature.py:71: AssertionError
+---- generated xml file: /logs/verifier/discard-events-on-error/feature.xml ----
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_reused_runner_keeps_independent_results_and_failure_output
+1 failed, 8 passed in 0.19s

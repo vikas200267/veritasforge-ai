@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\Admin\\Downloads\\VeritasForge\\build\\import-repair\\build\\20261203-164005-40fd\\vf-002-option-rules"
+    },
+    "trial_name": "vf-002-option-rules__KQHme3b",
+    "trials_dir": "C:\\Users\\Admin\\Downloads\\VeritasForge\\build\\import-repair\\evidence\\20261203-164005-40fd\\vf-002-option-rules\\harbor\\oracle-1\\oracle-1",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "458a4459-422d-4774-9096-7378574fc44d"
+}

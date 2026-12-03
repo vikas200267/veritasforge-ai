@@ -1,0 +1,86 @@
+{
+  "only-empty-argv": {
+    "feature": {
+      "failed": 2,
+      "passed": 8,
+      "selected": 10
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.8,
+    "returncode": 0,
+    "seconds": 19.636
+  },
+  "override-explicit-command": {
+    "feature": {
+      "failed": 4,
+      "passed": 6,
+      "selected": 10
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.6,
+    "returncode": 0,
+    "seconds": 3.672
+  },
+  "ignore-no-args-help": {
+    "feature": {
+      "failed": 1,
+      "passed": 9,
+      "selected": 10
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.9,
+    "returncode": 0,
+    "seconds": 2.937
+  },
+  "drop-default-on-group-only-mode": {
+    "feature": {
+      "failed": 1,
+      "passed": 9,
+      "selected": 10
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.9,
+    "returncode": 0,
+    "seconds": 2.626
+  },
+  "required-metavar": {
+    "feature": {
+      "failed": 1,
+      "passed": 9,
+      "selected": 10
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.9,
+    "returncode": 0,
+    "seconds": 2.883
+  },
+  "permit-chain-default": {
+    "feature": {
+      "failed": 1,
+      "passed": 9,
+      "selected": 10
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.9,
+    "returncode": 0,
+    "seconds": 2.542
+  },
+  "route-while-resilient": {
+    "feature": {
+      "failed": 1,
+      "passed": 9,
+      "selected": 10
+    },
+    "invalid": null,
+    "regression": null,
+    "reward": 0.9,
+    "returncode": 0,
+    "seconds": 2.477
+  }
+}

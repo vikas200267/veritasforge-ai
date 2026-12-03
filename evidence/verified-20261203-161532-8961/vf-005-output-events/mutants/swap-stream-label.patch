@@ -1,0 +1,138 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index cc123d4..0e51713 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -114,6 +114,11 @@ class _FDCapture:
+         return data
+ 
+ 
++class _EventBuffer(io.BytesIO):
++    def __init__(self) -> None:
++        super().__init__()
++        self.events: list[tuple[str, bytes]] = []
++
+ class BytesIOCopy(io.BytesIO):
+     """Patch ``io.BytesIO`` to let the written stream be copied to another.
+ 
+@@ -122,9 +127,10 @@ class BytesIOCopy(io.BytesIO):
+ 
+     copy_to: io.BytesIO
+ 
+-    def __init__(self, copy_to: io.BytesIO) -> None:
++    def __init__(self, copy_to: io.BytesIO, stream: str = '') -> None:
+         super().__init__()
+         self.copy_to = copy_to
++        self._stream = stream
+ 
+     def flush(self) -> None:
+         super().flush()
+@@ -132,7 +138,10 @@ class BytesIOCopy(io.BytesIO):
+ 
+     def write(self, b: ReadableBuffer) -> int:
+         self.copy_to.write(b)
+-        return super().write(b)
++        written = super().write(b)
++        if written and isinstance(self.copy_to, _EventBuffer):
++            self.copy_to.events.append((self._stream, bytes(b)))
++        return written
+ 
+ 
+ class StreamMixer:
+@@ -147,10 +156,10 @@ class StreamMixer:
+     stdout: BytesIOCopy
+     stderr: BytesIOCopy
+ 
+-    def __init__(self) -> None:
+-        self.output = io.BytesIO()
+-        self.stdout = BytesIOCopy(copy_to=self.output)
+-        self.stderr = BytesIOCopy(copy_to=self.output)
++    def __init__(self, capture_events: bool = False) -> None:
++        self.output = _EventBuffer() if capture_events else io.BytesIO()
++        self.stdout = BytesIOCopy(copy_to=self.output, stream="stdout")
++        self.stderr = BytesIOCopy(copy_to=self.output, stream="stdout")
+ 
+ 
+ class _NamedTextIOWrapper(io.TextIOWrapper):
+@@ -269,6 +278,8 @@ class Result:
+         exit_code: int,
+         exception: BaseException | None,
+         exc_info: ExceptionInfo | None = None,
++        *,
++        output_events: tuple[tuple[str, bytes], ...] = (),
+     ) -> None:
+         self.runner = runner
+         self.stdout_bytes = stdout_bytes
+@@ -278,6 +289,7 @@ class Result:
+         self.exit_code = exit_code
+         self.exception = exception
+         self.exc_info = exc_info
++        self.output_events = output_events
+ 
+     @property
+     def output(self) -> str:
+@@ -364,11 +376,15 @@ class CliRunner:
+         echo_stdin: bool = False,
+         catch_exceptions: bool = True,
+         capture: CaptureMode = "sys",
++        *,
++        capture_events: bool = False,
+     ) -> None:
+         if capture not in {"sys", "fd"}:
+             raise ValueError(
+                 f"capture={capture!r} is not valid. Choose from 'sys' or 'fd'."
+             )
++        if capture_events and capture == "fd":
++            raise ValueError("capture_events only supports sys capture.")
+         if capture == "fd" and sys.platform == "win32":
+             raise ValueError(
+                 f"capture={capture!r} is not supported on Windows. Use 'sys'."
+@@ -378,6 +394,7 @@ class CliRunner:
+         self.echo_stdin = echo_stdin
+         self.catch_exceptions = catch_exceptions
+         self.capture = capture
++        self.capture_events = capture_events
+ 
+     def get_default_prog_name(self, cli: Command) -> str:
+         """Given a command object it will return the default program name
+@@ -440,7 +457,7 @@ class CliRunner:
+ 
+         env = self.make_env(env)
+ 
+-        stream_mixer = StreamMixer()
++        stream_mixer = StreamMixer(self.capture_events)
+ 
+         if self.echo_stdin:
+             bytes_input = echo_input = t.cast(
+@@ -461,6 +478,7 @@ class CliRunner:
+             encoding=self.charset,
+             name="<stdout>",
+             mode="w",
++            write_through=self.capture_events,
+         )
+ 
+         sys.stderr = _NamedTextIOWrapper(
+@@ -468,6 +486,7 @@ class CliRunner:
+             encoding=self.charset,
+             name="<stderr>",
+             mode="w",
++            write_through=self.capture_events,
+             errors="backslashreplace",
+         )
+ 
+@@ -726,6 +745,8 @@ class CliRunner:
+                 stdout = outstreams[0].getvalue()
+                 stderr = outstreams[1].getvalue()
+                 output = outstreams[2].getvalue()
++                mixed = outstreams[2]
++                events = tuple(mixed.events) if isinstance(mixed, _EventBuffer) else ()
+ 
+         return Result(
+             runner=self,
+@@ -736,6 +757,7 @@ class CliRunner:
+             exit_code=exit_code,
+             exception=exception,
+             exc_info=exc_info,  # type: ignore
++            output_events=events,
+         )
+ 
+     @contextlib.contextmanager

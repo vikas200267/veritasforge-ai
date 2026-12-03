@@ -1,0 +1,21 @@
+..................................F..                                    [100%]
+=================================== FAILURES ===================================
+___________________ test_inclusive_bounds_and_configuration ____________________
+
+    @pytest.mark.requirement("R4", "R5")
+    def test_inclusive_bounds_and_configuration():
+        lower, upper = timedelta(seconds=30), timedelta(seconds=90)
+        duration = click.Duration(minimum=lower, maximum=upper)
+        assert duration("30s") == lower
+        assert duration(upper) == upper
+        with pytest.raises(click.BadParameter):
+            duration("29s")
+>       with pytest.raises(click.BadParameter):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'click.exceptions.BadParameter'>
+
+/tests/test_feature.py:63: Failed
+-------- generated xml file: /logs/verifier/ignore-maximum/feature.xml ---------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_inclusive_bounds_and_configuration - Fa...
+1 failed, 36 passed in 0.87s

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Watch VeritasForge AI generate and verify five feature-development benchmarks for Pallets Click.">
+  <title>VeritasForge AI | Coding Task Factory demo</title>
+  <link rel="stylesheet" href="demo/style.css">
+  <script defer src="demo/replay.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="layout bar">
+      <a class="wordmark" href="./">VeritasForge AI</a>
+      <nav aria-label="Primary">
+        <a href="#walkthrough">Walkthrough</a>
+        <a href="#results">Results</a>
+        <a href="https://github.com/vikas200267/veritasforge-ai">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main class="layout">
+    <section class="hero">
+      <p class="context">Innodata AI Hackathon / Coding Task Factory</p>
+      <h1>Five verified coding benchmarks from one Click release</h1>
+      <p class="lede">VeritasForge generates feature contracts, independent verifiers, and reference patches. Only packages that pass the quality gates are accepted.</p>
+      <dl class="metrics" aria-label="Validation totals">
+        <div><dt>Accepted tasks</dt><dd>5</dd></div>
+        <div><dt>Clean Harbor trials</dt><dd>30</dd></div>
+        <div><dt>Upstream tests passed per trial</dt><dd>1,991</dd></div>
+        <div><dt>Non-equivalent mutants caught</dt><dd>38/38</dd></div>
+      </dl>
+    </section>
+    <section id="walkthrough" class="section">
+      <div class="section-title">
+        <div>
+          <h2>Walkthrough</h2>
+          <p>Watch the recorded generation, mutation, and Harbor validation checks.</p>
+        </div>
+        <a href="demo/VeritasForge-Walkthrough.mp4">Open MP4</a>
+      </div>
+      <video controls playsinline preload="metadata" poster="demo/poster.png" aria-label="VeritasForge walkthrough">
+        <source src="demo/VeritasForge-Walkthrough.mp4" type="video/mp4">
+        <track kind="captions" src="demo/walkthrough.vtt" srclang="en" label="English">
+        <p><a href="demo/VeritasForge-Walkthrough.mp4">Open the walkthrough as an MP4.</a></p>
+      </video>
+    </section>
+    <section id="results" class="section">
+      <div class="section-title">
+        <div>
+          <h2>Harbor results</h2>
+          <p>Harbor 0.25.0 ran NOP and Oracle three times per accepted task.</p>
+        </div>
+        <a href="validation/report.html">Full validation report</a>
+      </div>
+      <div class="table-frame" tabindex="0" role="region" aria-label="Task validation results">
+        <table>
+          <thead><tr><th scope="col">Task</th><th scope="col">NOP</th><th scope="col">Oracle</th><th scope="col">Mutants caught</th></tr></thead>
+          <tbody>
+<tr><th scope="row"><a href="https://github.com/vikas200267/veritasforge-ai/tree/main/tasks/vf-001-duration-type">Compound durations</a></th><td>0.0</td><td>1.0</td><td>8/8</td></tr>
+<tr><th scope="row"><a href="https://github.com/vikas200267/veritasforge-ai/tree/main/tasks/vf-002-option-rules">Option dependencies</a></th><td>0.0</td><td>1.0</td><td>8/8</td></tr>
+<tr><th scope="row"><a href="https://github.com/vikas200267/veritasforge-ai/tree/main/tasks/vf-003-json-help">JSON help</a></th><td>0.0</td><td>1.0</td><td>8/8</td></tr>
+<tr><th scope="row"><a href="https://github.com/vikas200267/veritasforge-ai/tree/main/tasks/vf-004-default-command">Default subcommands</a></th><td>0.0</td><td>1.0</td><td>7/7</td></tr>
+<tr><th scope="row"><a href="https://github.com/vikas200267/veritasforge-ai/tree/main/tasks/vf-005-output-events">Ordered output events</a></th><td>0.0</td><td>1.0</td><td>7/7</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="mutation" class="section">
+      <div class="section-title">
+        <div>
+          <h2>Replay a mutation check</h2>
+          <p>The duration task expects <code>2h30m</code> to convert to 9,000 seconds. Select a recorded result.</p>
+        </div>
+      </div>
+      <div class="replay">
+        <div class="replay-buttons" role="group" aria-label="Recorded implementation">
+          <button type="button" aria-pressed="true" data-seconds="9000" data-verdict="Passed" data-state="pass">Reference</button>
+          <button type="button" aria-pressed="false" data-seconds="10800" data-verdict="Caught by verifier" data-state="fail">Doubled-minute mutant</button>
+        </div>
+        <dl class="replay-results" aria-live="polite">
+          <div><dt>Expected</dt><dd>9,000 s</dd></div>
+          <div><dt>Observed</dt><dd id="observed">9,000 s</dd></div>
+          <div><dt>Verdict</dt><dd id="verdict" data-state="pass">Passed</dd></div>
+        </dl>
+        <a href="https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-001-duration-type/mutation-runs/minute-scale/feature.log">Open the recorded pytest failure</a>
+      </div>
+    </section>
+    <footer>
+      <p>Baseline <a href="https://github.com/pallets/click/commit/8b19813f2bfca99f1018a587a8cf54fc959f2e5d">Pallets Click 8.5.0</a> <code>8b19813f2bfca99f1018a587a8cf54fc959f2e5d</code></p>
+    </footer>
+  </main>
+</body>
+</html>

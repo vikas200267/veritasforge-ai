@@ -1,0 +1,88 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index de129ec..2d09606 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1046,6 +1046,8 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        *,
++        add_help_json: bool = False,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1072,6 +1074,8 @@ class Command:
+         self.short_help = short_help
+         self.add_help_option = add_help_option
+         self._help_option = None
++        self.add_help_json = add_help_json
++        self._help_json_option: Option | None = None
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
+@@ -1153,6 +1157,9 @@ class Command:
+                         stacklevel=3,
+                     )
+ 
++        json_help = self._get_json_help_option(ctx, help_option)
++        if json_help is not None:
++            return [*params, json_help]
+         return params
+ 
+     def format_usage(self, ctx: Context, formatter: HelpFormatter) -> None:
+@@ -1223,6 +1230,55 @@ class Command:
+ 
+         return self._help_option
+ 
++    def _get_json_help_option(self, ctx: Context, text_help: Option | None) -> Option | None:
++        if not self.add_help_json:
++            return None
++        name = "--help-json"
++        existing = [*self.params, *([text_help] if text_help is not None else [])]
++        if any(name in param.opts for param in existing):
++            return None
++        if self._help_json_option is None:
++            def show_json(ctx: Context, param: Parameter, value: bool) -> None:
++                if value and not ctx.resilient_parsing:
++                    import json
++
++                    echo(json.dumps(self._json_help_data(ctx), ensure_ascii=False), color=False)
++                    ctx.exit()
++
++            self._help_json_option = Option(
++                [name, "_click_help_json"], is_flag=True, is_eager=True, expose_value=False,
++                callback=show_json, help=_("Show machine-readable help and exit."),
++            )
++        return self._help_json_option
++
++    def _json_help_data(self, ctx: Context) -> dict[str, t.Any]:
++        parameters = []
++        for param in self.params:
++            if isinstance(param, Option) and param.hidden:
++                continue
++            is_option = isinstance(param, Option)
++            parameters.append({
++                "kind": "option" if is_option else "argument",
++                "name": param.name,
++                "type": getattr(param.type, "name", type(param.type).__name__),
++                "required": param.required,
++                "help": getattr(param, "help", None),
++                "flags": [*param.opts, *param.secondary_opts] if is_option else [],
++            })
++        commands = []
++        if isinstance(self, Group):
++            for name in sorted(self.list_commands(ctx)):
++                command = self.get_command(ctx, name)
++                if command is not None and not command.hidden:
++                    commands.append({"name": name, "help": command.help})
++        return {
++            "schema_version": 1,
++            "name": ctx.info_name or self.name,
++            "help": self.help,
++            "parameters": parameters,
++            "commands": commands,
++        }
++
+     def make_parser(self, ctx: Context) -> _OptionParser:
+         """Creates the underlying option parser for this command."""
+         parser = _OptionParser(ctx)

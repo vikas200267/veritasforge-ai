@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="7" time="0.235" timestamp="2026-12-03T16:41:12.803319+00:00" hostname="5bb5b5fc0236"><testcase classname="tests.test_feature" name="test_eager_schema_without_runtime_values" time="0.006"><failure message="AssertionError: Usage: command [OPTIONS] RESOURCE&#10;  Try 'command --help' for help.&#10;  &#10;  Error: Invalid value for '-L' / '--limit': 'bad-int' is not a valid integer.&#10;  &#10;assert 2 == 0&#10; +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code">@pytest.mark.requirement("R1", "R2", "R3", "R5")
+    def test_eager_schema_without_runtime_values():
+        calls = []
+    
+        class AnonymousType(click.ParamType):
+            def convert(self, value, param, ctx):
+                return value
+    
+        def lazy_default():
+            calls.append("default")
+            return object()
+    
+        @click.command(add_help_json=True, help="Édition du catalogue")
+        @click.argument("resource", type=AnonymousType())
+        @click.option("-L", "--limit", type=int, help="Maximum rows", required=True)
+        @click.option("--live/--offline", default=True)
+        @click.option("--opaque", type=click.UNPROCESSED, default=lazy_default, envvar="VF_JSON_VALUE")
+        @click.option("--internal", hidden=True)
+        def command(**params):
+            calls.append(params)
+    
+        result = CliRunner().invoke(command, ["--help-json"], env={"VF_JSON_VALUE": "private"})
+        assert result.exit_code == 0, result.output
+        assert calls == []
+        data = json.loads(result.output)
+        assert data == {
+            "schema_version": 1,
+            "name": "command",
+            "help": "Édition du catalogue",
+            "parameters": [
+                {"kind": "argument", "name": "resource", "type": "AnonymousType",
+                 "required": True, "help": None, "flags": []},
+                {"kind": "option", "name": "limit", "type": "integer",
+                 "required": True, "help": "Maximum rows", "flags": ["-L", "--limit"]},
+                {"kind": "option", "name": "live", "type": "boolean",
+                 "required": False, "help": None, "flags": ["--live", "--offline"]},
+                {"kind": "option", "name": "opaque", "type": "text",
+                 "required": False, "help": None, "flags": ["--opaque"]},
+            ],
+            "commands": [],
+        }
+        invalid_value = CliRunner().invoke(command, ["--limit", "bad-int", "--help-json"])
+&gt;       assert invalid_value.exit_code == 0, invalid_value.output
+E       AssertionError: Usage: command [OPTIONS] RESOURCE
+E         Try 'command --help' for help.
+E         
+E         Error: Invalid value for '-L' / '--limit': 'bad-int' is not a valid integer.
+E         
+E       assert 2 == 0
+E        +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code
+
+/tests/test_feature.py:50: AssertionError</failure></testcase><testcase classname="tests.test_feature" name="test_group_lists_visible_children_and_nested_invocation_name[beta-0]" time="0.002" /><testcase classname="tests.test_feature" name="test_group_lists_visible_children_and_nested_invocation_name[beta-1]" time="0.001" /><testcase classname="tests.test_feature" name="test_group_lists_visible_children_and_nested_invocation_name[beta-2]" time="0.002" /><testcase classname="tests.test_feature" name="test_text_help_primary_collision_and_help_alias" time="0.002" /><testcase classname="tests.test_feature" name="test_secondary_option_spelling_owns_the_flag" time="0.001" /><testcase classname="tests.test_feature" name="test_disabled_and_resilient" time="0.001" /></testsuite></testsuites>
