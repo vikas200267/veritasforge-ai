@@ -1,0 +1,814 @@
+{
+  "tasks": [
+    {
+      "id": "vf-001-duration-type",
+      "label": "Compound durations",
+      "title": "Bounded compound durations",
+      "summary": "Add a public click.Duration parameter type that converts compact time spans into datetime.timedelta values so applications can apply their own interval bounds.",
+      "example": "@click.option(\"--timeout\", type=click.Duration(minimum=timedelta(seconds=1)))\n# --timeout 2h30m passes timedelta(seconds=9000) to the callback.",
+      "subsystem": "Type conversion",
+      "package": "https://github.com/vikas200267/veritasforge-ai/tree/main/tasks/vf-001-duration-type",
+      "repeats": [
+        {
+          "repeat": 1,
+          "nop": {
+            "reward": 0.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-001-duration-type/harbor/nop-1/nop-1/vf-001-duration-type__ThYiPhT/result.json"
+          },
+          "oracle": {
+            "reward": 1.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-001-duration-type/harbor/oracle-1/oracle-1/vf-001-duration-type__SThyn5k/result.json"
+          }
+        },
+        {
+          "repeat": 2,
+          "nop": {
+            "reward": 0.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-001-duration-type/harbor/nop-2/nop-2/vf-001-duration-type__SooPH6h/result.json"
+          },
+          "oracle": {
+            "reward": 1.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-001-duration-type/harbor/oracle-2/oracle-2/vf-001-duration-type__QgJRoae/result.json"
+          }
+        },
+        {
+          "repeat": 3,
+          "nop": {
+            "reward": 0.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-001-duration-type/harbor/nop-3/nop-3/vf-001-duration-type__iz4jfaK/result.json"
+          },
+          "oracle": {
+            "reward": 1.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-001-duration-type/harbor/oracle-3/oracle-3/vf-001-duration-type__fWmFA6s/result.json"
+          }
+        }
+      ],
+      "featureCases": 37,
+      "oraclePassed": 37,
+      "regressions": 1991,
+      "gates": [
+        {
+          "id": "G01",
+          "name": "Baseline integrity"
+        },
+        {
+          "id": "G02",
+          "name": "Feature novelty"
+        },
+        {
+          "id": "G03",
+          "name": "Requirement coverage"
+        },
+        {
+          "id": "G04",
+          "name": "Baseline reward"
+        },
+        {
+          "id": "G05",
+          "name": "Reference reward"
+        },
+        {
+          "id": "G06",
+          "name": "Regression protection"
+        },
+        {
+          "id": "G07",
+          "name": "Mutation resistance"
+        },
+        {
+          "id": "G08",
+          "name": "Repeatability"
+        },
+        {
+          "id": "G09",
+          "name": "Agent environment"
+        },
+        {
+          "id": "G10",
+          "name": "Task diversity"
+        },
+        {
+          "id": "G11",
+          "name": "Environment stability"
+        },
+        {
+          "id": "G12",
+          "name": "Provenance"
+        }
+      ],
+      "variants": [
+        {
+          "id": "minute-scale",
+          "label": "Doubled-minute mutant",
+          "behavior": "Count one minute as two minutes.",
+          "passed": 29,
+          "failed": 8,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-001-duration-type/mutation-runs/minute-scale/feature.log",
+          "observation": "The 2h30m test expected 9,000 seconds. The mutant returned 10,800 seconds."
+        },
+        {
+          "id": "forget-hours",
+          "label": "Forget hours",
+          "behavior": "Drop hours from a compound.",
+          "passed": 27,
+          "failed": 10,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-001-duration-type/mutation-runs/forget-hours/feature.log"
+        },
+        {
+          "id": "accept-trailing-junk",
+          "label": "Accept trailing junk",
+          "behavior": "Accept a valid prefix followed by an invalid suffix.",
+          "passed": 26,
+          "failed": 11,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-001-duration-type/mutation-runs/accept-trailing-junk/feature.log"
+        },
+        {
+          "id": "allow-negative-zero",
+          "label": "Allow negative zero",
+          "behavior": "Permit the explicit negative spelling of zero by default.",
+          "passed": 36,
+          "failed": 1,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-001-duration-type/mutation-runs/allow-negative-zero/feature.log"
+        },
+        {
+          "id": "lose-negative-sign",
+          "label": "Lose negative sign",
+          "behavior": "Turn signed compounds into positive durations.",
+          "passed": 35,
+          "failed": 2,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-001-duration-type/mutation-runs/lose-negative-sign/feature.log"
+        },
+        {
+          "id": "exclusive-minimum",
+          "label": "Exclusive minimum",
+          "behavior": "Exclude the configured minimum itself.",
+          "passed": 36,
+          "failed": 1,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-001-duration-type/mutation-runs/exclusive-minimum/feature.log"
+        },
+        {
+          "id": "ignore-maximum",
+          "label": "Ignore maximum",
+          "behavior": "Ignore an upper bound.",
+          "passed": 36,
+          "failed": 1,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-001-duration-type/mutation-runs/ignore-maximum/feature.log"
+        },
+        {
+          "id": "coerce-return-type",
+          "label": "Coerce return type",
+          "behavior": "Return a number instead of a timedelta.",
+          "passed": 18,
+          "failed": 19,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-001-duration-type/mutation-runs/coerce-return-type/feature.log"
+        }
+      ],
+      "equivalent": 1,
+      "mutationRecord": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-001-duration-type/mutation.json"
+    },
+    {
+      "id": "vf-002-option-rules",
+      "label": "Option dependencies",
+      "title": "Source-aware option dependency rules",
+      "summary": "Let CLI authors declare option dependencies on a Click command and enforce them consistently across literal flags, environment values, and prompts.",
+      "example": "@click.command(option_rules=[\n    click.OptionRule.exclusive(\"local\", \"remote\"),\n    click.OptionRule.requires(\"remote\", \"region\"),\n    click.OptionRule.at_least_one(\"local\", \"remote\"),\n])",
+      "subsystem": "Parameter validation",
+      "package": "https://github.com/vikas200267/veritasforge-ai/tree/main/tasks/vf-002-option-rules",
+      "repeats": [
+        {
+          "repeat": 1,
+          "nop": {
+            "reward": 0.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-002-option-rules/harbor/nop-1/nop-1/vf-002-option-rules__6iKehoD/result.json"
+          },
+          "oracle": {
+            "reward": 1.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-002-option-rules/harbor/oracle-1/oracle-1/vf-002-option-rules__KQHme3b/result.json"
+          }
+        },
+        {
+          "repeat": 2,
+          "nop": {
+            "reward": 0.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-002-option-rules/harbor/nop-2/nop-2/vf-002-option-rules__y8KK9Fc/result.json"
+          },
+          "oracle": {
+            "reward": 1.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-002-option-rules/harbor/oracle-2/oracle-2/vf-002-option-rules__KePQD6G/result.json"
+          }
+        },
+        {
+          "repeat": 3,
+          "nop": {
+            "reward": 0.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-002-option-rules/harbor/nop-3/nop-3/vf-002-option-rules__PFLWL9h/result.json"
+          },
+          "oracle": {
+            "reward": 1.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-002-option-rules/harbor/oracle-3/oracle-3/vf-002-option-rules__USYmSfh/result.json"
+          }
+        }
+      ],
+      "featureCases": 17,
+      "oraclePassed": 17,
+      "regressions": 1991,
+      "gates": [
+        {
+          "id": "G01",
+          "name": "Baseline integrity"
+        },
+        {
+          "id": "G02",
+          "name": "Feature novelty"
+        },
+        {
+          "id": "G03",
+          "name": "Requirement coverage"
+        },
+        {
+          "id": "G04",
+          "name": "Baseline reward"
+        },
+        {
+          "id": "G05",
+          "name": "Reference reward"
+        },
+        {
+          "id": "G06",
+          "name": "Regression protection"
+        },
+        {
+          "id": "G07",
+          "name": "Mutation resistance"
+        },
+        {
+          "id": "G08",
+          "name": "Repeatability"
+        },
+        {
+          "id": "G09",
+          "name": "Agent environment"
+        },
+        {
+          "id": "G10",
+          "name": "Task diversity"
+        },
+        {
+          "id": "G11",
+          "name": "Environment stability"
+        },
+        {
+          "id": "G12",
+          "name": "Provenance"
+        }
+      ],
+      "variants": [
+        {
+          "id": "allow-conflicts",
+          "label": "Allow conflicts",
+          "behavior": "Allow two exclusive options.",
+          "passed": 14,
+          "failed": 3,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-002-option-rules/mutation-runs/allow-conflicts/feature.log"
+        },
+        {
+          "id": "reverse-dependency",
+          "label": "Reverse dependency",
+          "behavior": "Reverse the dependency edge.",
+          "passed": 12,
+          "failed": 5,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-002-option-rules/mutation-runs/reverse-dependency/feature.log"
+        },
+        {
+          "id": "allow-empty-selection",
+          "label": "Allow empty selection",
+          "behavior": "Permit a required group to be empty.",
+          "passed": 14,
+          "failed": 3,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-002-option-rules/mutation-runs/allow-empty-selection/feature.log"
+        },
+        {
+          "id": "ignore-environment",
+          "label": "Ignore environment",
+          "behavior": "Ignore environment-sourced options.",
+          "passed": 16,
+          "failed": 1,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-002-option-rules/mutation-runs/ignore-environment/feature.log"
+        },
+        {
+          "id": "count-default-map",
+          "label": "Count default map",
+          "behavior": "Count default-map values as supplied options.",
+          "passed": 16,
+          "failed": 1,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-002-option-rules/mutation-runs/count-default-map/feature.log"
+        },
+        {
+          "id": "ignore-negative-flag",
+          "label": "Ignore negative flag",
+          "behavior": "Treat an explicit false flag as absent.",
+          "passed": 15,
+          "failed": 2,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-002-option-rules/mutation-runs/ignore-negative-flag/feature.log"
+        },
+        {
+          "id": "skip-unknown-option",
+          "label": "Skip unknown option",
+          "behavior": "Allow invalid option names.",
+          "passed": 14,
+          "failed": 3,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-002-option-rules/mutation-runs/skip-unknown-option/feature.log"
+        },
+        {
+          "id": "validate-in-resilient-parsing",
+          "label": "Validate in resilient parsing",
+          "behavior": "Apply the rules in resilient parsing mode.",
+          "passed": 16,
+          "failed": 1,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-002-option-rules/mutation-runs/validate-in-resilient-parsing/feature.log"
+        }
+      ],
+      "equivalent": 0,
+      "mutationRecord": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-002-option-rules/mutation.json"
+    },
+    {
+      "id": "vf-003-json-help",
+      "label": "JSON help",
+      "title": "Versioned JSON command help",
+      "summary": "Provide an opt-in JSON help entry point with a stable, deliberate schema that tools can consume without evaluating application logic.",
+      "example": "@click.command(add_help_json=True)\n# mycli --help-json",
+      "subsystem": "Help generation",
+      "package": "https://github.com/vikas200267/veritasforge-ai/tree/main/tasks/vf-003-json-help",
+      "repeats": [
+        {
+          "repeat": 1,
+          "nop": {
+            "reward": 0.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-003-json-help/harbor/nop-1/nop-1/vf-003-json-help__6oXCjHw/result.json"
+          },
+          "oracle": {
+            "reward": 1.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-003-json-help/harbor/oracle-1/oracle-1/vf-003-json-help__Qc4xRpN/result.json"
+          }
+        },
+        {
+          "repeat": 2,
+          "nop": {
+            "reward": 0.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-003-json-help/harbor/nop-2/nop-2/vf-003-json-help__z9rQT2K/result.json"
+          },
+          "oracle": {
+            "reward": 1.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-003-json-help/harbor/oracle-2/oracle-2/vf-003-json-help__Rene3aF/result.json"
+          }
+        },
+        {
+          "repeat": 3,
+          "nop": {
+            "reward": 0.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-003-json-help/harbor/nop-3/nop-3/vf-003-json-help__fM5tG4h/result.json"
+          },
+          "oracle": {
+            "reward": 1.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-003-json-help/harbor/oracle-3/oracle-3/vf-003-json-help__ymVw8YX/result.json"
+          }
+        }
+      ],
+      "featureCases": 7,
+      "oraclePassed": 7,
+      "regressions": 1991,
+      "gates": [
+        {
+          "id": "G01",
+          "name": "Baseline integrity"
+        },
+        {
+          "id": "G02",
+          "name": "Feature novelty"
+        },
+        {
+          "id": "G03",
+          "name": "Requirement coverage"
+        },
+        {
+          "id": "G04",
+          "name": "Baseline reward"
+        },
+        {
+          "id": "G05",
+          "name": "Reference reward"
+        },
+        {
+          "id": "G06",
+          "name": "Regression protection"
+        },
+        {
+          "id": "G07",
+          "name": "Mutation resistance"
+        },
+        {
+          "id": "G08",
+          "name": "Repeatability"
+        },
+        {
+          "id": "G09",
+          "name": "Agent environment"
+        },
+        {
+          "id": "G10",
+          "name": "Task diversity"
+        },
+        {
+          "id": "G11",
+          "name": "Environment stability"
+        },
+        {
+          "id": "G12",
+          "name": "Provenance"
+        }
+      ],
+      "variants": [
+        {
+          "id": "remove-eager-help",
+          "label": "Remove eager help",
+          "behavior": "Parse required parameters before JSON help.",
+          "passed": 6,
+          "failed": 1,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-003-json-help/mutation-runs/remove-eager-help/feature.log"
+        },
+        {
+          "id": "schema-version",
+          "label": "Schema version",
+          "behavior": "Emit a different version integer.",
+          "passed": 6,
+          "failed": 1,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-003-json-help/mutation-runs/schema-version/feature.log"
+        },
+        {
+          "id": "lose-secondary-flags",
+          "label": "Lose secondary flags",
+          "behavior": "Omit secondary spellings.",
+          "passed": 6,
+          "failed": 1,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-003-json-help/mutation-runs/lose-secondary-flags/feature.log"
+        },
+        {
+          "id": "show-hidden-option",
+          "label": "Show hidden option",
+          "behavior": "Show hidden options in JSON.",
+          "passed": 6,
+          "failed": 1,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-003-json-help/mutation-runs/show-hidden-option/feature.log"
+        },
+        {
+          "id": "show-hidden-command",
+          "label": "Show hidden command",
+          "behavior": "Include a hidden child.",
+          "passed": 4,
+          "failed": 3,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-003-json-help/mutation-runs/show-hidden-command/feature.log"
+        },
+        {
+          "id": "ignore-registered-alias",
+          "label": "Ignore registered alias",
+          "behavior": "Report an internal name in place of the registered name.",
+          "passed": 4,
+          "failed": 3,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-003-json-help/mutation-runs/ignore-registered-alias/feature.log"
+        },
+        {
+          "id": "discard-secondary-owner",
+          "label": "Discard secondary owner",
+          "behavior": "Replace a declared secondary option.",
+          "passed": 6,
+          "failed": 1,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-003-json-help/mutation-runs/discard-secondary-owner/feature.log"
+        },
+        {
+          "id": "ignore-opt-in",
+          "label": "Ignore opt in",
+          "behavior": "Enable JSON help even when it is disabled.",
+          "passed": 6,
+          "failed": 1,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-003-json-help/mutation-runs/ignore-opt-in/feature.log"
+        }
+      ],
+      "equivalent": 0,
+      "mutationRecord": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-003-json-help/mutation.json"
+    },
+    {
+      "id": "vf-004-default-command",
+      "label": "Default subcommands",
+      "title": "Default routing after group options",
+      "summary": "Let a non-chained group dispatch to a named subcommand when parsing leaves no explicit command, so a CLI can provide a natural default action.",
+      "example": "@click.group(default_command=\"status\")\n# tool and tool --verbose run status; tool sync runs sync.",
+      "subsystem": "Command dispatch",
+      "package": "https://github.com/vikas200267/veritasforge-ai/tree/main/tasks/vf-004-default-command",
+      "repeats": [
+        {
+          "repeat": 1,
+          "nop": {
+            "reward": 0.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-004-default-command/harbor/nop-1/nop-1/vf-004-default-command__whwB7xi/result.json"
+          },
+          "oracle": {
+            "reward": 1.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-004-default-command/harbor/oracle-1/oracle-1/vf-004-default-command__iHEKAFS/result.json"
+          }
+        },
+        {
+          "repeat": 2,
+          "nop": {
+            "reward": 0.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-004-default-command/harbor/nop-2/nop-2/vf-004-default-command__KkXHbgq/result.json"
+          },
+          "oracle": {
+            "reward": 1.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-004-default-command/harbor/oracle-2/oracle-2/vf-004-default-command__sum9y5z/result.json"
+          }
+        },
+        {
+          "repeat": 3,
+          "nop": {
+            "reward": 0.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-004-default-command/harbor/nop-3/nop-3/vf-004-default-command__HZpNrqo/result.json"
+          },
+          "oracle": {
+            "reward": 1.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-004-default-command/harbor/oracle-3/oracle-3/vf-004-default-command__Yb5XpZX/result.json"
+          }
+        }
+      ],
+      "featureCases": 10,
+      "oraclePassed": 10,
+      "regressions": 1991,
+      "gates": [
+        {
+          "id": "G01",
+          "name": "Baseline integrity"
+        },
+        {
+          "id": "G02",
+          "name": "Feature novelty"
+        },
+        {
+          "id": "G03",
+          "name": "Requirement coverage"
+        },
+        {
+          "id": "G04",
+          "name": "Baseline reward"
+        },
+        {
+          "id": "G05",
+          "name": "Reference reward"
+        },
+        {
+          "id": "G06",
+          "name": "Regression protection"
+        },
+        {
+          "id": "G07",
+          "name": "Mutation resistance"
+        },
+        {
+          "id": "G08",
+          "name": "Repeatability"
+        },
+        {
+          "id": "G09",
+          "name": "Agent environment"
+        },
+        {
+          "id": "G10",
+          "name": "Task diversity"
+        },
+        {
+          "id": "G11",
+          "name": "Environment stability"
+        },
+        {
+          "id": "G12",
+          "name": "Provenance"
+        }
+      ],
+      "variants": [
+        {
+          "id": "only-empty-argv",
+          "label": "Only empty argv",
+          "behavior": "Skip routing when group-level flags were supplied.",
+          "passed": 8,
+          "failed": 2,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-004-default-command/mutation-runs/only-empty-argv/feature.log"
+        },
+        {
+          "id": "override-explicit-command",
+          "label": "Override explicit command",
+          "behavior": "Route to the default even when a command was named.",
+          "passed": 6,
+          "failed": 4,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-004-default-command/mutation-runs/override-explicit-command/feature.log"
+        },
+        {
+          "id": "ignore-no-args-help",
+          "label": "Ignore no args help",
+          "behavior": "Bypass an explicitly requested no-args help.",
+          "passed": 9,
+          "failed": 1,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-004-default-command/mutation-runs/ignore-no-args-help/feature.log"
+        },
+        {
+          "id": "drop-default-on-group-only-mode",
+          "label": "Drop default on group only mode",
+          "behavior": "Let group-only mode swallow a configured default.",
+          "passed": 9,
+          "failed": 1,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-004-default-command/mutation-runs/drop-default-on-group-only-mode/feature.log"
+        },
+        {
+          "id": "required-metavar",
+          "label": "Required metavar",
+          "behavior": "Present the optional command token as mandatory.",
+          "passed": 9,
+          "failed": 1,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-004-default-command/mutation-runs/required-metavar/feature.log"
+        },
+        {
+          "id": "permit-chain-default",
+          "label": "Permit chain default",
+          "behavior": "Accept defaults with chained groups.",
+          "passed": 9,
+          "failed": 1,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-004-default-command/mutation-runs/permit-chain-default/feature.log"
+        },
+        {
+          "id": "route-while-resilient",
+          "label": "Route while resilient",
+          "behavior": "Inject a default into resilient parsing.",
+          "passed": 9,
+          "failed": 1,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-004-default-command/mutation-runs/route-while-resilient/feature.log"
+        }
+      ],
+      "equivalent": 0,
+      "mutationRecord": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-004-default-command/mutation.json"
+    },
+    {
+      "id": "vf-005-output-events",
+      "label": "Ordered output events",
+      "title": "Ordered CliRunner output events",
+      "summary": "Add opt-in write-level events to CliRunner so tests can assert the stream, order and raw bytes of interleaved Python output.",
+      "example": "result = CliRunner(capture_events=True).invoke(tool)\nassert result.output_events == ((\"stdout\", b\"start\\n\"), (\"stderr\", b\"warn\\n\"))",
+      "subsystem": "Testing utilities",
+      "package": "https://github.com/vikas200267/veritasforge-ai/tree/main/tasks/vf-005-output-events",
+      "repeats": [
+        {
+          "repeat": 1,
+          "nop": {
+            "reward": 0.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-005-output-events/harbor/nop-1/nop-1/vf-005-output-events__kgYv2nZ/result.json"
+          },
+          "oracle": {
+            "reward": 1.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-005-output-events/harbor/oracle-1/oracle-1/vf-005-output-events__3uafruG/result.json"
+          }
+        },
+        {
+          "repeat": 2,
+          "nop": {
+            "reward": 0.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-005-output-events/harbor/nop-2/nop-2/vf-005-output-events__NsH6v3b/result.json"
+          },
+          "oracle": {
+            "reward": 1.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-005-output-events/harbor/oracle-2/oracle-2/vf-005-output-events__XshQZbm/result.json"
+          }
+        },
+        {
+          "repeat": 3,
+          "nop": {
+            "reward": 0.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-005-output-events/harbor/nop-3/nop-3/vf-005-output-events__cNXNmqc/result.json"
+          },
+          "oracle": {
+            "reward": 1.0,
+            "result": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-005-output-events/harbor/oracle-3/oracle-3/vf-005-output-events__LavNKYR/result.json"
+          }
+        }
+      ],
+      "featureCases": 9,
+      "oraclePassed": 9,
+      "regressions": 1991,
+      "gates": [
+        {
+          "id": "G01",
+          "name": "Baseline integrity"
+        },
+        {
+          "id": "G02",
+          "name": "Feature novelty"
+        },
+        {
+          "id": "G03",
+          "name": "Requirement coverage"
+        },
+        {
+          "id": "G04",
+          "name": "Baseline reward"
+        },
+        {
+          "id": "G05",
+          "name": "Reference reward"
+        },
+        {
+          "id": "G06",
+          "name": "Regression protection"
+        },
+        {
+          "id": "G07",
+          "name": "Mutation resistance"
+        },
+        {
+          "id": "G08",
+          "name": "Repeatability"
+        },
+        {
+          "id": "G09",
+          "name": "Agent environment"
+        },
+        {
+          "id": "G10",
+          "name": "Task diversity"
+        },
+        {
+          "id": "G11",
+          "name": "Environment stability"
+        },
+        {
+          "id": "G12",
+          "name": "Provenance"
+        }
+      ],
+      "variants": [
+        {
+          "id": "drop-write-through",
+          "label": "Drop write through",
+          "behavior": "Buffer stdout writes and lose the write boundaries.",
+          "passed": 5,
+          "failed": 4,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-005-output-events/mutation-runs/drop-write-through/feature.log"
+        },
+        {
+          "id": "swap-stream-label",
+          "label": "Swap stream label",
+          "behavior": "Mislabel stderr writes.",
+          "passed": 2,
+          "failed": 7,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-005-output-events/mutation-runs/swap-stream-label/feature.log"
+        },
+        {
+          "id": "record-empty-writes",
+          "label": "Record empty writes",
+          "behavior": "Create events for empty writes.",
+          "passed": 7,
+          "failed": 2,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-005-output-events/mutation-runs/record-empty-writes/feature.log"
+        },
+        {
+          "id": "decode-then-encode-bytes",
+          "label": "Decode then encode bytes",
+          "behavior": "Replace non-UTF-8 bytes.",
+          "passed": 4,
+          "failed": 5,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-005-output-events/mutation-runs/decode-then-encode-bytes/feature.log"
+        },
+        {
+          "id": "reverse-event-list",
+          "label": "Reverse event list",
+          "behavior": "Reverse chronological order.",
+          "passed": 2,
+          "failed": 7,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-005-output-events/mutation-runs/reverse-event-list/feature.log"
+        },
+        {
+          "id": "discard-events-on-error",
+          "label": "Discard events on error",
+          "behavior": "Drop events from failed invocations.",
+          "passed": 8,
+          "failed": 1,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-005-output-events/mutation-runs/discard-events-on-error/feature.log"
+        },
+        {
+          "id": "allow-fd",
+          "label": "Allow fd",
+          "behavior": "Permit event capture in file descriptor mode.",
+          "passed": 8,
+          "failed": 1,
+          "log": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-005-output-events/mutation-runs/allow-fd/feature.log"
+        }
+      ],
+      "equivalent": 0,
+      "mutationRecord": "https://github.com/vikas200267/veritasforge-ai/blob/main/evidence/verified-20261203-161532-8961/vf-005-output-events/mutation.json"
+    }
+  ]
+}

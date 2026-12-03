@@ -4,7 +4,9 @@ VeritasForge generates feature-development benchmarks for AI coding systems. It 
 
 ## Live demo
 
-[Watch the walkthrough and explore the validation results](https://vikas200267.github.io/veritasforge-ai/).
+[Explore all five benchmarks](https://vikas200267.github.io/veritasforge-ai/#results) or [watch the two-minute walkthrough](https://vikas200267.github.io/veritasforge-ai/#walkthrough).
+
+GitHub Actions reproduced all five accepted tasks from a fresh checkout in one factory run. [View the passing workflow](https://github.com/vikas200267/veritasforge-ai/actions/runs/47165992651).
 
 ## Run the factory
 
