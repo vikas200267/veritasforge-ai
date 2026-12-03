@@ -55,6 +55,13 @@ footer code { margin-left: .6rem; overflow-wrap: anywhere; }
 @media (max-width: 35rem) {
   .bar { padding-block: .7rem; align-items: flex-start; }
   .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  th, td { padding-inline: .62rem; }
+  table { table-layout: fixed; }
+  th, td { padding-inline: .44rem; }
+  thead th:first-child { width: 36%; }
+  thead th:nth-child(2) { width: 17%; }
+  thead th:nth-child(3) { width: 18%; }
+  thead th:last-child { width: 29%; }
+  thead th:not(:first-child) { white-space: normal; }
+  tbody th { overflow-wrap: break-word; }
   footer code { margin-left: 0; display: block; }
 }
