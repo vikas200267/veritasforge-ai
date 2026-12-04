@@ -1,86 +1,61 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.624
-Veritas Forge generates benchmark tasks for
-evaluating coding models on real software.
+00:00:00.000 --> 00:00:04.769
+VeritasForge builds coding benchmarks from a
+pinned Pallets Click checkout.
 
-00:00:06.624 --> 00:00:13.170
-This walkthrough uses recorded runs against
-Pallets Click. One command generated five
+00:00:05.167 --> 00:00:10.145
+A fresh GitHub Actions run generated and
+accepted all five packages.
 
-00:00:13.170 --> 00:00:19.717
-feature packages. The initial checks exposed
-an infrastructure timeout and two import
+00:00:10.533 --> 00:00:14.817
+This is the actual validation command and its
+recorded output.
 
-00:00:19.717 --> 00:00:24.800
-regressions. Harbor validated all five
-packages after the retries.
+00:00:15.200 --> 00:00:22.158
+Docker runs the upstream suite first. One
+thousand nine hundred and ninety-one tests
+passed.
 
-00:00:25.450 --> 00:00:31.876
-The factory confirms the full Click commit
-and checks that the worktree is clean. It
+00:00:22.567 --> 00:00:29.645
+The public contract describes behavior. The
+factory generates tests and a reference
+independently.
 
-00:00:31.876 --> 00:00:37.918
-builds a Linux Docker image and runs the
-upstream suite. 1991 tests passed. The
+00:00:30.033 --> 00:00:35.641
+For example, two hours and thirty minutes must
+resolve to nine thousand seconds.
 
-00:00:37.918 --> 00:00:43.502
-standard Click configuration leaves the
-separate stress suite deselected.
+00:00:36.033 --> 00:00:41.961
+With the minute multiplier doubled, the result
+jumps to ten thousand eight hundred seconds.
 
-00:00:44.152 --> 00:00:50.923
-Generation starts with an A S T inventory.
-The Duration contract is one example.
+00:00:42.367 --> 00:00:46.206
+The recorded pytest assertion caught that
+faulty result.
 
-00:00:50.923 --> 00:00:57.778
-Requirements compile into an instruction,
-independent test cases, and a reference
+00:00:46.600 --> 00:00:52.518
+The duration package also passed a fresh local
+run, with all six Harbor trials.
 
-00:00:57.778 --> 00:01:05.141
-patch from a detached worktree. Across five
-packages, the verifier collected 80 feature
+00:00:52.900 --> 00:00:58.854
+Harbor tested the untouched checkout and the
+reference three times each, for every task.
 
-00:01:05.141 --> 00:01:05.648
-cases.
+00:00:59.267 --> 00:01:07.050
+Every NOP scored zero and every Oracle scored
+one. The tests caught all thirty-eight
+executable mutants.
 
-00:01:06.298 --> 00:01:12.333
-We mutated the Duration reference so one
-minute counted as two. The task expects two
+00:01:07.433 --> 00:01:13.022
+The offline audit matches each package to the
+digest saved in its Harbor trial locks.
 
-00:01:12.333 --> 00:01:18.080
-hours and thirty minutes to equal nine
-thousand seconds. The mutant returned ten
+00:01:13.433 --> 00:01:17.917
+It checks each recorded reward and the original
+verifier results.
 
-00:01:18.080 --> 00:01:24.258
-thousand eight hundred. A feature assertion
-detected the change before the package was
-
-00:01:24.258 --> 00:01:24.905
-accepted.
-
-00:01:25.555 --> 00:01:31.749
-Harbor ran the untouched checkout and the
-reference solution three times each, using
-
-00:01:31.749 --> 00:01:37.796
-fresh Docker containers. Every baseline
-received zero and every reference received
-
-00:01:37.796 --> 00:01:42.441
-one. The required regression tests passed in
-all thirty trials.
-
-00:01:43.091 --> 00:01:48.943
-The accepted packages each include a full
-commit hash, the Docker environment,
-
-00:01:48.943 --> 00:01:55.245
-reference and test files, and both test
-manifests. The verification report links the
-
-00:01:55.245 --> 00:02:01.247
-results, while the evidence directory holds
-the machine-readable logs and J Unit
-
-00:02:01.247 --> 00:02:01.848
-reports.
+00:01:18.300 --> 00:01:24.973
+Open the repository to reproduce the run, or
+inspect the raw logs in the GitHub Actions
+artifact.
