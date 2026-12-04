@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .common import ROOT, digest, write_json, write_text
+from .common import FactoryError, ROOT, digest, write_json, write_text
 from .config import Contract, Repository
 
 TEMPLATES = ROOT / "templates"
@@ -89,7 +89,14 @@ def manifests(path: Path, feature_nodes: list[str], regression_nodes: list[str])
 
 
 def hashes(path: Path) -> dict[str, str]:
-    return {
-        file.relative_to(path).as_posix(): digest(file.read_bytes())
-        for file in sorted(path.rglob("*")) if file.is_file()
-    }
+    if not path.is_dir():
+        raise FactoryError(f"Package directory is missing: {path}")
+    manifest = {}
+    for entry in path.rglob("*"):
+        if entry.is_symlink() or entry.is_junction():
+            raise FactoryError(f"Package contains a filesystem link: {entry}")
+        if entry.is_file():
+            manifest[entry.relative_to(path).as_posix()] = digest(entry.read_bytes())
+        elif not entry.is_dir():
+            raise FactoryError(f"Package contains a non-regular file: {entry}")
+    return dict(sorted(manifest.items()))

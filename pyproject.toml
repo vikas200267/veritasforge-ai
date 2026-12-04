@@ -1,6 +1,6 @@
 [project]
 name = "veritasforge"
-version = "1.0.0"
+version = "1.1.0"
 description = "Repository-aware benchmark generation and verification for Pallets Click."
 requires-python = ">=3.12,<3.15"
 dependencies = [

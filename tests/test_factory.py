@@ -53,11 +53,11 @@ def test_zero_reward_cannot_mask_a_regression_failure(regressions_ok):
     gates = {}
     trials = [
         {
-            "agent": agent, "reward": 0.0 if agent == "nop" else 1.0,
+            "agent": agent, "repeat": repeat, "reward": 0.0 if agent == "nop" else 1.0,
             "evaluation": {"regression": {"ok": regressions_ok},
                            "feature": {"failed": 1 if agent == "nop" else 0}},
         }
-        for _ in range(3)
+        for repeat in range(1, 4)
         for agent in ("nop", "oracle")
     ]
     harbor_gates(gates, trials, 3, 1)

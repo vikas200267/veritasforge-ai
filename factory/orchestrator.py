@@ -14,9 +14,10 @@ from uuid import uuid4
 from . import __version__
 from .common import FactoryError, ROOT, command, git, read_json, write_json
 from .config import Contract, Policy, Repository
+from .evidence import verify_task_evidence
 from .mutations import MUTATIONS, build_mutants
 from .packager import environment, hashes, manifests, package
-from .quality import acceptable, gate, harbor_gates, mutation_score, save_report
+from .quality import EXPECTED_REWARDS, acceptable, gate, harbor_gates, mutation_score, save_report
 from .recipes import generate_reference
 from .repository import analyze, duplicates, novelty, upstream_ref, verify_checkout
 from .runner import DockerRunner, HarborRunner
@@ -80,10 +81,7 @@ def prepare_candidate(
     gate(gates, "G03", bool(feature_nodes) and mapped == expected and covered_nodes == set(feature_nodes),
          {"required": sorted(expected), "mapped": sorted(mapped), "feature_tests": len(feature_nodes)})
     manifests(path, feature_nodes, baseline["pass_to_pass"])
-    manifest = hashes(path)
-    write_json(evidence / "package-sha256.json", manifest)
-    gate(gates, "G12", bool(manifest.get("solution/reference.patch")),
-         {"file_hashes": "package-sha256.json", "patch_sha256": manifest.get("solution/reference.patch")})
+    write_json(evidence / "package-sha256.json", hashes(path))
     return Candidate(contract, path, evidence, gates, len(feature_nodes), mutants)
 
 
@@ -93,21 +91,20 @@ def validate_candidate(
     harbor: HarborRunner,
     config: Repository,
     policy: Policy,
+    baseline_passed: int,
     report: Callable[[str], None],
-) -> dict:
+) -> str | None:
     gates = task.gates
     evidence = task.evidence
     probe = docker.leakage(task.path, config.commit, evidence / "isolation")
     gate(gates, "G09", probe["ok"], probe)
 
-    expected = {"nop": 0.0, "oracle": 1.0}
     reference = task.path / "solution/reference.patch"
     smoke = docker.feature_batch(task.path, {"nop": None, "oracle": reference}, evidence / "feature-smoke")
     write_json(evidence / "feature-smoke.json", smoke)
-    if any(smoke[name]["reward"] != value for name, value in expected.items()):
-        reason = "The generated contract did not pass differential feature verification."
+    if any(smoke[name]["reward"] != value for name, value in EXPECTED_REWARDS.items()):
         gate(gates, "G11", all(not result.get("invalid") for result in smoke.values()), smoke)
-        return finish_task(task, "rejected", reason)
+        return "The generated contract did not pass differential feature verification."
 
     variants = {
         mutant["id"]: evidence / "mutants" / mutant["patch"]
@@ -145,22 +142,33 @@ def validate_candidate(
         for repeat in range(1, policy.repetitions + 1):
             pending = [
                 agents.submit(harbor.trial, task.path, agent, repeat, evidence / "harbor" / f"{agent}-{repeat}")
-                for agent in expected
+                for agent in EXPECTED_REWARDS
             ]
             for future in pending:
                 trial = future.result()
                 trials.append(trial)
                 write_json(evidence / "harbor-runs.json", trials)
-                report(f"{task.contract.id} · {trial['agent']} {repeat}/{policy.repetitions} → {trial['reward']}")
-            if any(trial.get("invalid") or trial.get("reward") != expected[trial["agent"]]
+                retry = " after retry" if "previous_attempt" in trial else ""
+                report(f"{task.contract.id} · {trial['agent']} {repeat}/{policy.repetitions} → {trial['reward']}{retry}")
+            if any(trial.get("invalid") or trial.get("reward") != EXPECTED_REWARDS[trial["agent"]]
                    for trial in trials):
                 break
     harbor_gates(gates, trials, policy.repetitions, task.feature_count)
     invalid = [result for result in trials if result.get("invalid")]
     invalid_mutants = scores["counts"].get("invalid", 0)
     gate(gates, "G11", not invalid and not invalid_mutants,
-         {"invalid_trials": len(invalid), "invalid_mutants": invalid_mutants})
-    return finish_task(task, "accepted" if acceptable(gates) else "rejected")
+         {"invalid_trials": len(invalid), "invalid_mutants": invalid_mutants,
+          "retried_trials": sum("previous_attempt" in trial for trial in trials)})
+    try:
+        proof = verify_task_evidence(
+            task.path, evidence, task_id=task.contract.id, commit=config.commit,
+            repetitions=policy.repetitions, feature_count=task.feature_count, regression_count=baseline_passed,
+        )
+    except (FactoryError, OSError, ValueError) as exc:
+        gate(gates, "G12", False, str(exc))
+    else:
+        gate(gates, "G12", True, proof)
+    return None
 
 
 def finish_task(task: Candidate, status: str, reason: str | None = None) -> dict:
@@ -170,6 +178,23 @@ def finish_task(task: Candidate, status: str, reason: str | None = None) -> dict
         result["reason"] = reason
     write_json(task.evidence / "disposition.json", result)
     return result
+
+
+def admit_candidate(
+    task: Candidate, selected: list[Contract], *, validate: bool, limit_reached: bool, failure: str | None,
+) -> dict:
+    duplicate_ids = duplicates(task.contract, selected)
+    gate(task.gates, "G10", not duplicate_ids, {"duplicates": duplicate_ids, "subsystem": task.contract.subsystem})
+    if failure is not None:
+        return finish_task(task, "rejected", failure)
+    if duplicate_ids:
+        return finish_task(task, "rejected", "A selected task already covers this subsystem or behavior.")
+    if validate and not acceptable(task.gates):
+        return finish_task(task, "rejected")
+    if validate and limit_reached:
+        return finish_task(task, "reserve")
+    selected.append(task.contract)
+    return finish_task(task, "accepted" if validate else "draft")
 
 
 def run(
@@ -241,7 +266,6 @@ def run(
         staging = output / "build" / run_id
         staging.mkdir(parents=True)
         candidates = []
-        chosen = []
         for item in opportunities:
             if len(candidates) >= count and provider is None:
                 break
@@ -249,40 +273,37 @@ def run(
             task_evidence.mkdir(exist_ok=True)
             gates = {}
             novelty_check = novelty(item, baseline_source, upstream_source)
-            duplicate_ids = duplicates(item, chosen)
             gate(gates, "G01", True, integrity)
             gate(gates, "G02", novelty_check["passes"], novelty_check)
-            gate(gates, "G10", not duplicate_ids, {"duplicates": duplicate_ids, "subsystem": item.subsystem})
-            if not novelty_check["passes"] or duplicate_ids:
+            if not novelty_check["passes"]:
                 placeholder = Candidate(item, staging / item.id, task_evidence, gates, 0, [])
-                summary["tasks"].append(finish_task(placeholder, "rejected", "Novelty or diversity check failed."))
+                summary["tasks"].append(finish_task(placeholder, "rejected", "Novelty check failed."))
                 continue
             try:
                 task = prepare_candidate(item, staging / item.id, task_evidence, repo, config, docker,
                                          baseline, seed, mutation_test, gates, provider)
                 candidates.append(task)
-                chosen.append(item)
             except (FactoryError, SyntaxError, ValueError, OSError) as exc:
                 placeholder = Candidate(item, staging / item.id, task_evidence, gates, 0, [])
                 summary["tasks"].append(finish_task(placeholder, "rejected", str(exc)))
 
-        def validate_task(task: Candidate) -> dict:
+        def validate_task(task: Candidate) -> str | None:
             if not task.gates["G03"]["passed"]:
-                return finish_task(task, "rejected", "Feature cases do not cover the entire behavioral contract.")
+                return "Feature cases do not cover the entire behavioral contract."
             if harbor is None:
-                return finish_task(task, "draft")
+                return None
             try:
-                return validate_candidate(task, docker, harbor, config, policy, report)
+                return validate_candidate(task, docker, harbor, config, policy, baseline["counts"]["passed"], report)
             except (FactoryError, ValueError, OSError, KeyError) as exc:
                 gate(task.gates, "G11", False, str(exc))
-                return finish_task(task, "rejected", str(exc))
+                return str(exc)
 
+        selected = []
         with ThreadPoolExecutor(max_workers=policy.maximum_workers) as workers:
-            for candidate, result in zip(candidates, workers.map(validate_task, candidates), strict=True):
+            for candidate, failure in zip(candidates, workers.map(validate_task, candidates), strict=True):
+                result = admit_candidate(candidate, selected, validate=validate,
+                                         limit_reached=summary["accepted"] >= count, failure=failure)
                 status = result["status"]
-                if status == "accepted" and summary["accepted"] >= count:
-                    result = finish_task(candidate, "reserve")
-                    status = "reserve"
                 summary["tasks"].append(result)
                 target = {"accepted": "tasks", "rejected": "rejected_tasks", "draft": "drafts",
                           "reserve": "drafts"}[status]

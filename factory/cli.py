@@ -8,6 +8,7 @@ import click
 from . import __version__
 from .common import ROOT, FactoryError
 from .config import configuration
+from .evidence import audit_run
 from .orchestrator import contracts, run
 from .repository import analyze, novelty, upstream_ref, verify_checkout
 
@@ -52,6 +53,21 @@ def generate(repo, commit, output, count, task_ids, seed, validate, mutation_tes
         raise click.ClickException(summary["failure"])
     if validate and summary["state"] != "complete":
         raise click.ClickException(f"{count - summary['accepted']} requested tasks did not reach all quality gates.")
+
+
+@cli.command()
+@click.argument("report", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+@click.option("--output", type=click.Path(exists=True, file_okay=False, path_type=Path),
+              help="Root containing tasks/ if the evidence was moved out of the original output.")
+def audit(report: Path, output: Path | None) -> None:
+    """Check a completed run's summary.json, packages and Harbor evidence offline."""
+    try:
+        result = audit_run(report.resolve(), output.resolve() if output else None)
+    except (FactoryError, OSError, ValueError) as exc:
+        raise click.ClickException(str(exc)) from exc
+    click.echo(json.dumps(result, ensure_ascii=False, indent=2))
+    if not result["passed"]:
+        raise click.exceptions.Exit(1)
 
 
 @cli.command("inspect")

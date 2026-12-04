@@ -7,6 +7,7 @@ on:
       - "factory/**"
       - "config/**"
       - "templates/**"
+      - "tests/**"
       - "requirements.lock"
       - ".github/workflows/verify.yml"
 
@@ -36,6 +37,8 @@ jobs:
         run: |
           python -m factory generate --repo repositories/click --count 5 --validate \
             --mutation-test --output build/ci
+      - name: Audit generated evidence
+        run: python -m factory audit build/ci/evidence/*/summary.json
       - name: Retain evidence
         if: always()
         uses: actions/upload-artifact@v4

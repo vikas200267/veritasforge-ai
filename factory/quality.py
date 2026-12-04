@@ -7,6 +7,8 @@ from pathlib import Path
 from .common import write_json, write_text
 
 
+EXPECTED_REWARDS = {"nop": 0.0, "oracle": 1.0}
+
 NAMES = {
     "G01": "Baseline integrity",
     "G02": "Feature novelty",
@@ -50,15 +52,17 @@ def harbor_gates(gates: dict, trials: list[dict], repetitions: int, feature_coun
     nop_first = nop[0] if nop else {}
     oracle_first = oracle[0] if oracle else {}
     first_feature = (nop_first.get("evaluation") or {}).get("feature", {})
-    gate(gates, "G04", nop_first.get("reward") == 0.0 and _regression_ok(nop_first)
+    gate(gates, "G04", nop_first.get("reward") == EXPECTED_REWARDS["nop"] and _regression_ok(nop_first)
          and first_feature.get("failed") == feature_count, nop_first)
-    gate(gates, "G05", oracle_first.get("reward") == 1.0, oracle_first)
+    gate(gates, "G05", oracle_first.get("reward") == EXPECTED_REWARDS["oracle"], oracle_first)
     gate(gates, "G06", len(trials) == 2 * repetitions and all(map(_regression_ok, trials)),
          {"successful_suites": sum(map(_regression_ok, trials)), "required_suites": 2 * repetitions})
-    repeatable = len(nop) == len(oracle) == repetitions
-    for results, reward in ((nop, 0.0), (oracle, 1.0)):
-        repeatable = repeatable and all(
-            result.get("reward") == reward and _regression_ok(result)
+    expected_repeats = set(range(1, repetitions + 1))
+    repeatable = len(trials) == 2 * repetitions and len(nop) == len(oracle) == repetitions
+    for agent, results in (("nop", nop), ("oracle", oracle)):
+        repeats = {result.get("repeat") for result in results}
+        repeatable = repeatable and repeats == expected_repeats and all(
+            result.get("reward") == EXPECTED_REWARDS[agent] and _regression_ok(result)
             and result.get("evaluation") == results[0].get("evaluation")
             for result in results
         )

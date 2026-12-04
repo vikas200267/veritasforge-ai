@@ -124,30 +124,46 @@ class HarborRunner:
             raise FactoryError(f"Harbor {expected_version} is required. Found {self.version!r}.")
 
     def trial(self, task: Path, agent: str, repeat: int, logs: Path) -> dict:
+        trial, retry = self._trial_once(task, agent, repeat, logs)
+        if not retry:
+            return trial
+        retry_logs = logs.with_name(f"{logs.name}-retry")
+        recovered, _ = self._trial_once(task, agent, repeat, retry_logs)
+        return {**recovered, "previous_attempt": trial}
+
+    def _trial_once(self, task: Path, agent: str, repeat: int, logs: Path) -> tuple[dict, bool]:
         logs.mkdir(parents=True, exist_ok=False)
         name = f"{agent}-{repeat}"
         args = [
             self.executable, "run", "-p", str(task.resolve()), "-a", agent,
-            "-k", "1", "-o", str(logs.resolve()), "--job-name", name, "-y", "-q",
+            "-k", "1", "--max-retries", "0", "-o", str(logs.resolve()), "--job-name", name, "-y", "-q",
         ]
         if repeat == 1:
             args.append("--no-delete")
         started = time.monotonic()
+        record = {"agent": agent, "repeat": repeat, "log_directory": logs.name}
         try:
             result = command(args, timeout=1100, check=False,
                              env={"LITELLM_LOCAL_MODEL_COST_MAP": "True"})
             write_text(logs / "harbor.log", result.stdout + result.stderr)
             exit_code = result.returncode
         except FactoryError as exc:
-            write_text(logs / "harbor.log", str(exc) + "\n")
-            return {"agent": agent, "repeat": repeat, "reward": None, "invalid": str(exc)}
+            cause = exc.__cause__
+            timed_out = isinstance(cause, subprocess.TimeoutExpired)
+            trace = [str(exc)]
+            if timed_out:
+                for stream in (cause.stdout, cause.stderr):
+                    if stream:
+                        trace.append(stream.decode("utf-8", errors="replace") if isinstance(stream, bytes) else stream)
+            write_text(logs / "harbor.log", "\n".join(trace) + "\n")
+            return ({**record, "reward": None, "invalid": str(exc),
+                     "seconds": round(time.monotonic() - started, 3)}, timed_out)
 
         job_dir = logs / name
         trials = sorted(job_dir.glob("*/result.json"))
         if len(trials) != 1:
-            return {"agent": agent, "repeat": repeat, "reward": None,
-                    "invalid": f"Found {len(trials)} trial result files.",
-                    "exit_code": exit_code, "seconds": round(time.monotonic() - started, 3)}
+            return ({**record, "reward": None, "invalid": f"Found {len(trials)} trial result files.",
+                     "exit_code": exit_code, "seconds": round(time.monotonic() - started, 3)}, False)
         trial_path = trials[0]
         trial = read_json(trial_path)
         verifier = trial.get("verifier_result") or {}
@@ -155,14 +171,15 @@ class HarborRunner:
         exception = trial.get("exception_info")
         evaluation_path = trial_path.parent / "verifier" / "evaluation.json"
         evaluation = read_json(evaluation_path) if evaluation_path.is_file() else None
-        valid_reward = isinstance(reward, (int, float)) and math.isfinite(reward) and 0 <= reward <= 1
+        valid_reward = type(reward) in (int, float) and 0 <= reward <= 1 and math.isfinite(reward)
         invalid = (
             exit_code != 0 or exception is not None or not valid_reward
             or evaluation is None or evaluation.get("invalid")
             or evaluation.get("reward") != reward
         )
+        retry = isinstance(exception, dict) and exception.get("exception_type") == "EnvironmentStartTimeoutError"
         return {
-            "agent": agent, "repeat": repeat,
+            **record,
             "reward": None if invalid else reward,
             "invalid": exception or (
                 "Harbor and verifier did not produce matching valid results." if invalid else None
@@ -171,4 +188,4 @@ class HarborRunner:
             "evaluation": evaluation,
             "result_file": trial_path.relative_to(logs.parent).as_posix(),
             "seconds": round(time.monotonic() - started, 3),
-        }
+        }, retry

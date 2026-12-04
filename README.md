@@ -34,6 +34,14 @@ The first build downloads the digest-pinned Python base, Click's exact commit, a
 
 `python -m factory inspect` prints the detected opportunities and checks the latest upstream main. Omit `--validate` to generate Docker-collected drafts. Use `--output <directory>` to write a separate reproduction bundle. If a named package already exists, the factory preserves it and writes the new package under its run ID.
 
+## Audit a completed run offline
+
+~~~bash
+python -m factory audit evidence/verified-20261203-161532-8961/summary.json
+~~~
+
+The audit checks every accepted package against its SHA-256 manifest and the package digest recorded in each Harbor trial lock. It verifies the NOP and Oracle repetitions across Harbor results, verifier rewards and JUnit counts. It prints per-task JSON and exits with a nonzero status on a mismatch. Use `--output <directory>` to locate the task packages when the evidence directory has been moved. Docker and Harbor are only required to produce fresh evidence.
+
 ## Verify one task directly
 
 ~~~bash
@@ -42,6 +50,8 @@ harbor run -p tasks/vf-001-duration-type -a oracle -k 1 -o evidence/direct-oracl
 ~~~
 
 The verifier gives zero when a required upstream test fails. Otherwise, it awards the fraction of feature tests that pass. Infrastructure errors produce an invalid trial with no reward and a verifier diagnostic. The baseline and published solution should score 0.0 and 1.0 respectively on each clean repeat.
+
+The factory retries a Harbor process or environment startup timeout once in a fresh log directory. The evidence retains the original attempt alongside the retry.
 
 ## Generation modes
 
