@@ -6,7 +6,20 @@ VeritasForge generates feature-development benchmarks for AI coding systems. It 
 
 [Explore all five benchmarks](https://vikas200267.github.io/veritasforge-ai/#results) or [watch the two-minute walkthrough](https://vikas200267.github.io/veritasforge-ai/#walkthrough).
 
-GitHub Actions reproduced all five accepted tasks from a fresh checkout in one factory run. [View the passing workflow](https://github.com/vikas200267/veritasforge-ai/actions/runs/47165992651).
+## Judge quick start
+
+A fresh GitHub Actions run generated and accepted all five tasks, passed 1,991 upstream tests, and audited 30 Harbor trials. The workflow artifact includes the regenerated task packages, Harbor outputs, JUnit reports, and mutation results. [Run and downloadable evidence](https://github.com/vikas200267/veritasforge-ai/actions/runs/47313194000).
+
+The offline audit of the committed packages runs with Python 3.12.
+
+~~~bash
+git clone https://github.com/vikas200267/veritasforge-ai.git
+cd veritasforge-ai
+python -m pip install -r requirements.lock
+python -m factory audit evidence/verified-20261203-161532-8961/summary.json
+~~~
+
+Use the full generation command below to reproduce the results in Docker. The checked-in samples cover durations, option dependencies, JSON help, default dispatch, and ordered output capture. [Browse the sample packages](https://github.com/vikas200267/veritasforge-ai/tree/main/tasks).
 
 ## Run the factory
 

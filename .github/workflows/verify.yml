@@ -8,6 +8,10 @@ on:
       - "config/**"
       - "templates/**"
       - "tests/**"
+      - "tasks/**"
+      - "evidence/verified-20261203-161532-8961/**"
+      - ".gitattributes"
+      - "pyproject.toml"
       - "requirements.lock"
       - ".github/workflows/verify.yml"
 
@@ -29,6 +33,13 @@ jobs:
           .harbor/bin/python -m pip install 'harbor==0.25.0'
       - name: Check factory logic
         run: python -m pytest tests -q
+      - name: Audit submitted packages
+        run: |
+          python -m factory audit evidence/verified-20261203-161532-8961/summary.json
+          for task in tasks/*; do
+            test -x "$task/solution/solve.sh"
+            test -x "$task/tests/test.sh"
+          done
       - name: Check out Click
         run: |
           git clone --no-checkout https://github.com/pallets/click.git repositories/click

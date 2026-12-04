@@ -6,6 +6,8 @@ VeritasForge targets Track 1 of the Innodata AI Hackathon. The baseline is the c
 
 The five feature contracts cover duration parsing, option dependencies, JSON help, default dispatch, and output capture. Each changes a different behavior. The initial Click release and the Harbor execution contract are public. [Click 8.5.0 release commit](https://github.com/pallets/click/commit/8b19813f2bfca99f1018a587a8cf54fc959f2e5d), [Harbor 0.25.0](https://pypi.org/project/harbor/0.25.0/)
 
+The clean GitHub Actions replay regenerated all five tasks, ran all 30 Harbor trials, and audited the resulting packages and trial locks. The recorded agent scores are NOP and Oracle validation controls. [Fresh run and evidence artifact](https://github.com/vikas200267/veritasforge-ai/actions/runs/47313194000).
+
 ## Generation
 
 1. The analyzer builds a Python AST index of Click's source and a NetworkX import graph. It finds candidate API anchors and records dependent modules.
